@@ -1,0 +1,77 @@
+
+This program is a command line utility. These further rules give the interface of the two harnesses, in addition to
+the rules above.
+The first goal of the harness is to reach as much of the utility's code as it can. It passes every input to the
+utility and never rejects, filters, clamps or skips an input, or exits before running the utility, because of the
+input's content, length or values. A path in an argument is given to the utility as rule 13 sets it up, including an
+absolute path or one that holds "..", so the utility's own path handling is reached. The only files the harness
+itself creates are the files of the call, W.in and W.out, all under the working folder, as rules 10, 13, 14 and 15
+say. It never refuses to run the utility.
+8. The C harness is compiled together with the utility's own C sources and linked with -Wl,--wrap=main. It defines
+   int __wrap_main(int argc, char **argv), which sets up one run from the input and returns
+   __real_main(n, args), the utility's own main called with the run's arguments, args[0] being the utility's name.
+   The utility's sources are built with gnulib, whose headers may define names of libc functions as macros. The C
+   harness includes <config.h> first, as every source of the utility does, and must call libc's own functions.
+9. The Rust harness is one module file, fuzz_harness.rs. It is put in the crate of each Rust version and declared at
+   the end of the version's entry file as
+       #[path = "<relative path>/fuzz_harness.rs"]
+       mod fuzz_harness;
+   and no other file of the version is changed. It runs before the version's main, as an entry of .init_array, which
+   is called with argc, argv and envp:
+       #[used]
+       #[unsafe(link_section = ".init_array")]
+       static FUZZ_HARNESS_INIT: extern "C" fn(i32, *mut *mut u8, *mut *mut u8) = <the function>;
+   The program is started with 48 arguments, each "-", so argv has room for 48 arguments. The harness writes the
+   run's arguments into argv in place, argv[1] onwards, followed by a null pointer, and the version's main then reads
+   them. The harness uses no crate, not even libc, because not every version depends on it. It declares the libc
+   functions it calls itself, in the form
+       unsafe extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; }
+   because some versions are of edition 2024, where only this form is accepted. The module must compile in edition
+   2021 and in edition 2024, with the toolchains nightly-2024-12-18 and a current nightly.
+10. The run's working folder is the path in the environment variable CQ_WORK if it is set, else
+    /tmp/cqh.<the process id of the parent process> (under AFL++ the parent is the fork server). The harness removes
+    it and the paths <working folder>.in and <working folder>.out if they exist, makes the working folder anew and
+    changes into it. It puts the files of the call in it under the names the call gives them, and nothing else. When
+    the call's standard input is a regular file, it is <working folder>.in. When the call's standard output is a
+    regular file that is not one of the files of the call, it is <working folder>.out. A path in an argument or in an
+    environment variable that is inside the folder the test ran in is written relative to the working folder.
+11. The pass check starts each harness with the 48 arguments, in the folder /tmp, with the environment PATH=/usr/bin:/bin,
+    LC_ALL=C and CQ_WORK, and the input on standard input. The harness sets the environment of the run itself: it
+    removes every variable the call did not have, except PATH, and sets the ones the call had.
+12. A call that does not end by itself, such as tail in follow mode, is stopped by the pass check after 2 seconds in
+    the direct run, and only its stdout and its working folder are compared. Under AFL++ every run must end, so the
+    harness ends such a run itself, within 1 second, with exit code 0. A call whose stdout differs between two
+    direct runs, such as cat /proc/cpuinfo, is compared on its exit code and working folder only.
+13. The tests are the calls recorded from the utility's kept test scripts. The converter is given the folder of the
+    recordings, with one folder per test script and one JSON file per call, and writes one input file per call,
+    named <test script>__<recording file name without .json>. The pass check runs a call directly in this way, and the
+    harness must give the program the same run:
+    - The working folder W is made empty. Every file of the call whose path is relative, or inside the folder the test
+      ran in (cwd), is made under W at that path, with its data and its mode; a folder is made as an empty folder.
+      Other absolute paths, such as /dev/null, are used as they are.
+    - Every argument, and the value of PWD, has the folder the test ran in replaced by W.
+    - The environment is PATH=/usr/bin:/bin and the recorded variables among LC_ALL, LANG, POSIXLY_CORRECT,
+      _POSIX2_VERSION, TZ and PWD.
+    - Standard input: stdin fifo or sock, a pipe holding stdin_data, closed when written; reg, the file W.in holding
+      stdin_data, read from its start; chr:1:3, /dev/null; closed, closed.
+    - Standard output: reg, the file of the call with the same inode (stdout_ino), opened for writing at its start, or
+      appending when stdout_append is true; a regular file that is no file of the call, W.out; fifo, a pipe;
+      chr:1:3, /dev/null; chr:1:7, /dev/full; closed, closed. Standard error is not compared.
+    - The program runs in W with argv[0] the utility's name. Compared are what it wrote to its standard output, the
+      exit code, and the names, sizes and contents of everything under W afterwards.
+14. The files the harness itself makes, the files of the call and W.in and W.out, are all made under the working
+    folder, and the harness changes into the working folder before it runs the utility, so a relative path the
+    utility uses resolves under the working folder. The harness never rejects or skips an input, and never exits
+    before running the utility, because of a path: a path that is absolute or that holds ".." is passed to the
+    utility as it is (rule 13 keeps an absolute path such as /dev/null or /proc/version as it is), so the utility's
+    path handling runs and its reads and writes go where the utility sends them. A file of the call whose path is
+    empty, is ".", or names the working folder itself, is not made and its mode is not set. If the harness itself
+    cannot remove, make or change into the working folder, it exits at once with exit code 0, without running the
+    program and without making or changing any file. The pass check tests this: it starts the harness in an empty
+    folder, with CQ_WORK inside a folder the harness may not write. Afterwards the empty folder must still be empty
+    with its mode unchanged, and the exit code must be 0.
+15. Under AFL++ a run that does not end within the time limit is killed with SIGKILL, and the next run starts at
+    once. The harness removes the working folder and the paths <working folder>.in and <working folder>.out within
+    its own process, without running rm or any other program, so that no process of the harness is left when a run
+    is killed. The pass check tests this: it fills the working folder with 50000 files, starts the harness, kills it
+    with SIGKILL after 0.1 seconds, and one second later no process of that run may be left.

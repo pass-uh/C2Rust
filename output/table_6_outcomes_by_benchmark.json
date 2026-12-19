@@ -1,0 +1,47 @@
+{
+  "TRACTOR": {
+    "Causes": 33,
+    "Pairs": 166,
+    "Ret.": 30,
+    "Panic": 50,
+    "Mask": 27,
+    "Rem./Check": 51,
+    "NR": 8
+  },
+  "CRUST-Bench": {
+    "Causes": 12,
+    "Pairs": 12,
+    "Ret.": 0,
+    "Panic": 2,
+    "Mask": 6,
+    "Rem./Check": 2,
+    "NR": 2
+  },
+  "CoreUtils": {
+    "Causes": 1,
+    "Pairs": 4,
+    "Ret.": 0,
+    "Panic": 2,
+    "Mask": 0,
+    "Rem./Check": 2,
+    "NR": 0
+  },
+  "PR2": {
+    "Causes": 47,
+    "Pairs": 47,
+    "Ret.": 27,
+    "Panic": 9,
+    "Mask": 5,
+    "Rem./Check": 4,
+    "NR": 2
+  },
+  "RustMap": {
+    "Causes": 0,
+    "Pairs": 0,
+    "Ret.": 0,
+    "Panic": 0,
+    "Mask": 0,
+    "Rem./Check": 0,
+    "NR": 0
+  }
+}

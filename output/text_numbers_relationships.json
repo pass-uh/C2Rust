@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "TRACTOR": 12488,
+    "CRUST-Bench": 729,
+    "CoreUtils": 18195,
+    "PR2": 6508,
+    "RustMap": 89
+  },
+  "executions": 126901,
+  "executions affected solely by our setup": 4,
+  "other excluded executions": 9176,
+  "excluded, C excluded diagnostic and no counted C defect": 6560,
+  "excluded, C terminates abnormally or reaches the time limit": 1367,
+  "excluded, repeated executions differ": 1249,
+  "executions in the five relationships": 117721,
+  "of these, automated translations": 101079,
+  "of these, uutils": 0,
+  "comparable executions (A and B)": 103400,
+  "executions with an identified C defect (C, D and E)": 14321,
+  "executions of B that match C": 976,
+  "comparable executions with a Rust defect only source code analysis establishes": 4157,
+  "differing executions, no C defect, Rust defect of the other defects category": 13869,
+  "deviating comparable executions": 17241,
+  "of these, without a runtime report": 5942,
+  "deviating executions of the slice of length SIZE_MAX in quotearg": 2961,
+  "deviating executions of the closed standard descriptors with no runtime report": 195,
+  "comparable executions on fuzzing inputs": 96491,
+  "of these, deviating": 17095,
+  "of these, with a runtime report": 12104,
+  "of these reports, matching C": 859,
+  "causes reported on these executions": 72,
+  "causes never on a deviating execution": [
+    "CoreUtils-pwd-C2SaferRust-buffer-overflow-1",
+    "CoreUtils-tail-C2SaferRust-buffer-overflow-2",
+    "PR2-indent-PR2-buffer-overflow-1",
+    "PR2-units-PR2-uninitialized-memory-access-1",
+    "PR2-units-PR2-uninitialized-memory-access-2"
+  ],
+  "RustMap executions": 89,
+  "RustMap executions matching C": 79
+}

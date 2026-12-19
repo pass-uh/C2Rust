@@ -1,0 +1,19 @@
+The harness for {PROGRAM} does not pass this test on {VERSION}.
+
+Test: {TEST}
+Harness input: {HARNESS_INPUT}
+Without the harness: {WITHOUT}
+Through the harness: {WITH}
+
+Fix the harness, the converter, or both, so that this test passes and {PASSING_TESTS} still pass. Make the same
+change in the C and the Rust harness, so the two stay the same program. The rules of the first prompt still apply.
+
+Answer format:
+Your whole answer must be exactly one JSON object and nothing else: no text before or after it, no Markdown, no
+code fences. It has every key of the first prompt's answer, with the complete new files (not a diff; a file you did
+not change is repeated unchanged), and two more keys:
+
+  "attempt": {ATTEMPT},
+  "changes": [{"file": "<one of: harness_c, harness_rust, converter_python>",
+               "change": "<what you changed>",
+               "reason": "<why this makes {TEST} pass>"}]

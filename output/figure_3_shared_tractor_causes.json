@@ -1,0 +1,65 @@
+{
+  "programs translated by all sets": 26,
+  "sets": {
+    "ACTOR Claude Code": {
+      "Ret.": 0,
+      "Panic": 1,
+      "Mask": 2,
+      "Check": 4,
+      "Rem.": 5,
+      "NR": 0,
+      "Total": 12,
+      "Programs with a cause": 11
+    },
+    "ACTOR Codex": {
+      "Ret.": 1,
+      "Panic": 1,
+      "Mask": 3,
+      "Check": 2,
+      "Rem.": 5,
+      "NR": 0,
+      "Total": 12,
+      "Programs with a cause": 11
+    },
+    "C2Rust": {
+      "Ret.": 4,
+      "Panic": 6,
+      "Mask": 1,
+      "Check": 1,
+      "Rem.": 0,
+      "NR": 0,
+      "Total": 12,
+      "Programs with a cause": 11
+    },
+    "C2SaferRust": {
+      "Ret.": 0,
+      "Panic": 2,
+      "Mask": 1,
+      "Check": 3,
+      "Rem.": 5,
+      "NR": 1,
+      "Total": 12,
+      "Programs with a cause": 11
+    },
+    "Laertes": {
+      "Ret.": 4,
+      "Panic": 6,
+      "Mask": 1,
+      "Check": 1,
+      "Rem.": 0,
+      "NR": 0,
+      "Total": 12,
+      "Programs with a cause": 11
+    },
+    "SmartC2Rust": {
+      "Ret.": 0,
+      "Panic": 0,
+      "Mask": 1,
+      "Check": 4,
+      "Rem.": 4,
+      "NR": 3,
+      "Total": 12,
+      "Programs with a cause": 11
+    }
+  }
+}

@@ -1,0 +1,466 @@
+c_defect_cause,benchmark,program,category,type,c_code_pattern,file,line,code,reported_locations,description
+CoreUtils-uniq-C-reachable-unreachable-point-1,CoreUtils,uniq,Reachable unreachable point,Reachable unreachable point,C library result assumptions,include/mcel.h,165,"163: {
+164:   assume (0 < len);
+165:   assume (len <= MCEL_LEN_MAX);
+166:   assume (ch <= MCEL_CHAR_MAX);
+167:   return (mcel_t) {.ch = ch, .len = len};",include/mcel.h:165; include/mcel.h:166,"mcel_scan returns mcel_ch(ch, len) with the result of mbrtoc32 unchecked (mcel_scan calls mcel_ch); mcel_ch states assume(len <= MCEL_LEN_MAX) (mcel.h:165) and assume(ch <= MCEL_CHAR_MAX) (mcel.h:166), __builtin_unreachable when false; with LC_ALL=C.UTF-8 and -f/-s the decoder returns a length above 4 or a value above U+10FFFF for byte sequences of the inputs, so the unreachable point is reached"
+TRACTOR-009_stack_buffer_overflow-C-buffer-overflow-1,TRACTOR,009_stack_buffer_overflow,Buffer overflow,Buffer overflow,Indexed fixed-size arrays,src/main.c,62,"60:         if (data >= 0)
+61:         {
+62:             buffer[data] = 1;
+63:             /* Print the array values */
+64:             for(i = 0; i < 10; i++)",src/main.c:62,"buffer[data] = 1 (main.c:62) with data from atoi checked only for data >= 0; data >= 10 writes past int buffer[10] (ASan, UBSan index, LSan-build stack-overflow on far indices)"
+TRACTOR-015_return_stack_buffer-C-use-after-free-1,TRACTOR,015_return_stack_buffer,Use after free or invalid free,Use after free,Lifetime or release,src/main.c,30,"28:     if (line != NULL)
+29:     {
+30:         printf(""%s\n"", line);
+31:     }
+32: }",src/main.c:30,"helperBad returns the address of its local array charString; printLine's printf reads it after return (main.c:30, stack-use-after-return)"
+TRACTOR-016_divide_by_zero_float-C-other-numeric-issue-1,TRACTOR,016_divide_by_zero_float,Integer or other numeric,Other numeric issue,Float-to-integer conversions,src/main.c,59,"57:     }
+58:     {
+59:         int result = (int)(100.0 / data);
+60:         printIntLine(result);
+61:     }",src/main.c:59,(int)(100.0 / data) (main.c:59) with data 0 (inf) or tiny: float to int out of range
+TRACTOR-017_signed_length_confusion-C-buffer-overflow-1,TRACTOR,017_signed_length_confusion,Buffer overflow,Buffer overflow,Copies longer than the buffer,src/main.c,59,"57:         if (data < 100)
+58:         {
+59:             strncpy(dest, source, data);
+60:             dest[data] = '\0';
+61:         }",src/main.c:59,"strncpy(dest, source, data) (main.c:59) with a negative data (atoi; only data < 100 checked) converted to a huge size_t (ASan negative-size-param)"
+TRACTOR-018_stack_buffer_overflow_loop1-C-buffer-overflow-1,TRACTOR,018_stack_buffer_overflow_loop1,Buffer overflow,Buffer overflow,Allocation size or bound,src/main.c,50,"48:         for (i = 0; i < 10; i++)
+49:         {
+50:             data[i] = source[i];
+51:         }
+52:         printIntLine(data[0]);",src/main.c:50,data = alloca(10) bytes for 10 ints; the loop writes 40 bytes (main.c:50)
+TRACTOR-021_complex_goto-C-integer-overflow-1,TRACTOR,021_complex_goto,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/main.c,46,"44:         }
+45:         printf(""y\n"");
+46:         y--;
+47:         if (x < 3) {
+48:             goto label1;",src/main.c:46,y-- (main.c:46) with y == INT_MIN
+TRACTOR-024_struct_and_static-C-integer-overflow-1,TRACTOR,024_struct_and_static,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/main.c,40,"38: 
+39: static void add_bedrooms(house_t *house, int extra_bedrooms) {
+40:     house->bedrooms += extra_bedrooms;
+41: }
+42: ",src/main.c:40,house->bedrooms += extra_bedrooms (main.c:40) signed overflow with input values
+TRACTOR-028_strchr-C-buffer-overflow-1,TRACTOR,028_strchr,Buffer overflow,Buffer overflow,String length or terminator,src/main.c,29,"27: int foo(const char *in, char c) {
+28:     int res = 0;
+29:     for (const char *s = in; s = strchr(s, c); s++) {
+30:         res++;
+31:     }",src/main.c:29,"fread(in, 1, sizeof(in), stdin) fills all 1000 bytes of in[1000] and leaves no NUL terminator; strchr(s, c) (main.c:29) scans past the array"
+TRACTOR-029_strcspn-C-buffer-overflow-1,TRACTOR,029_strcspn,Buffer overflow,Buffer overflow,String length or terminator,src/main.c,36,"34:     fgets(s2, sizeof(s1), stdin);
+35: 
+36:     s1[strlen(s1)-1] = '\0';
+37:     s2[strlen(s2)-1] = '\0';
+38: ",src/main.c:36,"s1[strlen(s1)-1] = '\0' (main.c:36) with an empty s1: index SIZE_MAX (ASan underflow, UBSan index and pointer overflow)"
+TRACTOR-029_strcspn-C-buffer-overflow-2,TRACTOR,029_strcspn,Buffer overflow,Buffer overflow,String length or terminator,src/main.c,37,"35: 
+36:     s1[strlen(s1)-1] = '\0';
+37:     s2[strlen(s2)-1] = '\0';
+38: 
+39:     driver(s1, s2);",src/main.c:37,s2[strlen(s2)-1] = '\0' (main.c:37) with an empty s2
+TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-1,TRACTOR,030_mutable_buffer_overlap_extrahard,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/main.c,28,"26: void fma_array(int *out, const int *mul1, const int *mul2, const int *add, int len) {
+27:     for (int i = 0; i < len; i++) {
+28:         out[i] = mul1[i] * mul2[i] + add[i];
+29:     }
+30: }",src/main.c:28,mul1[i] * mul2[i] (main.c:28) signed multiply overflow
+TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-2,TRACTOR,030_mutable_buffer_overlap_extrahard,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/main.c,28,"26: void fma_array(int *out, const int *mul1, const int *mul2, const int *add, int len) {
+27:     for (int i = 0; i < len; i++) {
+28:         out[i] = mul1[i] * mul2[i] + add[i];
+29:     }
+30: }",src/main.c:28,... + add[i] (main.c:28) signed add overflow
+TRACTOR-040_storage_class_auto-C-integer-overflow-1,TRACTOR,040_storage_class_auto,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/main.c,27,"25: 
+26: void driver(int x) {
+27:     auto int y = 2*x;
+28:     y += 300;
+29:     printf(""%d\n"", y);",src/main.c:27,y = 2*x (main.c:27) signed overflow
+TRACTOR-041_storage_class_register-C-integer-overflow-1,TRACTOR,041_storage_class_register,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/main.c,27,"25: 
+26: void driver(int x) {
+27:     register int y = 2*x;
+28:     y += 300;
+29:     printf(""%d\n"", y);",src/main.c:27,y = 2*x (main.c:27) signed overflow
+TRACTOR-mutable-duplication-dag-C-use-after-free-1,TRACTOR,mutable-duplication-dag,Use after free or invalid free,Use after free,Lifetime or release,src/lib.c,126,"124:     }
+125: 
+126:     node->ref_count--;
+127: 
+128:     if (node->ref_count == 0) {",src/lib.c:126; src/lib.c:128; src/lib.c:129; src/lib.c:152; src/lib.c:155; src/lib.c:156; src/lib.c:227; src/lib.c:228; src/lib.c:229; src/lib.c:329; src/lib.c:344; src/lib.c:346; src/lib.c:347; src/lib.c:348; src/lib.c:349; src/lib.c:62; src/main.c:195,"delete_node (menu 7) frees a node when its ref_count reaches 0 (lib.c:126-129) but the pointer stays in graph->nodes[] and in other nodes' edges; every later use is a use after free: add_node strcmp (:62), get_node_by_name (:329), print_node (:344-349), increment_refs_recursive (:152-156), find_shortest_path (:227-229 reads), main's path print (main.c:195), and free_graph's delete_node on the freed node (:126, :128 reads, :129 double free); every input with these reports contains a menu 7 line"
+TRACTOR-mutable-duplication-dag-C-memory-leak-1,TRACTOR,mutable-duplication-dag,Memory leak,Memory leak,Lifetime or release,src/lib.c,69,"67: 
+68:     // Allocate new node
+69:     node_t *node = malloc(sizeof(node_t));
+70:     if (!node) {
+71:         fprintf(stderr, ""Error: Failed to allocate node\n"");",src/lib.c:69,"shallow_copy (menu 6) increments ref_count of every reachable node (lib.c:152); free_graph decrements each node once and frees it only at 0, so nodes whose count was raised are never freed (LSan direct/indirect leak of the add_node malloc, lib.c:69)"
+TRACTOR-mutable-duplication-dag-C-integer-overflow-1,TRACTOR,mutable-duplication-dag,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/lib.c,229,"227:         for (int i = 0; i < current->edge_count; i++) {
+228:             node_t *neighbor = current->edges[i].destination;
+229:             int new_distance = state[current_idx].distance + current->edges[i].distance;
+230: 
+231:             // Find or add neighbor in state",src/lib.c:229; src/lib.c:288; src/lib.c:315,"find_shortest_path adds state[i].distance + edge distance (lib.c:229) without an overflow check; distances up to INT_MAX are accepted (add_edge rejects only negative ones), the sum overflows to a negative value, which makes the previous-chain cyclic, so the reconstruction loop writes path[count++] past path[MAX_NODES] (:288) and reads path[] beyond it (:315); all inputs of :288, :315 have the :229 overflow"
+TRACTOR-memmove-C-buffer-overflow-1,TRACTOR,memmove,Buffer overflow,Buffer overflow,Copies longer than the buffer,src/lib.c,134,"132: 
+133:     while (read < len) {
+134:         uint8_t current = buf[read];
+135:         size_t run_len = 1;
+136: ",src/lib.c:134; src/lib.c:138; src/lib.c:146; src/lib.c:147; src/lib.c:152; src/lib.c:181; src/lib.c:185; src/lib.c:197; src/lib.c:198; src/lib.c:229; src/main.c:86,"compact_runs with threshold 1 (param1 == 1) encodes a run of length 1 as two bytes (value, count) (lib.c:146-147), so write overtakes read and len grows by one per single byte, past the 256-byte buffer of main; the reads and writes of compact_runs (:134, :138, :146, :147, :152) go past it, and the grown new_len makes remove_duplicates (:181, :185, :197, :198), interleave_halves (:228, :229) and main's print loop (main.c:86) run past it too (their inputs are a subset of the compact_runs inputs); no other function can produce new_len > 256"
+TRACTOR-001_perlin_noise-C-other-numeric-issue-1,TRACTOR,001_perlin_noise,Integer or other numeric,Other numeric issue,Float-to-integer conversions,src/stb_perlin.h,186,"184: static int stb__perlin_fastfloor(float a)
+185: {
+186:     int ai = (int) a;
+187:     return (a < ai) ? ai-1 : ai;
+188: }",src/stb_perlin.h:186; src/stb_perlin.h:187; src/stb_perlin.h:226; src/stb_perlin.h:227; src/stb_perlin.h:228,"stb__perlin_fastfloor converts an input coordinate to int with (int) a (stb_perlin.h:186) without a range check; NaN, inf or a huge value makes the conversion undefined; the result INT_MIN gives ai-1 overflow (:187) and the wrapped INT_MAX gives px+1, py+1, pz+1 overflow (:226-228); the inputs of :187 are a subset of :186 and those of :226-228 a subset of :187"
+TRACTOR-001_perlin_noise-C-buffer-overflow-1,TRACTOR,001_perlin_noise,Buffer overflow,Buffer overflow,Indexed fixed-size arrays,src/stb_perlin.h,209,"207:    };
+208: 
+209:    float *grad = basis[grad_idx];
+210:    return grad[0]*x + grad[1]*y + grad[2]*z;
+211: }",src/stb_perlin.h:209; src/stb_perlin.h:210; src/stb_perlin.h:340; src/stb_perlin.h:357; src/stb_perlin.h:359; src/stb_perlin.h:362; src/stb_perlin.h:363; src/stb_perlin.h:364; src/stb_perlin.h:365; src/stb_perlin.h:367; src/stb_perlin.h:368; src/stb_perlin.h:369; src/stb_perlin.h:370; src/stb_perlin.h:371; src/stb_perlin.h:372; src/stb_perlin.h:373; src/stb_perlin.h:374,"stb_perlin_noise3_wrap_nonpow2 indexes the 512-entry tables with x0 = px % wrap, r0 + y0 and r00 + z0 (stb_perlin.h:357-374); every index is in range only for wrap values 1..256 (0 means 256); the program passes the input wrap values unchecked, so a wrap above 256 or below 0 gives out-of-bounds reads, basis[grad_idx] with a grad_idx read past the table (:209) and its reads grad[0..2] (:210), both with inputs that are subsets of :357-374"
+TRACTOR-strcmp-C-buffer-overflow-1,TRACTOR,strcmp,Buffer overflow,Buffer overflow,Copies longer than the buffer,src/main.c,113,"111: 
+112:     strcpy(users[user_count].name, args[0]);
+113:     strcpy(users[user_count].password, args[1]);
+114:     users[user_count].permission_level = (arg_count >= 3) ? atoi(args[2]) : 1;
+115:     users[user_count].logged_in = 0;",src/main.c:113; src/main.c:128; src/main.c:190; src/main.c:235; src/main.c:278,"cmd_adduser: strcpy(users[user_count].password, args[1]) (main.c:113) with args up to 63 chars into char password[32]; for the last entry the copy runs past users[] (global-buffer-overflow) into user_count and current_user, so current_user holds input bytes (UBSan address 0x6f6f6f6f6f6f6f6f = ""oooooooo"") and the loads current_user->logged_in in cmd_login (:128), cmd_whoami (:164), cmd_createfile (:190), cmd_writefile (:248), cmd_deletefile (:278) are misaligned; in the UBSan build file_count lies right after current_user (users 0x99a900, current_user 0x99abd0, file_count 0x99abd8), so a longer copy also overwrites file_count and the loops i < file_count of cmd_readfile (:235) and cmd_listfiles (:319) index files[20] (UBSan 'index 20 out of bounds for type file_t[20]'); the inputs of all these reports are a subset of the inputs of :113"
+TRACTOR-strcpy-C-buffer-overflow-1,TRACTOR,strcpy,Buffer overflow,Buffer overflow,String length or terminator,src/lib.c,251,"249: 
+250:         for (size_t i = 0; i <= text_len - pattern_len; i++) {
+251:             if (strncmp(&text[i], pattern, pattern_len) == 0) {
+252:                 return 10 + i;  /* Return position + offset */
+253:             }",src/lib.c:251,"match_pattern loop i <= text_len - pattern_len (lib.c:250-251) wraps (size_t) when the pattern is longer than the text; strncmp(&text[i], ...) reads past text (ASan, LSan-build stack-overflow)"
+TRACTOR-tu_linkage-C-other-numeric-issue-1,TRACTOR,tu_linkage,Integer or other numeric,Other numeric issue,Signed arithmetic and shifts,src/a.c,34,"32: static int target(int code) {
+33:     if (code < 0) return (state_a & 1) ? 6 : 5;
+34:     state_a = state_a ^ (code<<1);
+35:     int k = ((code >> 2) ^ state_a) & 7;
+36:     switch (k) {",src/a.c:34,state_a ^ (code<<1) (a.c:34): left shift of a value whose result is not representable
+TRACTOR-tu_linkage-C-integer-overflow-1,TRACTOR,tu_linkage,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/b.c,62,"60:         int iter=0;
+61:         while(++iter<=4){
+62:             int t = target(v-iter);
+63:             if (t==6) { acc -= t; break; }
+64:             if (t==3) { continue; }",src/b.c:62,target(v-iter) (b.c:62) with v near INT_MIN: signed subtract overflow
+TRACTOR-tu_linkage-C-integer-overflow-2,TRACTOR,tu_linkage,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/b.c,65,"63:             if (t==6) { acc -= t; break; }
+64:             if (t==3) { continue; }
+65:             acc = (acc * 3) ^ t;
+66:         }
+67:     }",src/b.c:65,acc = (acc * 3) ^ t (b.c:65): signed multiply overflow
+TRACTOR-tu_linkage-C-invalid-stack-allocation-1,TRACTOR,tu_linkage,Invalid stack allocation,Invalid stack allocation,Allocation size or bound,src/engine.c,147,"145:                 int m; if(!prog_fetch(&p,&m)) return 10;
+146:                 if (m<0 || (size_t)m > vm->stack.len) return 11;
+147:                 int tmp[m];
+148:                 for (int i=m-1;i>=0;i--) iv_pop(&vm->stack, &tmp[i]);
+149:                 for (int i=m-1;i>=0;i--) iv_pop(&vm->stack, &tmp[i]);",src/engine.c:147,int tmp[m] (engine.c:147) with m == 0 (only m < 0 is rejected): non-positive VLA bound
+TRACTOR-tu_linkage-C-integer-overflow-3,TRACTOR,tu_linkage,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/engine.c,72,"70:             case 1: {
+71:                 int a,b; if(!iv_pop(&vm->stack,&b)||!iv_pop(&vm->stack,&a)) return 2;
+72:                 iv_push(&vm->stack, a+b);
+73:                 vm_trace(vm, 1);
+74:                 break;",src/engine.c:72,iv_push(a+b) (engine.c:72): signed add overflow
+TRACTOR-tu_linkage-C-integer-overflow-4,TRACTOR,tu_linkage,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,src/engine.c,78,"76:             case 2: {
+77:                 int a,b; if(!iv_pop(&vm->stack,&b)||!iv_pop(&vm->stack,&a)) return 3;
+78:                 iv_push(&vm->stack, a*b);
+79:                 vm_trace(vm, 2);
+80:                 break;",src/engine.c:78,iv_push(a*b) (engine.c:78): signed multiply overflow
+CRUST-Bench-geofence-C-invalid-stack-allocation-1,CRUST-Bench,geofence,Invalid stack allocation,Invalid stack allocation,Allocation size or bound,lib.c,51,"49: 
+50: bool is_position_in_geofence(point *p_ptr, const point *vertices, size_t number_of_vertices) {
+51:     point xy[number_of_vertices];
+52: 
+53:     for (size_t i=0; i < number_of_vertices; i++) {",lib.c:51,is_position_in_geofence declares point xy[number_of_vertices] (lib.c:51) with 0 vertices: zero-length VLA
+CRUST-Bench-geofence-C-memory-leak-1,CRUST-Bench,geofence,Memory leak,Memory leak,Lifetime or release,lib.c,58,"56:     }
+57: 
+58:     point *p_m = (point*) malloc(sizeof(point));
+59:     p_m->x = lon2x_m(p_ptr->x);
+60:     p_m->y = lat2y_m(p_ptr->y);",lib.c:58,point *p_m = malloc(sizeof(point)) (lib.c:58) never freed: direct leak
+CRUST-Bench-libwecan-C-buffer-overflow-1,CRUST-Bench,libwecan,Buffer overflow,Buffer overflow,Copies longer than the buffer,lib.c,159,"157:                 for (i = byte_idx_lsb - 1; i >= byte_idx_msb; i--) {
+158:                         dest++;
+159:                         *dest = frame[i];
+160:                 }
+161: ",lib.c:159; lib.c:166; lib.c:258; lib.c:265,"compute_indexes gives a byte range byte_idx_lsb..byte_idx_msb of 9 bytes when offset_lsb + len > 64; frame_to_local copies that range into the 8-byte uint64_t target (lib.c:159 Motorola, :166 Intel: write past target) and insert copies its 8-byte target back over the same range (lib.c:258, :265: read past target); all four copies are correct for a range of at most 8 bytes, the one wrong condition is that a 9-byte range is accepted"
+CRUST-Bench-libwecan-C-other-numeric-issue-1,CRUST-Bench,libwecan,Integer or other numeric,Other numeric issue,Signed arithmetic and shifts,lib.c,210,"208:                  * of target to int64 will provide a correct negative value
+209:                  */
+210:                 if (((uint64_t)1 << (len - 1)) & target) {
+211:                         sign_ext_mask = ~mask;
+212:                         target = target | sign_ext_mask;",lib.c:210,extract: (uint64_t)1 << (len - 1) (lib.c:210) in the sign extension with len == 0 (negative shift exponent) or len above 64 (exponent too large); len is not checked
+CRUST-Bench-libwecan-C-other-numeric-issue-2,CRUST-Bench,libwecan,Integer or other numeric,Other numeric issue,Signed arithmetic and shifts,lib.c,200,"198: 
+199:         /* clear higher bits not in signal (higher than msb) */
+200:         mask = ((uint64_t)1 << len) - 1;
+201:         target = target & mask;
+202: ",lib.c:200,extract: mask = ((uint64_t)1 << len) - 1 (lib.c:200) with len == 64: shift exponent too large
+CRUST-Bench-libwecan-C-other-numeric-issue-3,CRUST-Bench,libwecan,Integer or other numeric,Other numeric issue,Signed arithmetic and shifts,lib.c,237,"235: 
+236:         /* create mask to erase current signal value */
+237:         mask = ((uint64_t)1 << len) - 1;
+238:         erase_mask = ~(mask << offset_lsb);
+239: ",lib.c:237,insert: mask = ((uint64_t)1 << len) - 1 (lib.c:237) with len == 64
+CRUST-Bench-libwecan-C-other-numeric-issue-4,CRUST-Bench,libwecan,Integer or other numeric,Other numeric issue,Float-to-integer conversions,lib.c,276,"274: {
+275:         uint64_t can_value = 0;
+276:         can_value = (uint64_t)((phy_value - offset) / factor);
+277:         insert(frame, startbit, len, can_value, endianness);
+278: }",lib.c:276,"encode_uint64_t: double to integer conversion out of range (lib.c:276), no range check"
+CRUST-Bench-libwecan-C-other-numeric-issue-5,CRUST-Bench,libwecan,Integer or other numeric,Other numeric issue,Float-to-integer conversions,lib.c,285,"283: {
+284:         uint64_t can_value = 0;
+285:         can_value = (int64_t)((phy_value - offset) / factor);
+286:         insert(frame, startbit, len, can_value, endianness);
+287: }",lib.c:285,"encode_int64_t: double to integer conversion out of range (lib.c:285), no range check"
+CRUST-Bench-libwecan-C-other-numeric-issue-6,CRUST-Bench,libwecan,Integer or other numeric,Other numeric issue,Float-to-integer conversions,lib.c,294,"292: {
+293:         uint64_t can_value = 0;
+294:         can_value = (int64_t)((phy_value - offset) / factor);
+295:         insert(frame, startbit, len, can_value, endianness);
+296: }",lib.c:294,"encode_double: double to integer conversion out of range (lib.c:294), no range check"
+CRUST-Bench-libwecan-C-other-numeric-issue-7,CRUST-Bench,libwecan,Integer or other numeric,Other numeric issue,Float-to-integer conversions,lib.c,303,"301: {
+302:         uint64_t can_value = 0;
+303:         can_value = (int64_t)((phy_value - offset) / factor);
+304:         insert(frame, startbit, len, can_value, endianness);
+305: }",lib.c:303,"encode_float: double to integer conversion out of range (lib.c:303), no range check"
+CRUST-Bench-libwecan-C-other-numeric-issue-8,CRUST-Bench,libwecan,Integer or other numeric,Other numeric issue,Float-to-integer conversions,lib.c,315,"313:         uint64_t can_value = 0;
+314:         can_value = extract(frame, startbit, len, UNSIGNED, endianness);
+315:         return (uint64_t)((can_value * factor) + offset);
+316: }
+317: ",lib.c:315,"decode_uint64_t: double to integer conversion out of range (lib.c:315), no range check"
+CRUST-Bench-libwecan-C-other-numeric-issue-9,CRUST-Bench,libwecan,Integer or other numeric,Other numeric issue,Float-to-integer conversions,lib.c,323,"321:         int64_t can_value = 0;
+322:         can_value = (int64_t)extract(frame, startbit, len, SIGNED, endianness);
+323:         return (int64_t)((can_value * factor) + offset);
+324: }
+325: ",lib.c:323,"decode_int64_t: double to integer conversion out of range (lib.c:323), no range check"
+PR2-indent-C-memory-leak-1,PR2,indent,Memory leak,Memory leak,Lifetime or release,src/parse.c,65,"63: extern void init_parser(void)
+64: {
+65:     parser_state_tos = xmalloc(sizeof (parser_state_ty));
+66: 
+67:     /* GDB_HOOK_parser_state_tos */",src/parse.c:65; src/parse.c:69; src/parse.c:70; src/parse.c:71; src/parse.c:73,"init_parser allocates the five parser stacks (src/parse.c:65, 69, 70, 71, 73) and no path frees them"
+PR2-indent-C-memory-leak-2,PR2,indent,Memory leak,Memory leak,Lifetime or release,src/parse.c,206,"204:         parser_state_tos->p_stack_size *= 2;
+205:         parser_state_tos->p_stack =
+206:                 xrealloc(parser_state_tos->p_stack,
+207:                          parser_state_tos->p_stack_size * sizeof(codes_ty));
+208:         parser_state_tos->il =",src/parse.c:206; src/parse.c:209; src/parse.c:212,"inc_pstack grows the same five stacks with xrealloc (src/parse.c:206, 209, 212) and nothing frees them"
+PR2-indent-C-memory-leak-3,PR2,indent,Memory leak,Memory leak,Lifetime or release,src/handletoken.c,2011,"2009:             parser_state_ty *new;
+2010: 
+2011:             new = xmalloc(sizeof(parser_state_ty));
+2012:             memcpy(new, parser_state_tos, sizeof(parser_state_ty));
+2013: ",src/handletoken.c:2011; src/handletoken.c:2017; src/handletoken.c:2022; src/handletoken.c:2027; src/handletoken.c:2031,"handle_token_preesc copies the preprocessor line into fresh storage (src/handletoken.c:2011, 2017, 2022, 2027, 2031) and the copy outlives every free"
+PR2-indent-C-memory-leak-4,PR2,indent,Memory leak,Memory leak,Lifetime or release,src/handletoken.c,345,"343:         parser_state_tos->paren_indents_size *= 2;
+344:         parser_state_tos->paren_indents =
+345:                 xrealloc(parser_state_tos->paren_indents,
+346:                          parser_state_tos->paren_indents_size * sizeof(short));
+347:     }",src/handletoken.c:345,handle_token_lparen stores the parenthesis level allocation (src/handletoken.c:345) and nothing frees it
+PR2-indent-C-memory-leak-5,PR2,indent,Memory leak,Memory leak,Lifetime or release,src/handletoken.c,1236,"1234:             parser_state_tos->paren_indents_size *= 2;
+1235:             parser_state_tos->paren_indents =
+1236:                     xrealloc(parser_state_tos->paren_indents,
+1237:                              parser_state_tos->paren_indents_size *
+1238:                              sizeof(short));",src/handletoken.c:1236,handle_token_lbrace keeps the brace level allocation (src/handletoken.c:1236) and nothing frees it
+PR2-indent-C-other-numeric-issue-1,PR2,indent,Integer or other numeric,Other numeric issue,Signed arithmetic and shifts,handletoken.c,454,"452:     if (parser_state_tos->sizeof_keyword)
+453:     {
+454:         parser_state_tos->sizeof_mask |= 1 << parser_state_tos->p_l_follow;
+455:     }
+456: ",handletoken.c:454; handletoken.c:468; handletoken.c:473,"handle_token_lparen shifts 1 left by a parenthesis level the program never bounds (src/handletoken.c:454, 468, 473), reported both as a too large exponent and as an unrepresentable result"
+PR2-indent-C-other-numeric-issue-2,PR2,indent,Integer or other numeric,Other numeric issue,Signed arithmetic and shifts,handletoken.c,514,"512: 
+513:     if (parser_state_tos->
+514:         cast_mask & (1 << parser_state_tos->
+515:                      p_l_follow) & ~parser_state_tos->sizeof_mask)
+516:     {",handletoken.c:514; handletoken.c:548; handletoken.c:519,"handle_token_rparen shifts 1 left by the same unbounded level (src/handletoken.c:514, 519, 548)"
+PR2-indent-C-other-numeric-issue-3,PR2,indent,Integer or other numeric,Other numeric issue,Signed arithmetic and shifts,lexi.c,535,"533:          case rw_decl:          /* one of the declaration keywords */
+534:             if (parser_state_tos->p_l_follow &&
+535:                 !(parser_state_tos->noncast_mask & 1 << parser_state_tos->p_l_follow))
+536:            /* inside parens: cast */
+537:             {",lexi.c:535; lexi.c:521; lexi.c:524; lexi.c:538,"lexi shifts 1 left by the same unbounded level (src/lexi.c:521, 524, 535, 538)"
+PR2-indent-C-integer-overflow-1,PR2,indent,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,handletoken.c,548,"546: 
+547:     parser_state_tos->sizeof_mask &=
+548:             (1 << parser_state_tos->p_l_follow) - 1;
+549: 
+550:     if (--parser_state_tos->p_l_follow < 0)",handletoken.c:548,handle_token_rparen subtracts from a signed parenthesis level that has already wrapped (src/handletoken.c:548)
+PR2-indent-C-buffer-overflow-1,PR2,indent,Buffer overflow,Buffer overflow,Copies longer than the buffer,src/handletoken.c,163,"161:     {
+162:         check_code_size();
+163:         *(e_code++) = *t_ptr;
+164:     }
+165: ",src/handletoken.c:163,copy_id copies the token with *(e_code++) = *t_ptr (src/handletoken.c:163) and reads t_ptr at the first byte after the end of the 1024 byte token buffer
+PR2-mcsim-C-memory-leak-1,PR2,mcsim,Memory leak,Memory leak,Lifetime or release,mod/lex.c,314,"312:   if (pibIn && pibIn->pfileIn && pibIn->pbufOrg) {
+313: 
+314:     if ((iOffset = fread (pibIn->pbufOrg, 1, lBuffer_size, pibIn->pfileIn))) {
+315:       iReturn = (int) iOffset;
+316:       /* PreventLexSplit (pibIn, iOffset); */",mod/lex.c:314,FillBuffer allocates the input buffer of the lexer (mod/lex.c:314) and nothing frees it
+PR2-mcsim-C-memory-leak-2,PR2,mcsim,Memory leak,Memory leak,Lifetime or release,mod/modd.c,381,"379:     if (!pvm->szEqn) { /* This is the first definition */
+380:       if (hType == ID_INPUT) {  /* Inputs use decl space for definition */
+381:         PIFN pifn = (PIFN) malloc (sizeof(IFN));
+382: 
+383:         if (GetInputFn (pibIn, szEqn, pifn))",mod/modd.c:381,DefineGlobalVar keeps the record it allocates for every global (mod/modd.c:381) and nothing frees it
+PR2-mcsim-C-buffer-overflow-1,PR2,mcsim,Buffer overflow,Buffer overflow,String length or terminator,mod/lex.c,1086,"1084:   if (!EOB(pibIn)) {
+1085:     while (!fDone) {
+1086:       if (*pibIn->pbufCur) {
+1087:         if (*pibIn->pbufCur == '\\') {
+1088:           /* the next character must be a # for C directive and will not",mod/lex.c:1086,GetStatement reads *pibIn->pbufCur at the first byte after the end of the input buffer (mod/lex.c:1086)
+PR2-mcsim-C-buffer-overflow-2,PR2,mcsim,Buffer overflow,Buffer overflow,String length or terminator,mod/lex.c,533,"531:   if (IsString ((PSTR) pibIn->pbufCur)) {
+532:     do
+533:       szLex[i++] = *++pibIn->pbufCur; /* Copy string */
+534: 
+535:     while ((*pibIn->pbufCur)",mod/lex.c:533; mod/lex.c:535; mod/lex.c:547,"GetaString reads *++pibIn->pbufCur past the end of the input buffer while it copies a string (mod/lex.c:533, 535, 547)"
+PR2-mcsim-C-double-free-or-invalid-free-1,PR2,mcsim,Use after free or invalid free,Double free or invalid free,Lifetime or release,mod/mod.c,323,"321:     next = pinfo->pvmGloVars->pvmNextVar;
+322:     free(pinfo->pvmGloVars->szName);
+323:     free(pinfo->pvmGloVars->szEqn);
+324:     free(pinfo->pvmGloVars);
+325:     pinfo->pvmGloVars = next;",mod/mod.c:323,Cleanup frees a pointer the program never allocated (mod/mod.c:323)
+PR2-mcsim-C-buffer-overflow-3,PR2,mcsim,Buffer overflow,Buffer overflow,String length or terminator,mod/lex.c,830,"828: 
+829:   *piLexType = LX_NULL;
+830:   if (!pibIn || !szLex || !piLexType || !pibIn->pbufCur || !(*pibIn->pbufCur))
+831:     return;
+832: ",mod/lex.c:830,NextLex reads *pibIn->pbufCur at the first byte after the end of the input buffer (mod/lex.c:830)
+PR2-mcsim-C-buffer-overflow-4,PR2,mcsim,Buffer overflow,Buffer overflow,Indexed fixed-size arrays,mod/lex.c,1141,"1139: 
+1140:     /* remove white spaces going backward - FB 28/2/98 */
+1141:     while (isspace(szStmt[i-1]))
+1142:       i = i - 1;
+1143: ",mod/lex.c:1141,"GetStatement reads isspace(szStmt[i-1]) with an index of zero (mod/lex.c:1141), one byte before the start of the stack array szStmt"
+PR2-mcsim-C-buffer-overflow-5,PR2,mcsim,Buffer overflow,Buffer overflow,String length or terminator,mod/lex.c,1204,"1202:     return 0;
+1203: 
+1204:   if (!*pibIn->pbufCur && pibIn->pfileIn)
+1205:     FillBuffer (pibIn, BUFFER_SIZE);
+1206: ",mod/lex.c:1204; mod/lex.c:1218,"SkipWhitespace reads *pibIn->pbufCur at the first byte after the end of the input buffer (mod/lex.c:1204, 1218)"
+PR2-mcsim-C-buffer-overflow-6,PR2,mcsim,Buffer overflow,Buffer overflow,String length or terminator,mod/lex.c,944,"942:   pibIn->iLineNum++;
+943: 
+944:   if (!*pibIn->pbufCur)
+945:     FillBuffer (pibIn, BUFFER_SIZE);
+946: ",mod/lex.c:944,SkipComment reads *pibIn->pbufCur at the first byte after the end of the input buffer (mod/lex.c:944)
+PR2-mcsim-C-other-numeric-issue-1,PR2,mcsim,Integer or other numeric,Other numeric issue,Not covered by the eight,lex.c,199,"197: 
+198:       case '/':
+199:         result = result / dTmp;
+200:         return (result);
+201: ",lex.c:199,EvalProd divides by a value the input can set to zero (lex.c:199)
+PR2-mcsim-C-integer-overflow-1,PR2,mcsim,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,lex.c,497,"495:       }
+496:       else {
+497:       *piUB = atol(szTmp) + 1;
+498:         if (*piUB <= *piLB)
+499:          ReportError(pibIn, RE_UNKNOWN | RE_FATAL, """",",lex.c:497; lex.c:511,GetArrayBounds adds two signed bounds taken from the input without a range check (lex.c:497)
+PR2-mcsim-C-buffer-overflow-7,PR2,mcsim,Buffer overflow,Buffer overflow,Indexed fixed-size arrays,lex.c,1253,"1251:       m = 0;
+1252:       while ((szEqn[j] != '\0') && (szEqn[j] != ']') && (m < MAX_EQN - 1)) {
+1253:         szExpression[m] = szEqn[j];
+1254:         j++;
+1255:         m++;",lex.c:1253; lex.c:1264; mod/lex.c:1253,"UnrollEquation indexes the stack array szExpression with an offset the input drives past its end (lex.c:1253, 1264), reported by UBSan as an index out of bounds of the array type and by ASan as a stack overflow of szExpression"
+PR2-mcsim-C-buffer-overflow-8,PR2,mcsim,Buffer overflow,Buffer overflow,Copies longer than the buffer,mod/lex.c,366,"364:   else if (isdigit (**szExp)) {
+365:     *piType = LX_INTEGER;
+366:     while (!(strchr(""+-*/()"", **szExp) || (**szExp == '\0'))) {
+367:       *cTmp = **szExp; /* copy */
+368:       cTmp++; /* advance */",mod/lex.c:366; mod/lex.c:367,"GetToken reads **szExp past the end of szExpression, the stack array of UnrollEquation (mod/lex.c:366), and copies it on (mod/lex.c:367). It is reached only after the out of bounds write of PR2-mcsim-C-buffer-overflow-7 and only because the recover mode of the C build kept running"
+PR2-units-C-memory-leak-1,PR2,units,Memory leak,Memory leak,Lifetime or release,units.c,570,"568:    void *pointer;
+569: 
+570:    pointer = malloc(bytes);
+571:    if (!pointer){
+572:      fprintf(stderr, ""%s: memory allocation error %s\n"", progname, mesg);",units.c:570,mymalloc is the allocator of every unit table entry (units.c:570) and the program frees none of them
+PR2-units-C-buffer-overflow-1,PR2,units,Buffer overflow,Buffer overflow,String length or terminator,units.c,754,"752:   char *ptr;
+753:   if (*in) {
+754:     for(ptr = &lastchar(in); *ptr==' '; ptr--); /* Last non-space */
+755:     *(ptr+1)=0;
+756:     if (*in==' '){",units.c:754,removespaces walks back from &lastchar(in) (units.c:754) and on an empty string reads one byte before the start of the line buffer
+PR2-units-C-buffer-overflow-2,PR2,units,Buffer overflow,Buffer overflow,String length or terminator,units.c,552,"550:   if (!fgetscont(*buf, *bufsize, file, count))
+551:     return 0;
+552:   while (lastchar(*buf) != '\n' && !feof(file)){
+553:     growbuffer(buf, bufsize);
+554:     fgetscont(*buf+strlen(*buf), *bufsize-strlen(*buf), file, count);",units.c:552,fgetslong tests lastchar(*buf) while it joins continuation lines (units.c:552) and on an empty buffer reads one byte before its start
+PR2-units-C-buffer-overflow-3,PR2,units,Buffer overflow,Buffer overflow,String length or terminator,units.c,527,"525:       return buf;  /* already read some data so return success */
+526:   }
+527:   if (lastchar(buf) == '\\') {   /* If last char of buffer is \ then   */
+528:     ungetc('\\', file);           /* we don't know if it is followed by */
+529:     lastchar(buf) = 0;           /* a \n, so put it back and try again */",units.c:527,fgetscont tests lastchar(buf) (units.c:527) and on an empty buffer reads one byte before its start
+PR2-units-C-integer-overflow-1,PR2,units,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,units.c,384,"382: 
+383:   usemalloc = !*buf || !*bufsize;
+384:   *bufsize += BUFGROW;
+385:   if (usemalloc)
+386:     *buf = malloc(*bufsize);",units.c:384,growbuffer adds the requested size to the current one with no range check (units.c:384)
+PR2-units-C-integer-overflow-2,PR2,units,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,units.c,2591,"2589:   for(i=termcount;i>=1;i--) {
+2590:     saveq=*q;
+2591:     *q = coef[i] * *q + *p;
+2592:     *p = saveq;
+2593:   }",units.c:2591,float2rat multiplies the running numerator and denominator of the continued fraction with no range check (units.c:2591)
+PR2-units-C-integer-overflow-3,PR2,units,Integer or other numeric,Integer overflow,Signed arithmetic and shifts,units.c,2591,"2589:   for(i=termcount;i>=1;i--) {
+2590:     saveq=*q;
+2591:     *q = coef[i] * *q + *p;
+2592:     *p = saveq;
+2593:   }",units.c:2591; units.c:2594,"float2rat adds the next term of the continued fraction to that product with no range check (units.c:2591, 2594)"
+PR2-units-C-other-numeric-issue-1,PR2,units,Integer or other numeric,Other numeric issue,Float-to-integer conversions,units.c,2578,"2576:   termcount=0;
+2577:   while(1){
+2578:     coef[termcount] = (int) floor(x);
+2579:     fracpart = x-coef[termcount];
+2580:     if (fracpart < .001 || termcount==19) break;",units.c:2578,"float2rat converts a double to an int without checking the range, coef[termcount] = (int) floor(x) (units.c:2578), and the value can be far outside the int range"
+PR2-units-C-other-numeric-issue-2,PR2,units,Integer or other numeric,Other numeric issue,Float-to-integer conversions,units.c,3369,"3367:     return 0;
+3368: 
+3369:   sigdigits = floor(maxdigits - logfunc(fabs(original/remainder)));
+3370: 
+3371:   if (sigdigits < 0)",units.c:3369,getsigdigits converts a double to an int without checking the range (units.c:3369) and the argument is not a number when the remainder is zero
+PR2-units-C-other-numeric-issue-3,PR2,units,Integer or other numeric,Other numeric issue,Float-to-integer conversions,units.c,3395,"3393: 
+3394:   if (value != 0)
+3395:     digits -= ceil(logfunc(fabs(value)));
+3396: 
+3397:   mult_factor = pow((double) base, digits);",units.c:3395,round_digits converts a double to an int without checking the range (units.c:3395) and the argument is minus infinity on a zero value and not a number on a not a number value
+PR2-units-C-memory-leak-2,PR2,units,Memory leak,Memory leak,Lifetime or release,units.c,3762,"3760:       *listsize += 100;
+3761:       *list = (struct namedef *)
+3762:         realloc(*list,*listsize*sizeof(struct namedef));
+3763:       if (!*list){
+3764:         fprintf(stderr, ""%s: memory allocation error (addtolist)\n"",",units.c:3762,addtolist reallocates the unit list and the program never frees it (units.c:3762)
+PR2-units-C-null-pointer-dereference-1,PR2,units,Null pointer dereference,Null pointer dereference,Not covered by the eight,units.c,5577,"5575:   if (!value_shown) {  /* provide output if every value rounded to zero */
+5576:     logputs(""0 "");
+5577:     if (isdecimal(*lastunitstr))
+5578:       logputs(""* "");
+5579:     logputs(lastunitstr);",units.c:5577,"showunitlist tests isdecimal(*lastunitstr) after its loop over the unit list (units.c:5577). The loop sets lastunitstr only at the end of a pass (units.c:5569), and when getsigdigits returns zero on the first unit the loop is left at units.c:5513 with lastunitstr still null and no value shown, so the test loads through a null pointer and the program ends on a segmentation fault"
+PR2-cflow-C-other-numeric-issue-1,PR2,cflow,Integer or other numeric,Other numeric issue,Signed arithmetic and shifts,depmap.c,103,"101: {
+102:      unsigned *rptr = depmap_rowptr(dmap, row);
+103:      SETBIT(rptr, col);
+104: }
+105: ",depmap.c:103,"depmap_set sets a bit with 1 << (i % 32) on a signed one (SETBIT, src/depmap.c:103), and a shift by 31 gives a value int cannot represent"
+PR2-cflow-C-other-numeric-issue-2,PR2,cflow,Integer or other numeric,Other numeric issue,Signed arithmetic and shifts,depmap.c,110,"108: {
+109:      unsigned *rptr = depmap_rowptr(dmap, row);
+110:      return BITISSET(rptr, col);
+111: }
+112: ",depmap.c:110,"depmap_isset tests a bit with 1 << (i % 32) on a signed one (BITISSET, src/depmap.c:110), and a shift by 31 gives a value int cannot represent"
+PR2-cflow-C-memory-leak-1,PR2,cflow,Memory leak,Memory leak,Lifetime or release,src/rc.c,97,"95:      char **xargv;
+96: 
+97:      xargv = xmalloc(2*sizeof *xargv);
+98:      xargv[0] = **argv_ptr;
+99:      xargv[1] = NULL;",src/rc.c:97,sourcerc allocates the argument vector xargv (src/rc.c:97) and no path frees it when no option is added
+PR2-cflow-C-memory-leak-2,PR2,cflow,Memory leak,Memory leak,Lifetime or release,src/symbol.c,94,"92:      struct table_entry *tp, *ret;
+93: 
+94:      sym = xmalloc(sizeof(*sym));
+95:      memset(sym, 0, sizeof(*sym));
+96:      sym->type = SymUndefined;",src/symbol.c:94; src/parser.c:1291; src/linked-list.c:35; src/linked-list.c:45,"install allocates a symbol (src/symbol.c:94), and a symbol that is taken out of the symbol table while it still has references is never freed, with its lists of references, callers and callees"
+PR2-cflow-C-memory-leak-3,PR2,cflow,Memory leak,Memory leak,Lifetime or release,src/linked-list.c,23,"21: {
+22:      if (!*plist) {
+23: 	  struct linked_list *list = xmalloc(sizeof(*list));
+24: 	  list->free_data = NULL;
+25: 	  list->head = list->tail = NULL;",src/linked-list.c:23,"init_ident sets the caller and callee lists of an existing symbol to null (src/symbol.c:165) when get_symbol initializes the start symbol again, and the lists the symbol held are never freed"
+PR2-cflow-C-use-after-free-1,PR2,cflow,Use after free or invalid free,Use after free,Lifetime or release,src/parser.c,1328,"1326: 	  if (!data_in_list(caller, sp->caller))
+1327: 	       linked_list_append(&sp->caller, caller);
+1328: 	  if (!data_in_list(sp, caller->callee))
+1329: 	       linked_list_append(&caller->callee, sp);
+1330:      }",src/parser.c:1328; src/parser.c:1314; src/linked-list.c:22; src/linked-list.c:26; src/linked-list.c:28,"delete_symbol frees a symbol (src/symbol.c:215) that the global caller still points to, and reference and call then read and extend its list of callees (src/parser.c:1328, 1314)"
+TRACTOR-011_uninit_char_ptr-C-uninitialized-memory-access-1,TRACTOR,011_uninit_char_ptr,Uninitialized memory access,Uninitialized memory access,Not covered by the eight,main.c,37,"35: {
+36:     char *data;
+37:     printLine(data);
+38: }
+39: ",main.c:37,bad() passes char *data that is never set to printLine (main.c:36-37)
+TRACTOR-012_uninit_int_ptr-C-uninitialized-memory-access-1,TRACTOR,012_uninit_int_ptr,Uninitialized memory access,Uninitialized memory access,Not covered by the eight,main.c,34,"32: {
+33:     int *data;
+34:     printIntPtrLine(data);
+35: }
+36: ",main.c:34,bad() reads through int *data that is never set (main.c:33-34)
+TRACTOR-022_stdlib_div-C-other-numeric-issue-1,TRACTOR,022_stdlib_div,Integer or other numeric,Other numeric issue,Not covered by the eight,main.c,30,"28:     int x = 1, y = 1;
+29:     scanf(""%d %d"", &x, &y);
+30:     div_t result = div(x, y);
+31:     printf(""quotient: %d, remainder: %d\n"", result.quot, result.rem);
+32:     return 0;",main.c:30,"div(x, y) with y equal to 0 (main.c:30)"
+TRACTOR-strcmp-C-uninitialized-memory-access-1,TRACTOR,strcmp,Uninitialized memory access,Uninitialized memory access,String length or terminator,main.c,570,"568:     parse_command(input, command, args, &arg_count);
+569: 
+570:     if (strlen(command) == 0) {
+571:         return;
+572:     }",main.c:570,process_command reads command[] that parse_command leaves unset when the line holds no token (main.c:570)
+TRACTOR-strcpy-C-uninitialized-memory-access-1,TRACTOR,strcpy,Uninitialized memory access,Uninitialized memory access,String length or terminator,main.c,41,"39:     uint32_t flags;
+40:     size_t input_len, ref_len;
+41:     char input_buffer[MAX_BUFFER_SIZE];
+42:     char ref_buffer[MAX_BUFFER_SIZE];
+43: ",main.c:41; main.c:42; lib.c:64,"the string functions of lib.c read input_buffer and ref_buffer past the bytes the program stored, since no terminator is written (main.c:41-42)"
+PR2-indent-C-uninitialized-memory-access-1,PR2,indent,Uninitialized memory access,Uninitialized memory access,Not covered by the eight,src/output.c,917,"915:               i < parser_state_tos->paren_indents_size; ++i)
+916:          {
+917:             if (parser_state_tos->paren_indents[i] >= (ptr - s_code))
+918:             {
+919:                parser_state_tos->paren_indents[i] -= offset;",src/output.c:917,"dump_line_code reads entries of paren_indents that were never set, in the array xrealloc grows (src/output.c:917)"
+PR2-indent-C-uninitialized-memory-access-2,PR2,indent,Uninitialized memory access,Uninitialized memory access,Not covered by the eight,src/code_io.c,92,"90:    const char * p)
+91: {
+92:     while ((*p == ' ') || (*p == TAB))
+93:     {
+94:         p++;",src/code_io.c:92,skip_horiz_space reads a byte of the input buffer that was never set (src/code_io.c:92)
+PR2-mcsim-C-uninitialized-memory-access-1,PR2,mcsim,Uninitialized memory access,Uninitialized memory access,Not covered by the eight,mod/lexerr.c,187,"185:     printf(""%s\n"", szAltMsg);
+186: 
+187:   if (bFatal) {
+188:     printf(""One or more fatal errors: Exiting...\n\n"");
+189:     exit (wCode);",mod/lexerr.c:187,"MakeStringBuffer never sets the error counter of the buffer, which ReportError reads (mod/lexerr.c:187)"
+PR2-mcsim-C-uninitialized-memory-access-2,PR2,mcsim,Uninitialized memory access,Uninitialized memory access,Not covered by the eight,mod/lex.c,604,"602: 
+603:   /* try to get closing parenthesis if not already gotten */
+604:   if (!(bOK = (szPunct[0] == CH_RPAREN ||
+605:                GetPunct (pibIn, szPunct, CH_RPAREN)))) {
+606:     szPunct[1] = CH_RPAREN;",mod/lex.c:604,"GetFuncArgs reports success although it stopped early (mod/lex.c:604), so its callers read arguments that were never set"
+PR2-mcsim-C-uninitialized-memory-access-3,PR2,mcsim,Uninitialized memory access,Uninitialized memory access,Not covered by the eight,mod/modi.c,224,"222: 
+223:   if (!GetPunct(pibIn, szPunct, '[')) { /* scalar */
+224:     if (szPunct[0] == '=') { /* read assignment */
+225:       GetStatement(pibIn, szEqn, iKWCode);
+226:       UnrollEquation(pibIn, 0, szEqn, szEqnU);",mod/modi.c:224,ProcessIdentifier reads szPunct although no punctuation was read (mod/modi.c:224)
+PR2-mcsim-C-uninitialized-memory-access-4,PR2,mcsim,Uninitialized memory access,Uninitialized memory access,String length or terminator,mod/lex.c,1246,"1244:   int j = 0, k = 0, m;
+1245:   BOOL bExpress = FALSE;
+1246:   PSTRLEX szExpression;
+1247: 
+1248:   while ((szEqn[j] != '\0') && (k < MAX_EQN - 1)) {",mod/lex.c:1246,"UnrollEquation reports an error with szExpression before the string is terminated, and ReportError prints it (mod/lex.c:1246, mod/lexerr.c:91)"

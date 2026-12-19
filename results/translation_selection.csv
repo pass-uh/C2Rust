@@ -1,0 +1,14 @@
+benchmark,implementation,published,built,passed
+TRACTOR,ACTOR Claude Code,110,109,54
+TRACTOR,ACTOR Codex,109,109,51
+TRACTOR,C2Rust,58,56,55
+TRACTOR,Laertes,58,55,54
+TRACTOR,C2SaferRust,59,54,41
+TRACTOR,SmartC2Rust,110,48,39
+CRUST-Bench,SACTOR,50,8,7
+CoreUtils,C2Rust,7,7,7
+CoreUtils,C2SaferRust,7,7,4
+CoreUtils,Claude Code,7,7,4
+CoreUtils,uutils,7,7,7
+PR2,PR2,29,9,9
+RustMap,RustMap,125,1,1

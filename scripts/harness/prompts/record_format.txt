@@ -1,0 +1,7 @@
+Each recorded call is one JSON object. args: the arguments after argv[0], each base64. cwd: the folder the
+test ran in. env: the recorded environment variables. stdin: the kind of standard input (fifo, sock, reg, chr:1:3 for
+/dev/null, closed); stdin_data: its bytes in base64 (for reg, from the offset stdin_off); stdin_eof. stdout: the kind
+of standard output (reg, fifo, chr:1:3, chr:1:7 for /dev/full, closed); stdout_ino, stdout_append. files: the files the
+arguments name, keyed by the path in base64, each with kind (reg, dir, fifo, chr:M:N), mode, ino, data in base64 for a
+readable regular file, and unreadable for one that could not be read. The calls are shown below in short form: bytes
+are shown as Python byte strings and long data is cut, but the converter is given the real files.

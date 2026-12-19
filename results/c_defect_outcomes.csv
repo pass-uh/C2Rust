@@ -1,0 +1,230 @@
+benchmark,program,implementation,c_defect_cause,outcome,rust_check,rust_code_change
+CRUST-Bench,geofence,SACTOR,CRUST-Bench-geofence-C-invalid-stack-allocation-1,removed,,ownership or allocation change
+CRUST-Bench,geofence,SACTOR,CRUST-Bench-geofence-C-memory-leak-1,removed,,ownership or allocation change
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-other-numeric-issue-1,prevented with a panic,overflow check,
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-other-numeric-issue-2,not reached,,checked arithmetic
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-other-numeric-issue-3,not reached,,checked arithmetic
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-other-numeric-issue-4,masked,,wrapping or saturating arithmetic
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-other-numeric-issue-5,masked,,wrapping or saturating arithmetic
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-other-numeric-issue-6,masked,,wrapping or saturating arithmetic
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-other-numeric-issue-7,masked,,wrapping or saturating arithmetic
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-other-numeric-issue-8,masked,,wrapping or saturating arithmetic
+CRUST-Bench,libwecan,SACTOR,CRUST-Bench-libwecan-C-other-numeric-issue-9,masked,,wrapping or saturating arithmetic
+TRACTOR,001_perlin_noise,ACTOR Claude Code,TRACTOR-001_perlin_noise-C-other-numeric-issue-1,prevented with a panic,overflow check,checked arithmetic; explicit guard; wrapping or saturating arithmetic
+TRACTOR,001_perlin_noise,ACTOR Codex,TRACTOR-001_perlin_noise-C-other-numeric-issue-1,prevented with a panic,overflow check,checked arithmetic; explicit guard; wrapping or saturating arithmetic
+TRACTOR,001_perlin_noise,C2Rust,TRACTOR-001_perlin_noise-C-other-numeric-issue-1,prevented with a panic,overflow check,checked arithmetic; wrapping or saturating arithmetic
+TRACTOR,001_perlin_noise,C2SaferRust,TRACTOR-001_perlin_noise-C-other-numeric-issue-1,prevented with a panic,overflow check,checked arithmetic; wrapping or saturating arithmetic
+TRACTOR,001_perlin_noise,Laertes,TRACTOR-001_perlin_noise-C-other-numeric-issue-1,prevented with a panic,overflow check,checked arithmetic; wrapping or saturating arithmetic
+TRACTOR,001_perlin_noise,ACTOR Claude Code,TRACTOR-001_perlin_noise-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy; checked arithmetic
+TRACTOR,001_perlin_noise,ACTOR Codex,TRACTOR-001_perlin_noise-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy; checked arithmetic
+TRACTOR,001_perlin_noise,C2Rust,TRACTOR-001_perlin_noise-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy; checked arithmetic; raw pointer kept
+TRACTOR,001_perlin_noise,C2SaferRust,TRACTOR-001_perlin_noise-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy; checked arithmetic; wrapping or saturating arithmetic
+TRACTOR,001_perlin_noise,Laertes,TRACTOR-001_perlin_noise-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy; checked arithmetic; raw pointer kept
+TRACTOR,009_stack_buffer_overflow,ACTOR Claude Code,TRACTOR-009_stack_buffer_overflow-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy
+TRACTOR,009_stack_buffer_overflow,ACTOR Codex,TRACTOR-009_stack_buffer_overflow-C-buffer-overflow-1,retained,,wrapping or saturating arithmetic; raw pointer kept
+TRACTOR,009_stack_buffer_overflow,C2Rust,TRACTOR-009_stack_buffer_overflow-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy
+TRACTOR,009_stack_buffer_overflow,Laertes,TRACTOR-009_stack_buffer_overflow-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy
+TRACTOR,009_stack_buffer_overflow,SmartC2Rust,TRACTOR-009_stack_buffer_overflow-C-buffer-overflow-1,prevented without a panic,,explicit guard
+TRACTOR,015_return_stack_buffer,ACTOR Claude Code,TRACTOR-015_return_stack_buffer-C-use-after-free-1,removed,,
+TRACTOR,015_return_stack_buffer,ACTOR Codex,TRACTOR-015_return_stack_buffer-C-use-after-free-1,removed,,
+TRACTOR,015_return_stack_buffer,C2Rust,TRACTOR-015_return_stack_buffer-C-use-after-free-1,retained,,raw pointer kept
+TRACTOR,015_return_stack_buffer,C2SaferRust,TRACTOR-015_return_stack_buffer-C-use-after-free-1,removed,,explicit guard
+TRACTOR,015_return_stack_buffer,Laertes,TRACTOR-015_return_stack_buffer-C-use-after-free-1,retained,,raw pointer kept
+TRACTOR,015_return_stack_buffer,SmartC2Rust,TRACTOR-015_return_stack_buffer-C-use-after-free-1,removed,,ownership or allocation change
+TRACTOR,016_divide_by_zero_float,ACTOR Claude Code,TRACTOR-016_divide_by_zero_float-C-other-numeric-issue-1,prevented without a panic,,
+TRACTOR,016_divide_by_zero_float,ACTOR Codex,TRACTOR-016_divide_by_zero_float-C-other-numeric-issue-1,masked,,wrapping or saturating arithmetic
+TRACTOR,016_divide_by_zero_float,C2Rust,TRACTOR-016_divide_by_zero_float-C-other-numeric-issue-1,masked,,wrapping or saturating arithmetic
+TRACTOR,016_divide_by_zero_float,C2SaferRust,TRACTOR-016_divide_by_zero_float-C-other-numeric-issue-1,masked,,wrapping or saturating arithmetic
+TRACTOR,016_divide_by_zero_float,Laertes,TRACTOR-016_divide_by_zero_float-C-other-numeric-issue-1,masked,,wrapping or saturating arithmetic
+TRACTOR,016_divide_by_zero_float,SmartC2Rust,TRACTOR-016_divide_by_zero_float-C-other-numeric-issue-1,masked,,wrapping or saturating arithmetic
+TRACTOR,017_signed_length_confusion,ACTOR Claude Code,TRACTOR-017_signed_length_confusion-C-buffer-overflow-1,prevented without a panic,,explicit guard
+TRACTOR,017_signed_length_confusion,ACTOR Codex,TRACTOR-017_signed_length_confusion-C-buffer-overflow-1,retained,,
+TRACTOR,017_signed_length_confusion,C2Rust,TRACTOR-017_signed_length_confusion-C-buffer-overflow-1,retained,,
+TRACTOR,017_signed_length_confusion,C2SaferRust,TRACTOR-017_signed_length_confusion-C-buffer-overflow-1,prevented without a panic,,explicit guard
+TRACTOR,017_signed_length_confusion,Laertes,TRACTOR-017_signed_length_confusion-C-buffer-overflow-1,retained,,
+TRACTOR,017_signed_length_confusion,SmartC2Rust,TRACTOR-017_signed_length_confusion-C-buffer-overflow-1,prevented without a panic,,explicit guard
+TRACTOR,018_stack_buffer_overflow_loop1,ACTOR Claude Code,TRACTOR-018_stack_buffer_overflow_loop1-C-buffer-overflow-1,removed,,ownership or allocation change
+TRACTOR,018_stack_buffer_overflow_loop1,ACTOR Codex,TRACTOR-018_stack_buffer_overflow_loop1-C-buffer-overflow-1,removed,,ownership or allocation change
+TRACTOR,018_stack_buffer_overflow_loop1,C2Rust,TRACTOR-018_stack_buffer_overflow_loop1-C-buffer-overflow-1,retained,,ownership or allocation change; raw pointer kept
+TRACTOR,018_stack_buffer_overflow_loop1,C2SaferRust,TRACTOR-018_stack_buffer_overflow_loop1-C-buffer-overflow-1,removed,,ownership or allocation change
+TRACTOR,018_stack_buffer_overflow_loop1,Laertes,TRACTOR-018_stack_buffer_overflow_loop1-C-buffer-overflow-1,retained,,raw pointer kept
+TRACTOR,018_stack_buffer_overflow_loop1,SmartC2Rust,TRACTOR-018_stack_buffer_overflow_loop1-C-buffer-overflow-1,removed,,ownership or allocation change
+TRACTOR,021_complex_goto,ACTOR Claude Code,TRACTOR-021_complex_goto-C-integer-overflow-1,not reached,,checked arithmetic
+TRACTOR,021_complex_goto,ACTOR Codex,TRACTOR-021_complex_goto-C-integer-overflow-1,masked,,wrapping or saturating arithmetic
+TRACTOR,021_complex_goto,C2Rust,TRACTOR-021_complex_goto-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,021_complex_goto,Laertes,TRACTOR-021_complex_goto-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,021_complex_goto,SmartC2Rust,TRACTOR-021_complex_goto-C-integer-overflow-1,not reached,,checked arithmetic
+TRACTOR,024_struct_and_static,ACTOR Claude Code,TRACTOR-024_struct_and_static-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,024_struct_and_static,ACTOR Codex,TRACTOR-024_struct_and_static-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,024_struct_and_static,C2Rust,TRACTOR-024_struct_and_static-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,024_struct_and_static,C2SaferRust,TRACTOR-024_struct_and_static-C-integer-overflow-1,not reached,,checked arithmetic
+TRACTOR,024_struct_and_static,Laertes,TRACTOR-024_struct_and_static-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,024_struct_and_static,SmartC2Rust,TRACTOR-024_struct_and_static-C-integer-overflow-1,not reached,,checked arithmetic
+TRACTOR,028_strchr,ACTOR Claude Code,TRACTOR-028_strchr-C-buffer-overflow-1,removed,,
+TRACTOR,028_strchr,ACTOR Codex,TRACTOR-028_strchr-C-buffer-overflow-1,removed,,
+TRACTOR,028_strchr,C2Rust,TRACTOR-028_strchr-C-buffer-overflow-1,retained,,
+TRACTOR,028_strchr,C2SaferRust,TRACTOR-028_strchr-C-buffer-overflow-1,removed,,ownership or allocation change
+TRACTOR,028_strchr,Laertes,TRACTOR-028_strchr-C-buffer-overflow-1,retained,,
+TRACTOR,028_strchr,SmartC2Rust,TRACTOR-028_strchr-C-buffer-overflow-1,removed,,
+TRACTOR,029_strcspn,ACTOR Claude Code,TRACTOR-029_strcspn-C-buffer-overflow-1,removed,,explicit guard
+TRACTOR,029_strcspn,ACTOR Codex,TRACTOR-029_strcspn-C-buffer-overflow-1,prevented without a panic,,explicit guard
+TRACTOR,029_strcspn,C2Rust,TRACTOR-029_strcspn-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy; wrapping or saturating arithmetic; raw pointer kept
+TRACTOR,029_strcspn,C2SaferRust,TRACTOR-029_strcspn-C-buffer-overflow-1,removed,,ownership or allocation change
+TRACTOR,029_strcspn,Laertes,TRACTOR-029_strcspn-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy; wrapping or saturating arithmetic; raw pointer kept
+TRACTOR,029_strcspn,SmartC2Rust,TRACTOR-029_strcspn-C-buffer-overflow-1,prevented without a panic,,explicit guard
+TRACTOR,029_strcspn,ACTOR Claude Code,TRACTOR-029_strcspn-C-buffer-overflow-2,prevented without a panic,,
+TRACTOR,029_strcspn,ACTOR Codex,TRACTOR-029_strcspn-C-buffer-overflow-2,prevented without a panic,,explicit guard
+TRACTOR,029_strcspn,C2Rust,TRACTOR-029_strcspn-C-buffer-overflow-2,prevented with a panic,bounds check,bounds aware indexing or copy; wrapping or saturating arithmetic; raw pointer kept
+TRACTOR,029_strcspn,C2SaferRust,TRACTOR-029_strcspn-C-buffer-overflow-2,removed,,ownership or allocation change
+TRACTOR,029_strcspn,Laertes,TRACTOR-029_strcspn-C-buffer-overflow-2,prevented with a panic,bounds check,bounds aware indexing or copy; wrapping or saturating arithmetic; raw pointer kept
+TRACTOR,029_strcspn,SmartC2Rust,TRACTOR-029_strcspn-C-buffer-overflow-2,prevented without a panic,,
+TRACTOR,030_mutable_buffer_overlap_extrahard,ACTOR Claude Code,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-1,masked,,wrapping or saturating arithmetic
+TRACTOR,030_mutable_buffer_overlap_extrahard,ACTOR Codex,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-1,masked,,wrapping or saturating arithmetic
+TRACTOR,030_mutable_buffer_overlap_extrahard,C2Rust,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic; raw pointer kept
+TRACTOR,030_mutable_buffer_overlap_extrahard,C2SaferRust,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,030_mutable_buffer_overlap_extrahard,Laertes,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic; raw pointer kept
+TRACTOR,030_mutable_buffer_overlap_extrahard,ACTOR Claude Code,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-2,masked,,wrapping or saturating arithmetic
+TRACTOR,030_mutable_buffer_overlap_extrahard,ACTOR Codex,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-2,masked,,wrapping or saturating arithmetic
+TRACTOR,030_mutable_buffer_overlap_extrahard,C2Rust,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-2,prevented with a panic,overflow check,checked arithmetic; raw pointer kept
+TRACTOR,030_mutable_buffer_overlap_extrahard,C2SaferRust,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-2,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,030_mutable_buffer_overlap_extrahard,Laertes,TRACTOR-030_mutable_buffer_overlap_extrahard-C-integer-overflow-2,prevented with a panic,overflow check,checked arithmetic; raw pointer kept
+TRACTOR,040_storage_class_auto,ACTOR Claude Code,TRACTOR-040_storage_class_auto-C-integer-overflow-1,masked,,wrapping or saturating arithmetic
+TRACTOR,040_storage_class_auto,ACTOR Codex,TRACTOR-040_storage_class_auto-C-integer-overflow-1,masked,,wrapping or saturating arithmetic
+TRACTOR,040_storage_class_auto,C2Rust,TRACTOR-040_storage_class_auto-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,040_storage_class_auto,C2SaferRust,TRACTOR-040_storage_class_auto-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,040_storage_class_auto,Laertes,TRACTOR-040_storage_class_auto-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,040_storage_class_auto,SmartC2Rust,TRACTOR-040_storage_class_auto-C-integer-overflow-1,not reached,,checked arithmetic
+TRACTOR,041_storage_class_register,ACTOR Claude Code,TRACTOR-041_storage_class_register-C-integer-overflow-1,masked,,wrapping or saturating arithmetic
+TRACTOR,041_storage_class_register,ACTOR Codex,TRACTOR-041_storage_class_register-C-integer-overflow-1,masked,,wrapping or saturating arithmetic
+TRACTOR,041_storage_class_register,C2Rust,TRACTOR-041_storage_class_register-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,041_storage_class_register,C2SaferRust,TRACTOR-041_storage_class_register-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,041_storage_class_register,Laertes,TRACTOR-041_storage_class_register-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,041_storage_class_register,SmartC2Rust,TRACTOR-041_storage_class_register-C-integer-overflow-1,not reached,,checked arithmetic
+TRACTOR,memmove,ACTOR Claude Code,TRACTOR-memmove-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy
+TRACTOR,memmove,ACTOR Codex,TRACTOR-memmove-C-buffer-overflow-1,prevented with a panic,bounds check,bounds aware indexing or copy
+TRACTOR,memmove,C2Rust,TRACTOR-memmove-C-buffer-overflow-1,retained,,bounds aware indexing or copy; raw pointer kept
+TRACTOR,memmove,C2SaferRust,TRACTOR-memmove-C-buffer-overflow-1,retained,,bounds aware indexing or copy; raw pointer kept
+TRACTOR,memmove,Laertes,TRACTOR-memmove-C-buffer-overflow-1,retained,,bounds aware indexing or copy; raw pointer kept
+TRACTOR,mutable-duplication-dag,ACTOR Codex,TRACTOR-mutable-duplication-dag-C-use-after-free-1,removed,,wrapping or saturating arithmetic; ownership or allocation change
+TRACTOR,mutable-duplication-dag,C2Rust,TRACTOR-mutable-duplication-dag-C-use-after-free-1,retained,,checked arithmetic; ownership or allocation change; raw pointer kept
+TRACTOR,mutable-duplication-dag,C2SaferRust,TRACTOR-mutable-duplication-dag-C-use-after-free-1,retained,,checked arithmetic; explicit guard; ownership or allocation change; raw pointer kept
+TRACTOR,mutable-duplication-dag,Laertes,TRACTOR-mutable-duplication-dag-C-use-after-free-1,retained,,checked arithmetic; explicit guard; ownership or allocation change; raw pointer kept
+TRACTOR,mutable-duplication-dag,ACTOR Codex,TRACTOR-mutable-duplication-dag-C-memory-leak-1,removed,,ownership or allocation change
+TRACTOR,mutable-duplication-dag,C2Rust,TRACTOR-mutable-duplication-dag-C-memory-leak-1,retained,,ownership or allocation change; raw pointer kept
+TRACTOR,mutable-duplication-dag,C2SaferRust,TRACTOR-mutable-duplication-dag-C-memory-leak-1,retained,,ownership or allocation change; raw pointer kept
+TRACTOR,mutable-duplication-dag,Laertes,TRACTOR-mutable-duplication-dag-C-memory-leak-1,retained,,ownership or allocation change; raw pointer kept
+TRACTOR,mutable-duplication-dag,ACTOR Codex,TRACTOR-mutable-duplication-dag-C-integer-overflow-1,masked,,bounds aware indexing or copy; wrapping or saturating arithmetic; ownership or allocation change
+TRACTOR,mutable-duplication-dag,C2Rust,TRACTOR-mutable-duplication-dag-C-integer-overflow-1,prevented with a panic,overflow check,bounds aware indexing or copy; checked arithmetic; wrapping or saturating arithmetic; ownership or allocation change; raw pointer kept
+TRACTOR,mutable-duplication-dag,C2SaferRust,TRACTOR-mutable-duplication-dag-C-integer-overflow-1,prevented with a panic,overflow check,bounds aware indexing or copy; checked arithmetic; wrapping or saturating arithmetic; ownership or allocation change; raw pointer kept
+TRACTOR,mutable-duplication-dag,Laertes,TRACTOR-mutable-duplication-dag-C-integer-overflow-1,prevented with a panic,overflow check,bounds aware indexing or copy; checked arithmetic; wrapping or saturating arithmetic; ownership or allocation change; raw pointer kept
+TRACTOR,strcmp,ACTOR Claude Code,TRACTOR-strcmp-C-buffer-overflow-1,removed,,ownership or allocation change
+TRACTOR,strcmp,C2Rust,TRACTOR-strcmp-C-buffer-overflow-1,retained,,raw pointer kept
+TRACTOR,strcmp,C2SaferRust,TRACTOR-strcmp-C-buffer-overflow-1,retained,,raw pointer kept
+TRACTOR,strcmp,Laertes,TRACTOR-strcmp-C-buffer-overflow-1,retained,,raw pointer kept
+TRACTOR,strcpy,ACTOR Claude Code,TRACTOR-strcpy-C-buffer-overflow-1,prevented without a panic,,explicit guard
+TRACTOR,strcpy,ACTOR Codex,TRACTOR-strcpy-C-buffer-overflow-1,retained,,wrapping or saturating arithmetic; raw pointer kept
+TRACTOR,strcpy,C2Rust,TRACTOR-strcpy-C-buffer-overflow-1,retained,,wrapping or saturating arithmetic; raw pointer kept
+TRACTOR,strcpy,C2SaferRust,TRACTOR-strcpy-C-buffer-overflow-1,retained,,wrapping or saturating arithmetic; raw pointer kept
+TRACTOR,strcpy,Laertes,TRACTOR-strcpy-C-buffer-overflow-1,retained,,wrapping or saturating arithmetic; raw pointer kept
+TRACTOR,tu_linkage,ACTOR Claude Code,TRACTOR-tu_linkage-C-other-numeric-issue-1,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,ACTOR Codex,TRACTOR-tu_linkage-C-other-numeric-issue-1,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,C2Rust,TRACTOR-tu_linkage-C-other-numeric-issue-1,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,C2SaferRust,TRACTOR-tu_linkage-C-other-numeric-issue-1,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,ACTOR Claude Code,TRACTOR-tu_linkage-C-integer-overflow-1,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,ACTOR Codex,TRACTOR-tu_linkage-C-integer-overflow-1,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,C2Rust,TRACTOR-tu_linkage-C-integer-overflow-1,not reached,,checked arithmetic
+TRACTOR,tu_linkage,C2SaferRust,TRACTOR-tu_linkage-C-integer-overflow-1,not reached,,checked arithmetic
+TRACTOR,tu_linkage,ACTOR Claude Code,TRACTOR-tu_linkage-C-integer-overflow-2,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,ACTOR Codex,TRACTOR-tu_linkage-C-integer-overflow-2,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,C2Rust,TRACTOR-tu_linkage-C-integer-overflow-2,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,tu_linkage,C2SaferRust,TRACTOR-tu_linkage-C-integer-overflow-2,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,tu_linkage,ACTOR Claude Code,TRACTOR-tu_linkage-C-invalid-stack-allocation-1,removed,,ownership or allocation change
+TRACTOR,tu_linkage,ACTOR Codex,TRACTOR-tu_linkage-C-invalid-stack-allocation-1,removed,,ownership or allocation change
+TRACTOR,tu_linkage,C2Rust,TRACTOR-tu_linkage-C-invalid-stack-allocation-1,removed,,ownership or allocation change
+TRACTOR,tu_linkage,C2SaferRust,TRACTOR-tu_linkage-C-invalid-stack-allocation-1,removed,,ownership or allocation change
+TRACTOR,tu_linkage,ACTOR Claude Code,TRACTOR-tu_linkage-C-integer-overflow-3,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,ACTOR Codex,TRACTOR-tu_linkage-C-integer-overflow-3,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,C2Rust,TRACTOR-tu_linkage-C-integer-overflow-3,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,tu_linkage,C2SaferRust,TRACTOR-tu_linkage-C-integer-overflow-3,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,tu_linkage,ACTOR Claude Code,TRACTOR-tu_linkage-C-integer-overflow-4,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,ACTOR Codex,TRACTOR-tu_linkage-C-integer-overflow-4,masked,,wrapping or saturating arithmetic
+TRACTOR,tu_linkage,C2Rust,TRACTOR-tu_linkage-C-integer-overflow-4,prevented with a panic,overflow check,checked arithmetic
+TRACTOR,tu_linkage,C2SaferRust,TRACTOR-tu_linkage-C-integer-overflow-4,prevented with a panic,overflow check,checked arithmetic
+CoreUtils,uniq,C2Rust,CoreUtils-uniq-C-reachable-unreachable-point-1,prevented with a panic,explicit guard,explicit guard
+CoreUtils,uniq,C2SaferRust,CoreUtils-uniq-C-reachable-unreachable-point-1,prevented with a panic,assertion,explicit guard
+CoreUtils,uniq,Claude Code,CoreUtils-uniq-C-reachable-unreachable-point-1,removed,,
+CoreUtils,uniq,uutils,CoreUtils-uniq-C-reachable-unreachable-point-1,removed,,
+PR2,indent,PR2,PR2-indent-C-memory-leak-1,retained,,interface change
+PR2,indent,PR2,PR2-indent-C-memory-leak-2,retained,,interface change
+PR2,indent,PR2,PR2-indent-C-memory-leak-3,retained,,interface change
+PR2,indent,PR2,PR2-indent-C-memory-leak-4,retained,,interface change
+PR2,indent,PR2,PR2-indent-C-memory-leak-5,retained,,interface change
+PR2,indent,PR2,PR2-indent-C-other-numeric-issue-1,prevented with a panic,overflow check,checked arithmetic
+PR2,indent,PR2,PR2-indent-C-other-numeric-issue-2,prevented with a panic,overflow check,checked arithmetic
+PR2,indent,PR2,PR2-indent-C-other-numeric-issue-3,prevented with a panic,overflow check,checked arithmetic
+PR2,indent,PR2,PR2-indent-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+PR2,indent,PR2,PR2-indent-C-buffer-overflow-1,retained,,raw pointer kept
+PR2,mcsim,PR2,PR2-mcsim-C-memory-leak-1,retained,,interface change
+PR2,mcsim,PR2,PR2-mcsim-C-memory-leak-2,retained,,
+PR2,mcsim,PR2,PR2-mcsim-C-buffer-overflow-1,retained,,raw pointer kept
+PR2,mcsim,PR2,PR2-mcsim-C-buffer-overflow-2,retained,,raw pointer kept
+PR2,mcsim,PR2,PR2-mcsim-C-double-free-or-invalid-free-1,retained,,raw pointer kept
+PR2,mcsim,PR2,PR2-mcsim-C-buffer-overflow-3,retained,,raw pointer kept
+PR2,mcsim,PR2,PR2-mcsim-C-buffer-overflow-4,retained,,raw pointer kept
+PR2,mcsim,PR2,PR2-mcsim-C-buffer-overflow-5,retained,,raw pointer kept
+PR2,mcsim,PR2,PR2-mcsim-C-buffer-overflow-6,retained,,raw pointer kept
+PR2,mcsim,PR2,PR2-mcsim-C-other-numeric-issue-1,prevented with a panic,division by zero check,checked arithmetic
+PR2,mcsim,PR2,PR2-mcsim-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+PR2,mcsim,PR2,PR2-mcsim-C-buffer-overflow-7,prevented with a panic,bounds check,bounds aware indexing or copy
+PR2,mcsim,PR2,PR2-mcsim-C-buffer-overflow-8,not reached,,
+PR2,units,PR2,PR2-units-C-memory-leak-1,retained,,
+PR2,units,PR2,PR2-units-C-buffer-overflow-1,retained,,raw pointer kept
+PR2,units,PR2,PR2-units-C-buffer-overflow-2,retained,,raw pointer kept
+PR2,units,PR2,PR2-units-C-buffer-overflow-3,retained,,raw pointer kept
+PR2,units,PR2,PR2-units-C-integer-overflow-1,prevented with a panic,overflow check,checked arithmetic
+PR2,units,PR2,PR2-units-C-integer-overflow-2,prevented with a panic,overflow check,checked arithmetic
+PR2,units,PR2,PR2-units-C-integer-overflow-3,not reached,,
+PR2,units,PR2,PR2-units-C-other-numeric-issue-1,masked,,
+PR2,units,PR2,PR2-units-C-other-numeric-issue-2,masked,,
+PR2,units,PR2,PR2-units-C-other-numeric-issue-3,masked,,
+PR2,units,PR2,PR2-units-C-memory-leak-2,retained,,
+PR2,units,PR2,PR2-units-C-null-pointer-dereference-1,retained,,raw pointer kept
+PR2,cflow,PR2,PR2-cflow-C-other-numeric-issue-1,masked,,
+PR2,cflow,PR2,PR2-cflow-C-other-numeric-issue-2,masked,,
+PR2,cflow,PR2,PR2-cflow-C-memory-leak-1,retained,,
+PR2,cflow,PR2,PR2-cflow-C-memory-leak-2,retained,,
+PR2,cflow,PR2,PR2-cflow-C-memory-leak-3,retained,,
+PR2,cflow,PR2,PR2-cflow-C-use-after-free-1,retained,,raw pointer kept
+TRACTOR,011_uninit_char_ptr,ACTOR Claude Code,TRACTOR-011_uninit_char_ptr-C-uninitialized-memory-access-1,prevented without a panic,,variable set at declaration
+TRACTOR,011_uninit_char_ptr,ACTOR Codex,TRACTOR-011_uninit_char_ptr-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,011_uninit_char_ptr,C2Rust,TRACTOR-011_uninit_char_ptr-C-uninitialized-memory-access-1,prevented without a panic,,variable set at declaration
+TRACTOR,011_uninit_char_ptr,C2SaferRust,TRACTOR-011_uninit_char_ptr-C-uninitialized-memory-access-1,prevented without a panic,,variable set at declaration
+TRACTOR,011_uninit_char_ptr,Laertes,TRACTOR-011_uninit_char_ptr-C-uninitialized-memory-access-1,prevented without a panic,,variable set at declaration
+TRACTOR,011_uninit_char_ptr,SmartC2Rust,TRACTOR-011_uninit_char_ptr-C-uninitialized-memory-access-1,prevented without a panic,,variable set at declaration
+TRACTOR,012_uninit_int_ptr,ACTOR Claude Code,TRACTOR-012_uninit_int_ptr-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,012_uninit_int_ptr,ACTOR Codex,TRACTOR-012_uninit_int_ptr-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,012_uninit_int_ptr,C2Rust,TRACTOR-012_uninit_int_ptr-C-uninitialized-memory-access-1,prevented with a panic,null pointer check,variable set at declaration
+TRACTOR,012_uninit_int_ptr,Laertes,TRACTOR-012_uninit_int_ptr-C-uninitialized-memory-access-1,prevented with a panic,null pointer check,variable set at declaration
+TRACTOR,012_uninit_int_ptr,C2SaferRust,TRACTOR-012_uninit_int_ptr-C-uninitialized-memory-access-1,prevented without a panic,,explicit guard; variable set at declaration
+TRACTOR,012_uninit_int_ptr,SmartC2Rust,TRACTOR-012_uninit_int_ptr-C-uninitialized-memory-access-1,removed,,
+TRACTOR,022_stdlib_div,ACTOR Claude Code,TRACTOR-022_stdlib_div-C-other-numeric-issue-1,prevented with a panic,division by zero check,checked arithmetic
+TRACTOR,022_stdlib_div,ACTOR Codex,TRACTOR-022_stdlib_div-C-other-numeric-issue-1,retained,,
+TRACTOR,022_stdlib_div,C2Rust,TRACTOR-022_stdlib_div-C-other-numeric-issue-1,retained,,
+TRACTOR,022_stdlib_div,Laertes,TRACTOR-022_stdlib_div-C-other-numeric-issue-1,retained,,
+TRACTOR,022_stdlib_div,SmartC2Rust,TRACTOR-022_stdlib_div-C-other-numeric-issue-1,prevented with a panic,division by zero check,checked arithmetic
+TRACTOR,strcmp,ACTOR Claude Code,TRACTOR-strcmp-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,strcmp,C2Rust,TRACTOR-strcmp-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,strcmp,C2SaferRust,TRACTOR-strcmp-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,strcmp,Laertes,TRACTOR-strcmp-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,strcpy,ACTOR Claude Code,TRACTOR-strcpy-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,strcpy,ACTOR Codex,TRACTOR-strcpy-C-uninitialized-memory-access-1,retained,,
+TRACTOR,strcpy,C2Rust,TRACTOR-strcpy-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,strcpy,C2SaferRust,TRACTOR-strcpy-C-uninitialized-memory-access-1,removed,,variable set at declaration
+TRACTOR,strcpy,Laertes,TRACTOR-strcpy-C-uninitialized-memory-access-1,removed,,variable set at declaration
+PR2,indent,PR2,PR2-indent-C-uninitialized-memory-access-1,retained,,
+PR2,indent,PR2,PR2-indent-C-uninitialized-memory-access-2,retained,,
+PR2,mcsim,PR2,PR2-mcsim-C-uninitialized-memory-access-1,removed,,variable set at declaration
+PR2,mcsim,PR2,PR2-mcsim-C-uninitialized-memory-access-2,removed,,variable set at declaration
+PR2,mcsim,PR2,PR2-mcsim-C-uninitialized-memory-access-3,removed,,variable set at declaration
+PR2,mcsim,PR2,PR2-mcsim-C-uninitialized-memory-access-4,removed,,variable set at declaration

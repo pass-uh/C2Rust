@@ -1,0 +1,13 @@
+{
+  "C defect causes": 93,
+  "pairs": 229,
+  "pairs removed or prevented without a panic": 59,
+  "percent of pairs removed or prevented without a panic": 25.8,
+  "causes in the eight C code patterns": 83,
+  "pairs of the two arithmetic patterns": 90,
+  "of these, removed or prevented without a panic": 1,
+  "implementations that remove or prevent every C cause without a panic": 36,
+  "of these, with no introduced defect cause": 32,
+  "of these, deviating on a comparable input": 15,
+  "of these, matching C on all comparable inputs": 17
+}

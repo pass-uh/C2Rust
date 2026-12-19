@@ -1,0 +1,57 @@
+{
+  "TRACTOR": {
+    "C": {
+      "Programs or implementations with a branch": 34,
+      "Branch coverage of the tests (%)": 84.3,
+      "Branch coverage of all inputs (%)": 89.3
+    },
+    "Rust": {
+      "Programs or implementations with a branch": 188,
+      "Branch coverage of the tests (%)": 75.9,
+      "Branch coverage of all inputs (%)": 90.8
+    }
+  },
+  "CRUST-Bench": {
+    "C": {
+      "Programs or implementations with a branch": 6,
+      "Branch coverage of the tests (%)": 75.7,
+      "Branch coverage of all inputs (%)": 79.9
+    },
+    "Rust": {
+      "Programs or implementations with a branch": 5,
+      "Branch coverage of the tests (%)": 67.5,
+      "Branch coverage of all inputs (%)": 71.5
+    }
+  },
+  "CoreUtils": {
+    "C": {
+      "Programs or implementations with a branch": 7,
+      "Branch coverage of the tests (%)": 56.4,
+      "Branch coverage of all inputs (%)": 75.4
+    },
+    "Rust": {
+      "Programs or implementations with a branch": 22,
+      "Branch coverage of the tests (%)": 43.4,
+      "Branch coverage of all inputs (%)": 61.6
+    }
+  },
+  "PR2": {
+    "C": {
+      "Programs or implementations with a branch": 5,
+      "Branch coverage of the tests (%)": 45.0,
+      "Branch coverage of all inputs (%)": 58.0
+    }
+  },
+  "RustMap": {
+    "C": {
+      "Programs or implementations with a branch": 1,
+      "Branch coverage of the tests (%)": 87.4,
+      "Branch coverage of all inputs (%)": 87.4
+    },
+    "Rust": {
+      "Programs or implementations with a branch": 1,
+      "Branch coverage of the tests (%)": 56.1,
+      "Branch coverage of all inputs (%)": 58.6
+    }
+  }
+}

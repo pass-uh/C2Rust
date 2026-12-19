@@ -1,0 +1,110 @@
+{
+  "Indexed fixed-size arrays": {
+    "Causes": 4,
+    "Ret.": 2,
+    "Panic": 9,
+    "Mask": 0,
+    "Check": 1,
+    "Rem.": 0,
+    "NR": 0,
+    "Pairs": 12,
+    "No new cause": 1,
+    "Removed or prevented without a panic": 1
+  },
+  "Copies longer than the buffer": {
+    "Causes": 6,
+    "Ret.": 10,
+    "Panic": 3,
+    "Mask": 0,
+    "Check": 3,
+    "Rem.": 1,
+    "NR": 1,
+    "Pairs": 18,
+    "No new cause": 4,
+    "Removed or prevented without a panic": 4
+  },
+  "String length or terminator": {
+    "Causes": 15,
+    "Ret.": 15,
+    "Panic": 4,
+    "Mask": 0,
+    "Check": 6,
+    "Rem.": 16,
+    "NR": 0,
+    "Pairs": 41,
+    "No new cause": 20,
+    "Removed or prevented without a panic": 22
+  },
+  "Allocation size or bound": {
+    "Causes": 3,
+    "Ret.": 2,
+    "Panic": 0,
+    "Mask": 0,
+    "Check": 0,
+    "Rem.": 9,
+    "NR": 0,
+    "Pairs": 11,
+    "No new cause": 9,
+    "Removed or prevented without a panic": 9
+  },
+  "Lifetime or release": {
+    "Causes": 18,
+    "Ret.": 22,
+    "Panic": 0,
+    "Mask": 0,
+    "Check": 0,
+    "Rem.": 7,
+    "NR": 0,
+    "Pairs": 29,
+    "No new cause": 6,
+    "Removed or prevented without a panic": 7
+  },
+  "Signed arithmetic and shifts": {
+    "Causes": 25,
+    "Ret.": 0,
+    "Panic": 35,
+    "Mask": 24,
+    "Check": 0,
+    "Rem.": 0,
+    "NR": 11,
+    "Pairs": 70,
+    "No new cause": 0,
+    "Removed or prevented without a panic": 0
+  },
+  "Float-to-integer conversions": {
+    "Causes": 11,
+    "Ret.": 0,
+    "Panic": 5,
+    "Mask": 14,
+    "Check": 1,
+    "Rem.": 0,
+    "NR": 0,
+    "Pairs": 20,
+    "No new cause": 1,
+    "Removed or prevented without a panic": 1
+  },
+  "C library result assumptions": {
+    "Causes": 1,
+    "Ret.": 0,
+    "Panic": 2,
+    "Mask": 0,
+    "Check": 0,
+    "Rem.": 2,
+    "NR": 0,
+    "Pairs": 4,
+    "No new cause": 0,
+    "Removed or prevented without a panic": 2
+  },
+  "Not covered by the eight": {
+    "Causes": 10,
+    "Ret.": 6,
+    "Panic": 5,
+    "Mask": 0,
+    "Check": 6,
+    "Rem.": 7,
+    "NR": 0,
+    "Pairs": 24,
+    "No new cause": 13,
+    "Removed or prevented without a panic": 13
+  }
+}

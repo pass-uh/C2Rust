@@ -1,0 +1,27 @@
+{
+  "CoreUtils": {
+    "Deviation causes": 58,
+    "Deviating executions": 13625,
+    "Comparable executions": 53317
+  },
+  "TRACTOR": {
+    "Deviation causes": 91,
+    "Deviating executions": 3218,
+    "Comparable executions": 46015
+  },
+  "CRUST-Bench": {
+    "Deviation causes": 4,
+    "Deviating executions": 34,
+    "Comparable executions": 551
+  },
+  "PR2": {
+    "Deviation causes": 4,
+    "Deviating executions": 256,
+    "Comparable executions": 3428
+  },
+  "RustMap": {
+    "Deviation causes": 3,
+    "Deviating executions": 10,
+    "Comparable executions": 89
+  }
+}

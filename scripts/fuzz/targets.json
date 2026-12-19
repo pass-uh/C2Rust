@@ -1,0 +1,5231 @@
+[
+ {
+  "benchmark": "CRUST-Bench",
+  "program": "2DPartInt",
+  "name": "2DPartInt",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "lib.c"
+   ],
+   "cflags": [
+    "-std=c11",
+    "-I{SRC}"
+   ],
+   "harness": true,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "sactor": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "2DPartInt",
+    "entry": "src/lib.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "CRUST-Bench",
+  "program": "NandC",
+  "name": "NandC",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "lib.c"
+   ],
+   "cflags": [
+    "-std=c99",
+    "-I{SRC}"
+   ],
+   "harness": true,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "sactor": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "NandC",
+    "entry": "src/lib.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "CRUST-Bench",
+  "program": "geofence",
+  "name": "geofence",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "lib.c"
+   ],
+   "cflags": [
+    "-std=c11",
+    "-D_GNU_SOURCE",
+    "-I{SRC}"
+   ],
+   "harness": true,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "sactor": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "geofence",
+    "entry": "src/lib.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "CRUST-Bench",
+  "program": "leftpad",
+  "name": "leftpad",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "lib.c"
+   ],
+   "cflags": [
+    "-std=c11",
+    "-I{SRC}"
+   ],
+   "harness": true,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "sactor": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "leftpad",
+    "entry": "src/lib.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "CRUST-Bench",
+  "program": "libwecan",
+  "name": "libwecan",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "lib.c"
+   ],
+   "cflags": [
+    "-std=c99",
+    "-I{SRC}"
+   ],
+   "harness": true,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "sactor": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "libwecan",
+    "entry": "src/lib.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "CRUST-Bench",
+  "program": "morton",
+  "name": "morton",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "lib.c"
+   ],
+   "cflags": [
+    "-std=c99",
+    "-I{SRC}"
+   ],
+   "harness": true,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "sactor": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "morton",
+    "entry": "src/lib.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "CRUST-Bench",
+  "program": "murmurhash_c",
+  "name": "murmurhash_c",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "lib.c"
+   ],
+   "cflags": [
+    "-std=c99",
+    "-DMURMURHASH_WANTS_HTOLE32=1",
+    "-I{SRC}"
+   ],
+   "harness": true,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "sactor": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "murmurhash_c",
+    "entry": "src/lib.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "CoreUtils",
+  "program": "cat",
+  "name": "cat",
+  "input": "stdin",
+  "args": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "alignalloc.c",
+    "binary-io.c",
+    "c-ctype.c",
+    "c-strcasecmp.c",
+    "c32isprint.c",
+    "cat.c",
+    "close-stream.c",
+    "closeout.c",
+    "copy-file-range.c",
+    "exitfail.c",
+    "fadvise.c",
+    "fclose.c",
+    "fcntl.c",
+    "fflush.c",
+    "fpurge.c",
+    "fseeko.c",
+    "full-write.c",
+    "hard-locale.c",
+    "ialloc.c",
+    "localcharset.c",
+    "mbrtoc32.c",
+    "mbszero.c",
+    "progname.c",
+    "propername-lite.c",
+    "quotearg.c",
+    "safe-read.c",
+    "safe-write.c",
+    "setlocale_null-unlocked.c",
+    "setlocale_null.c",
+    "stdbit.c",
+    "stdc_leading_zeros.c",
+    "version-etc-fsf.c",
+    "version-etc.c",
+    "version.c",
+    "xalignalloc.c",
+    "xalloc-die.c",
+    "xbinary-io.c",
+    "xmalloc.c"
+   ],
+   "cflags": [
+    "-I{SRC}/include",
+    "-I{SRC}",
+    "-Wl,--wrap=main"
+   ],
+   "harness": true,
+   "libs": [],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "c2rust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "cat",
+    "entry": "src/cat.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "c2saferrust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "cat",
+    "entry": "src/cat.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "claude_code": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "cat",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "uutils": {
+    "toolchain": "nightly",
+    "manifest": "src/uu/cat/Cargo.toml",
+    "bin": "cat",
+    "entry": "src/uu/cat/src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [
+     "src/uu/cat/",
+     "src/uucore/"
+    ],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   }
+  }
+ },
+ {
+  "benchmark": "CoreUtils",
+  "program": "head",
+  "name": "head",
+  "input": "stdin",
+  "args": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "binary-io.c",
+    "c-ctype.c",
+    "c-strcasecmp.c",
+    "c32isprint.c",
+    "close-stream.c",
+    "closeout.c",
+    "exitfail.c",
+    "fclose.c",
+    "fflush.c",
+    "fpurge.c",
+    "fseeko.c",
+    "full-read.c",
+    "hard-locale.c",
+    "head.c",
+    "ialloc.c",
+    "localcharset.c",
+    "mbrtoc32.c",
+    "mbszero.c",
+    "offtostr.c",
+    "progname.c",
+    "propername-lite.c",
+    "quotearg.c",
+    "safe-read.c",
+    "setlocale_null-unlocked.c",
+    "setlocale_null.c",
+    "umaxtostr.c",
+    "version-etc-fsf.c",
+    "version-etc.c",
+    "version.c",
+    "xalloc-die.c",
+    "xbinary-io.c",
+    "xdectoumax.c",
+    "xmalloc.c",
+    "xstrtoumax.c"
+   ],
+   "cflags": [
+    "-I{SRC}/include",
+    "-I{SRC}",
+    "-Wl,--wrap=main"
+   ],
+   "harness": true,
+   "libs": [],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "c2rust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "head",
+    "entry": "src/head.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "uutils": {
+    "toolchain": "nightly",
+    "manifest": "src/uu/head/Cargo.toml",
+    "bin": "head",
+    "entry": "src/uu/head/src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [
+     "src/uu/head/",
+     "src/uucore/"
+    ],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   }
+  }
+ },
+ {
+  "benchmark": "CoreUtils",
+  "program": "pwd",
+  "name": "pwd",
+  "input": "stdin",
+  "args": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "c-ctype.c",
+    "c-strcasecmp.c",
+    "c32isprint.c",
+    "close-stream.c",
+    "closeout.c",
+    "exitfail.c",
+    "fclose.c",
+    "fflush.c",
+    "fseeko.c",
+    "hard-locale.c",
+    "ialloc.c",
+    "localcharset.c",
+    "mbrtoc32.c",
+    "mbszero.c",
+    "progname.c",
+    "propername-lite.c",
+    "pwd.c",
+    "quotearg.c",
+    "root-dev-ino.c",
+    "same-inode.c",
+    "setlocale_null-unlocked.c",
+    "setlocale_null.c",
+    "version-etc-fsf.c",
+    "version-etc.c",
+    "version.c",
+    "xalloc-die.c",
+    "xgetcwd.c",
+    "xmalloc.c"
+   ],
+   "cflags": [
+    "-I{SRC}/include",
+    "-I{SRC}",
+    "-Wl,--wrap=main"
+   ],
+   "harness": true,
+   "libs": [],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "c2rust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "pwd",
+    "entry": "src/pwd.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "c2saferrust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "pwd",
+    "entry": "src/pwd.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "claude_code": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "pwd",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "uutils": {
+    "toolchain": "nightly",
+    "manifest": "src/uu/pwd/Cargo.toml",
+    "bin": "pwd",
+    "entry": "src/uu/pwd/src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [
+     "src/uu/pwd/",
+     "src/uucore/"
+    ],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   }
+  }
+ },
+ {
+  "benchmark": "CoreUtils",
+  "program": "split",
+  "name": "split",
+  "input": "stdin",
+  "args": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "alignalloc.c",
+    "basename-lgpl.c",
+    "binary-io.c",
+    "c-ctype.c",
+    "c-strcasecmp.c",
+    "c32isprint.c",
+    "close-stream.c",
+    "closeout.c",
+    "dup-safer-flag.c",
+    "dup-safer.c",
+    "exitfail.c",
+    "fadvise.c",
+    "fclose.c",
+    "fcntl.c",
+    "fd-reopen.c",
+    "fd-safer-flag.c",
+    "fd-safer.c",
+    "fflush.c",
+    "fpurge.c",
+    "fseeko.c",
+    "full-write.c",
+    "hard-locale.c",
+    "ialloc.c",
+    "localcharset.c",
+    "mbrtoc32.c",
+    "mbszero.c",
+    "mkstemp-safer.c",
+    "open-safer.c",
+    "progname.c",
+    "propername-lite.c",
+    "quotearg.c",
+    "safe-write.c",
+    "same-inode.c",
+    "setlocale_null-unlocked.c",
+    "setlocale_null.c",
+    "sig2str.c",
+    "split.c",
+    "stdbit.c",
+    "stdc_leading_zeros.c",
+    "temp-stream.c",
+    "tmpdir.c",
+    "version-etc-fsf.c",
+    "version-etc.c",
+    "version.c",
+    "xalignalloc.c",
+    "xalloc-die.c",
+    "xbinary-io.c",
+    "xdectoimax.c",
+    "xdectoumax.c",
+    "xmalloc.c",
+    "xstrtoimax.c",
+    "xstrtoumax.c"
+   ],
+   "cflags": [
+    "-I{SRC}/include",
+    "-I{SRC}",
+    "-Wl,--wrap=main"
+   ],
+   "harness": true,
+   "libs": [],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "c2rust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "split",
+    "entry": "src/split.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "uutils": {
+    "toolchain": "nightly",
+    "manifest": "src/uu/split/Cargo.toml",
+    "bin": "split",
+    "entry": "src/uu/split/src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [
+     "src/uu/split/",
+     "src/uucore/"
+    ],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   }
+  }
+ },
+ {
+  "benchmark": "CoreUtils",
+  "program": "tail",
+  "name": "tail",
+  "input": "stdin",
+  "args": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "argmatch.c",
+    "basename-lgpl.c",
+    "binary-io.c",
+    "bitrotate.c",
+    "c-ctype.c",
+    "c-strcasecmp.c",
+    "c-strtod.c",
+    "c32isprint.c",
+    "cl-strtod.c",
+    "close-stream.c",
+    "closeout.c",
+    "dirname-lgpl.c",
+    "dtotimespec.c",
+    "dup-safer.c",
+    "exitfail.c",
+    "fclose.c",
+    "fcntl.c",
+    "fd-safer.c",
+    "fflush.c",
+    "fpurge.c",
+    "fseeko.c",
+    "hard-locale.c",
+    "hash.c",
+    "ialloc.c",
+    "iopoll.c",
+    "isapipe.c",
+    "localcharset.c",
+    "mbrtoc32.c",
+    "mbszero.c",
+    "nanosleep.c",
+    "offtostr.c",
+    "open-safer.c",
+    "posixver.c",
+    "progname.c",
+    "propername-lite.c",
+    "quotearg.c",
+    "safe-read.c",
+    "setlocale_null-unlocked.c",
+    "setlocale_null.c",
+    "stat-time.c",
+    "tail.c",
+    "timespec.c",
+    "version-etc-fsf.c",
+    "version-etc.c",
+    "version.c",
+    "xalloc-die.c",
+    "xbinary-io.c",
+    "xdectoumax.c",
+    "xmalloc.c",
+    "xnanosleep.c",
+    "xstrtod.c",
+    "xstrtoumax.c"
+   ],
+   "cflags": [
+    "-I{SRC}/include",
+    "-I{SRC}",
+    "-Wl,--wrap=main"
+   ],
+   "harness": true,
+   "libs": [],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "c2rust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "tail",
+    "entry": "src/tail.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "c2saferrust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "tail",
+    "entry": "src/tail.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "claude_code": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "tail",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "uutils": {
+    "toolchain": "nightly",
+    "manifest": "src/uu/tail/Cargo.toml",
+    "bin": "tail",
+    "entry": "src/uu/tail/src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [
+     "src/uu/tail/",
+     "src/uucore/"
+    ],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   }
+  }
+ },
+ {
+  "benchmark": "CoreUtils",
+  "program": "truncate",
+  "name": "truncate",
+  "input": "stdin",
+  "args": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "c-ctype.c",
+    "c-strcasecmp.c",
+    "c32isprint.c",
+    "close-stream.c",
+    "closeout.c",
+    "exitfail.c",
+    "fclose.c",
+    "fflush.c",
+    "fseeko.c",
+    "hard-locale.c",
+    "ialloc.c",
+    "localcharset.c",
+    "mbrtoc32.c",
+    "mbszero.c",
+    "progname.c",
+    "propername-lite.c",
+    "quotearg.c",
+    "setlocale_null-unlocked.c",
+    "setlocale_null.c",
+    "truncate.c",
+    "version-etc-fsf.c",
+    "version-etc.c",
+    "version.c",
+    "xalloc-die.c",
+    "xdectoimax.c",
+    "xmalloc.c",
+    "xstrtoimax.c"
+   ],
+   "cflags": [
+    "-I{SRC}/include",
+    "-I{SRC}",
+    "-Wl,--wrap=main"
+   ],
+   "harness": true,
+   "libs": [],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "c2rust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "truncate",
+    "entry": "src/truncate.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "uutils": {
+    "toolchain": "nightly",
+    "manifest": "src/uu/truncate/Cargo.toml",
+    "bin": "truncate",
+    "entry": "src/uu/truncate/src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [
+     "src/uu/truncate/",
+     "src/uucore/"
+    ],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   }
+  }
+ },
+ {
+  "benchmark": "CoreUtils",
+  "program": "uniq",
+  "name": "uniq",
+  "input": "stdin",
+  "args": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "argmatch.c",
+    "c-ctype.c",
+    "c-strcasecmp.c",
+    "c32isblank.c",
+    "c32isprint.c",
+    "close-stream.c",
+    "closeout.c",
+    "exitfail.c",
+    "fadvise.c",
+    "fclose.c",
+    "fflush.c",
+    "fpurge.c",
+    "freopen-safer.c",
+    "fseeko.c",
+    "hard-locale.c",
+    "ialloc.c",
+    "linebuffer.c",
+    "localcharset.c",
+    "mbrtoc32.c",
+    "mbszero.c",
+    "mcel.c",
+    "memcasecmp.c",
+    "posixver.c",
+    "progname.c",
+    "propername-lite.c",
+    "quotearg.c",
+    "setlocale_null-unlocked.c",
+    "setlocale_null.c",
+    "skipchars.c",
+    "uniq.c",
+    "version-etc-fsf.c",
+    "version-etc.c",
+    "version.c",
+    "xalloc-die.c",
+    "xmalloc.c",
+    "xstrtoimax.c"
+   ],
+   "cflags": [
+    "-I{SRC}/include",
+    "-I{SRC}",
+    "-Wl,--wrap=main"
+   ],
+   "harness": true,
+   "libs": [],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "c2rust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "uniq",
+    "entry": "src/uniq.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "c2saferrust": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "uniq",
+    "entry": "src/uniq.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "claude_code": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "uniq",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   },
+   "uutils": {
+    "toolchain": "nightly",
+    "manifest": "src/uu/uniq/Cargo.toml",
+    "bin": "uniq",
+    "entry": "src/uu/uniq/src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [
+     "src/uu/uniq/",
+     "src/uucore/"
+    ],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_EARLY_FORKSERVER": "1"
+    }
+   }
+  }
+ },
+ {
+  "benchmark": "PR2",
+  "program": "cflow",
+  "name": "cflow",
+  "input": "file",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/c.c",
+    "src/depmap.c",
+    "src/dot.c",
+    "src/gnu.c",
+    "src/linked-list.c",
+    "src/main.c",
+    "src/output.c",
+    "src/parser.c",
+    "src/posix.c",
+    "src/rc.c",
+    "src/symbol.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [],
+   "make_binary": "src/cflow",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "pr2": {
+    "toolchain": "nightly-2023-09-05",
+    "manifest": "Cargo.toml",
+    "bin": "c2rust_out_src_main_main",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "PR2",
+  "program": "ed",
+  "name": "ed",
+  "input": "stdin",
+  "args": [
+   "-s",
+   "test.txt"
+  ],
+  "suffix": "",
+  "workdir": true,
+  "c": {
+   "sources": [],
+   "cflags": [],
+   "harness": false,
+   "libs": [],
+   "make_binary": "ed",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "pr2": {
+    "toolchain": "nightly-2023-09-05",
+    "manifest": "Cargo.toml",
+    "bin": "c2rust_out_main_main",
+    "entry": "main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "PR2",
+  "program": "indent",
+  "name": "indent",
+  "input": "stdin",
+  "args": [
+   "-npro",
+   "-st"
+  ],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [],
+   "cflags": [],
+   "harness": false,
+   "libs": [],
+   "make_binary": "src/indent",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "pr2": {
+    "toolchain": "nightly-2023-09-05",
+    "manifest": "Cargo.toml",
+    "bin": "c2rust_out_src_indent_main",
+    "entry": "src/indent.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "PR2",
+  "program": "mcsim",
+  "name": "mcsim",
+  "input": "file",
+  "args": [],
+  "suffix": "",
+  "workdir": true,
+  "c": {
+   "sources": [],
+   "cflags": [],
+   "harness": false,
+   "libs": [],
+   "make_binary": "mod/mod",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "pr2": {
+    "toolchain": "nightly-2023-09-05",
+    "manifest": "Cargo.toml",
+    "bin": "c2rust_out_mod_mod_main",
+    "entry": "mod/mod.rs",
+    "rustflags": "",
+    "afl_rustflags": "-C link-arg=-Wl,--unresolved-symbols=ignore-in-object-files",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "PR2",
+  "program": "units",
+  "name": "units",
+  "input": "stdin",
+  "args": [
+   "-f",
+   "definitions.units"
+  ],
+  "suffix": "",
+  "workdir": true,
+  "c": {
+   "sources": [],
+   "cflags": [],
+   "harness": false,
+   "libs": [],
+   "make_binary": "units",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "pr2": {
+    "toolchain": "nightly-2023-09-05",
+    "manifest": "Cargo.toml",
+    "bin": "c2rust_out_units_main",
+    "entry": "units.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "RustMap",
+  "program": "bzip2",
+  "name": "bzip2_compress",
+  "input": "file",
+  "args": [
+   "-z",
+   "-f",
+   "-1"
+  ],
+  "suffix": ".txt",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "blocksort.c",
+    "huffman.c",
+    "crctable.c",
+    "randtable.c",
+    "compress.c",
+    "decompress.c",
+    "bzlib.c",
+    "bzip2.c"
+   ],
+   "cflags": [
+    "-D_FILE_OFFSET_BITS=64"
+   ],
+   "harness": false,
+   "libs": [],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "rustmap": {
+    "toolchain": "nightly-2024-12-18",
+    "manifest": "Cargo.toml",
+    "bin": "bzip2_rs_gpt",
+    "entry": "src/bin/main.rs",
+    "rustflags": "--cfg rustix_use_libc",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "10000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "001_perlin_noise",
+  "name": "001_perlin_noise",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "002_stdin_echo",
+  "name": "002_stdin_echo",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "009_stack_buffer_overflow",
+  "name": "009_stack_buffer_overflow",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_IGNORE_SEED_PROBLEMS": "1"
+    }
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_IGNORE_SEED_PROBLEMS": "1"
+    }
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "010_integer_overflow",
+  "name": "010_integer_overflow",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "011_uninit_char_ptr",
+  "name": "011_uninit_char_ptr",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "012_uninit_int_ptr",
+  "name": "012_uninit_int_ptr",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "015_return_stack_buffer",
+  "name": "015_return_stack_buffer",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "016_divide_by_zero_float",
+  "name": "016_divide_by_zero_float",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "017_signed_length_confusion",
+  "name": "017_signed_length_confusion",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "018_stack_buffer_overflow_loop1",
+  "name": "018_stack_buffer_overflow_loop1",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "019_integer_overflow_char_max_multiply",
+  "name": "019_integer_overflow_char_max_multiply",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "021_complex_goto",
+  "name": "021_complex_goto",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "022_stdlib_div",
+  "name": "022_stdlib_div",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_IGNORE_SEED_PROBLEMS": "1"
+    }
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "023_struct_and_errno",
+  "name": "023_struct_and_errno",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "024_struct_and_static",
+  "name": "024_struct_and_static",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "025_struct_and_errno_and_static",
+  "name": "025_struct_and_errno_and_static",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "026_goto_and_static",
+  "name": "026_goto_and_static",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "027_ctype_ascii",
+  "name": "027_ctype_ascii",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "028_strchr",
+  "name": "028_strchr",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "029_strcspn",
+  "name": "029_strcspn",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "030_mutable_buffer_overlap_extrahard",
+  "name": "030_mutable_buffer_overlap_extrahard",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_IGNORE_SEED_PROBLEMS": "1"
+    }
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_IGNORE_SEED_PROBLEMS": "1"
+    }
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {
+     "AFL_IGNORE_SEED_PROBLEMS": "1"
+    }
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "031_disjoint_arrays",
+  "name": "031_disjoint_arrays",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "032_comma_operator",
+  "name": "032_comma_operator",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "033_bitfield",
+  "name": "033_bitfield",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "034_cast_to_char_ptr_int",
+  "name": "034_cast_to_char_ptr_int",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "035_cast_to_char_ptr_float",
+  "name": "035_cast_to_char_ptr_float",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "036_cast_to_char_ptr_struct",
+  "name": "036_cast_to_char_ptr_struct",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "037_cast_to_char_ptr_int_no_strict_aliasing",
+  "name": "037_cast_to_char_ptr_int_no_strict_aliasing",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "038_cast_to_char_ptr_float_no_strict_aliasing",
+  "name": "038_cast_to_char_ptr_float_no_strict_aliasing",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "039_cast_to_char_ptr_struct_no_strict_aliasing",
+  "name": "039_cast_to_char_ptr_struct_no_strict_aliasing",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "040_storage_class_auto",
+  "name": "040_storage_class_auto",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "041_storage_class_register",
+  "name": "041_storage_class_register",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "042_float_union",
+  "name": "042_float_union",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "043_iso646_and_digraphs",
+  "name": "043_iso646_and_digraphs",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "char-to-bool",
+  "name": "char-to-bool",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/lib.c",
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "generic-foreach",
+  "name": "generic-foreach",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/inventory.c",
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "memcpy-fun-buffers",
+  "name": "memcpy-fun-buffers",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "smartc2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/bin/driver.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "memmove",
+  "name": "memmove",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/lib.c",
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "mutable-duplication-dag",
+  "name": "mutable-duplication-dag",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/lib.c",
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "pointer-comparison-ascii-art",
+  "name": "pointer-comparison-ascii-art",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c",
+    "src/scene.c",
+    "src/shape.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "static-vars-fpts",
+  "name": "static-vars-fpts",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/analyzer.c",
+    "src/main.c",
+    "src/tokenizer.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "strcmp",
+  "name": "strcmp",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "strcpy",
+  "name": "strcpy",
+  "input": "stdin",
+  "args": [],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/lib.c",
+    "src/main.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "laertes": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ },
+ {
+  "benchmark": "TRACTOR",
+  "program": "tu_linkage",
+  "name": "tu_linkage",
+  "input": "stdin",
+  "args": [
+   "--stdin"
+  ],
+  "suffix": "",
+  "workdir": false,
+  "c": {
+   "sources": [
+    "src/a.c",
+    "src/b.c",
+    "src/engine.c",
+    "src/lib.c",
+    "src/main.c",
+    "src/util.c"
+   ],
+   "cflags": [],
+   "harness": false,
+   "libs": [
+    "-lm"
+   ],
+   "make_binary": "",
+   "afl_timeout": "1000+",
+   "afl_env": {}
+  },
+  "rust": {
+   "actor_claude": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "actor_codex": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2rust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   },
+   "c2saferrust": {
+    "toolchain": "nightly",
+    "manifest": "Cargo.toml",
+    "bin": "driver",
+    "entry": "src/main.rs",
+    "rustflags": "",
+    "afl_rustflags": "",
+    "own_dirs": [],
+    "afl_timeout": "1000+",
+    "afl_env": {}
+   }
+  }
+ }
+]

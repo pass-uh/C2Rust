@@ -1,0 +1,37 @@
+{
+  "Retaining raw pointers": {
+    "Observed outcome": "retained",
+    "Pairs with the outcome": 34,
+    "Pairs with the decision": 47
+  },
+  "Bounds-aware indexing or copy": {
+    "Observed outcome": "prevented with a panic",
+    "Pairs with the outcome": 19,
+    "Pairs with the decision": 23
+  },
+  "Checked arithmetic": {
+    "Observed outcome": "prevented with a panic",
+    "Pairs with the outcome": 47,
+    "Pairs with the decision": 60
+  },
+  "Wrapping or saturating arithmetic": {
+    "Observed outcome": "masked",
+    "Pairs with the outcome": 33,
+    "Pairs with the decision": 52
+  },
+  "Explicit guard": {
+    "Observed outcome": "prevented without a panic",
+    "Pairs with the outcome": 9,
+    "Pairs with the decision": 17
+  },
+  "Ownership or allocation changes": {
+    "Observed outcome": "removed",
+    "Pairs with the outcome": 17,
+    "Pairs with the decision": 28
+  },
+  "Variable initialization": {
+    "Observed outcome": "removed or prevented without a panic",
+    "Pairs with the outcome": 21,
+    "Pairs with the decision": 23
+  }
+}

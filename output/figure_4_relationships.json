@@ -1,0 +1,40 @@
+{
+  "A": {
+    "Relationship": "no identified defect on either side",
+    "Matches C": 85183,
+    "Differs from C": 1785,
+    "Executions": 86968,
+    "Differs (%)": 2.1
+  },
+  "B": {
+    "Relationship": "Rust defect, no identified C defect",
+    "Matches C": 976,
+    "Differs from C": 15456,
+    "Executions": 16432,
+    "Differs (%)": 94.1
+  },
+  "C": {
+    "Relationship": "C defect absent in Rust",
+    "Matches C": 1390,
+    "Differs from C": 8366,
+    "Executions": 9756,
+    "Differs (%)": 85.8
+  },
+  "D": {
+    "Relationship": "same C defect in Rust",
+    "Matches C": 2968,
+    "Differs from C": 1355,
+    "Executions": 4323,
+    "Differs (%)": 31.3
+  },
+  "E": {
+    "Relationship": "different or additional Rust defect",
+    "Matches C": 148,
+    "Differs from C": 94,
+    "Executions": 242,
+    "Differs (%)": 38.8
+  },
+  "Total": {
+    "Executions": 117721
+  }
+}

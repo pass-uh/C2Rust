@@ -1,0 +1,50 @@
+You are given a C program, {PROGRAM}, and its Rust translation.
+
+C code:
+{C_CODE}
+
+Rust code:
+{RUST_CODE}
+
+Tests:
+{TESTS}
+
+The tests give the program: {INPUT_KINDS}. AFL++ can only give one byte string. Write a fuzzing harness that
+turns that byte string into {INPUT_KINDS}. Write it twice: in C for the C program, and in Rust for the translation.
+
+Rules:
+1. The C and the Rust harness must be the same program in two languages: the same input format, the same steps in
+   the same order, the same limits. For every input, both must give the program exactly the same run.
+2. Both harnesses read the whole input from stdin.
+3. Call the real {ENTRY}. Do not change, copy or re-implement any part of the program or the translation.
+4. The harness itself must have no memory errors, undefined behavior or leaks. Use only the buffer sizes the code
+   documents.
+5. Do not hide the program's own errors: no signal handlers, no input checks beyond what {ENTRY} requires.
+6. Keep each harness short.
+7. Also write a converter in Python 3 that turns every test in {TESTS} into one input file in this format. It is run
+   as: python3 converter.py <tests> <output folder>. It writes one input file per test into <output folder>, and
+   <output folder>/seed_sources.tsv with one line per input file: the file name, a tab, the test name. Run without
+   the harness, and through the harness, a test must give the same stdout, exit code and files.
+
+Answer format:
+Your whole answer must be exactly one JSON object and nothing else: no text before or after it, no Markdown, no
+code fences. Put the complete source of each file in a JSON string (escape newlines as \n, double quotes as \",
+backslashes as \\). Use exactly these keys, all of them, and no others:
+
+{
+  "program": "{PROGRAM}",
+  "harness_c": "<the complete C source of the C harness>",
+  "harness_rust": "<the complete Rust source of the Rust harness>",
+  "converter_python": "<the complete Python 3 source of the converter>",
+  "input_format": [
+    {"name": "<field name>",
+     "type": "<one of: u8, u16le, u32le, u64le, i32le, i64le, f64le, bytes, string, record>",
+     "size": "<a number of bytes, \"rest\" (the rest of the input), or \"length:<name of the field that gives the length>\">",
+     "meaning": "<what the field becomes for the program: an argument, a file, stdin, a function argument, ...>",
+     "repeat": "<only for type record: \"until end\" or a number>",
+     "fields": [<only for type record: the fields of one record, in this same form>]}
+  ],
+  "input_end": "<what both harnesses do when the input ends inside a field>",
+  "entry_calls": ["<each part of {ENTRY} the harness calls>"],
+  "limits": [{"what": "<a limit the harness applies>", "value": <a number>, "why": "<the documented size it follows>"}]
+}

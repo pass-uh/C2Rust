@@ -1,0 +1,265 @@
+rust_defect_cause,benchmark,program,implementation,origin,group,category,detected_by,code_context,file,line,code,reported_locations,description
+RustMap-bzip2-RustMap-prevented-out-of-bounds-index-1,RustMap,bzip2,RustMap,introduced,Other defects,Prevented out-of-bounds index,panic,file without unsafe code,scc_71_fallbackSort.rs,140,"138:     // println!(""开始桶排序..."");
+139:     for i in 0..257 {
+140:         ftab[i as usize] = 0;
+141:     }
+142: ",scc_71_fallbackSort.rs:140,an index of the fallback sort reaches the end of the block array
+RustMap-bzip2-RustMap-integer-overflow-1,RustMap,bzip2,RustMap,introduced,Numeric,Integer overflow,panic,file without unsafe code,scc_69_mainSort.rs,339,"337:                 if ftab[sb as usize] & (SET_MASK) as u32 == 0 {
+338:                     let lo = ftab[sb as usize] & (CLEARMASK) as u32;
+339:                     let hi = (ftab[sb as usize + 1] & (CLEARMASK) as u32) - 1;
+340:                     // 希尔
+341:                     if let Err(e) = writeln!(lo_file, ""{}"", lo) {",scc_69_mainSort.rs:339,an unchecked subtraction of the main sort underflows
+RustMap-bzip2-RustMap-double-free-or-invalid-free-1,RustMap,bzip2,RustMap,introduced,Memory safety,Double free or invalid free,sanitizer or Valgrind,inside an unsafe block or function,scc_41_BZ2_bzCompressInit_42_BZ2_bzWriteOpen.rs,130,"128: 
+129:         // 分配并初始化 ftab
+130:         s_ref.ftab = vec![0; 65537];
+131: 
+132:         // if s_ref.arr1.is_none() || s_ref.arr2.is_none() || s_ref.ftab.is_none() {",scc_41_BZ2_bzCompressInit_42_BZ2_bzWriteOpen.rs:130,uninitialised compression state fields are dropped after a failed allocation
+CRUST-Bench-libwecan-SACTOR-integer-overflow-1,CRUST-Bench,libwecan,SACTOR,introduced,Numeric,Integer overflow,panic,file without unsafe code,lib.rs,10,"8:         for _ in 0..len - 1 {
+9:             if current_bit_nr % 8 == 0 {
+10:                 current_bit_nr += 15;
+11:             } else {
+12:                 current_bit_nr -= 1;",lib.rs:10; lib.rs:18; lib.rs:8,bit positions are computed in a 16-bit type without a range check where the C program computes them in int
+CoreUtils-cat-C2Rust-incorrect-input-parsing-1,CoreUtils,cat,C2Rust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-head-C2Rust-incorrect-input-parsing-1,CoreUtils,head,C2Rust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-pwd-C2Rust-incorrect-input-parsing-1,CoreUtils,pwd,C2Rust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-split-C2Rust-incorrect-input-parsing-1,CoreUtils,split,C2Rust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-tail-C2Rust-incorrect-input-parsing-1,CoreUtils,tail,C2Rust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-truncate-C2Rust-incorrect-input-parsing-1,CoreUtils,truncate,C2Rust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-uniq-C2Rust-incorrect-input-parsing-1,CoreUtils,uniq,C2Rust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-cat-C2SaferRust-violated-unsafe-precondition-1,CoreUtils,cat,C2SaferRust,introduced,Other defects,Violated unsafe precondition,panic,inside an unsafe block or function,quotearg.rs,474,"472: let mut is_right_quote: bool = false;
+473: let mut escaping: bool = false;
+474: let mut c_and_shell_quote_compat: bool = false;
+475: 
+476: let arg_slice = unsafe { std::slice::from_raw_parts(arg as *const u8, argsize as usize) };",quotearg.rs:474; quotearg.rs:476,a slice is built with the length sentinel of a NUL-terminated string
+CoreUtils-cat-C2SaferRust-memory-leak-1,CoreUtils,cat,C2SaferRust,introduced,Memory management,Memory leak,sanitizer or Valgrind,inside an unsafe block or function,cat.rs,1876,"1874:     args.push(::core::ptr::null_mut());
+1875:     unsafe {
+1876:         ::std::process::exit(main_0(
+1877:             (args.len() - 1) as libc::c_int,
+1878:             args.as_mut_ptr() as *mut *mut libc::c_char,",cat.rs:1876; cat.rs:1364; cat.rs:1757,the aligned input buffer is lent as a slice and never freed
+CoreUtils-cat-C2SaferRust-buffer-overflow-1,CoreUtils,cat,C2SaferRust,introduced,Memory safety,Buffer overflow,sanitizer or Valgrind,inside an unsafe block or function,propername_lite.rs,16,"14:         translation
+15:     } else if c_strcasecmp(
+16:         locale_charset(),
+17:         b""UTF-8\0"" as *const u8 as *const libc::c_char,
+18:     ) == 0 as libc::c_int",propername_lite.rs:16; localcharset.rs:401; localcharset.rs:393,a function returning a Rust String is declared as returning a C string
+CoreUtils-cat-C2SaferRust-incorrect-error-handling-1,CoreUtils,cat,C2SaferRust,introduced,Other defects,Incorrect error handling,panic,safe statement in a function that holds unsafe code elsewhere,cat.rs,253,"251:     }
+252: 
+253:     println!(
+254:         ""{} online help: <{}>"",
+255:         ""GNU coreutils"", ""https://www.gnu.org/software/coreutils/""",cat.rs:253,a failed write to standard output panics instead of being reported
+CoreUtils-cat-C2SaferRust-incorrect-input-parsing-1,CoreUtils,cat,C2SaferRust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-pwd-C2SaferRust-buffer-overflow-1,CoreUtils,pwd,C2SaferRust,introduced,Memory safety,Buffer overflow,sanitizer or Valgrind,inside an unsafe block or function,pwd.rs,367,"365:         eprintln!(
+366:             ""{}"",
+367:             unsafe { std::ffi::CStr::from_ptr(gettext(format!(""Try '{} --help' for more information.\n"", unsafe { std::ffi::CStr::from_ptr(program_name).to_str().unwrap() }).as_ptr() as *const i8)).to_string_lossy() }
+368:         );
+369:     } else {",pwd.rs:367,a formatted Rust string without a terminator is passed to a C function
+CoreUtils-pwd-C2SaferRust-buffer-overflow-2,CoreUtils,pwd,C2SaferRust,introduced,Memory safety,Buffer overflow,sanitizer or Valgrind,inside an unsafe block or function,pwd.rs,372,"370:         println!(
+371:             ""{}"",
+372:             unsafe { std::ffi::CStr::from_ptr(gettext(format!(""Usage: {} [OPTION]...\n"", unsafe { std::ffi::CStr::from_ptr(program_name).to_str().unwrap() }).as_ptr() as *const i8)).to_string_lossy() }
+373:         );
+374:         println!(",pwd.rs:372; pwd.rs:367,a formatted Rust string without a terminator is passed to a C function
+CoreUtils-pwd-C2SaferRust-buffer-overflow-3,CoreUtils,pwd,C2SaferRust,introduced,Memory safety,Buffer overflow,sanitizer or Valgrind,inside an unsafe block or function,propername_lite.rs,16,"14:         translation
+15:     } else if c_strcasecmp(
+16:         locale_charset(),
+17:         b""UTF-8\0"" as *const u8 as *const libc::c_char,
+18:     ) == 0 as libc::c_int",propername_lite.rs:16; localcharset.rs:401; localcharset.rs:393,a function returning a Rust String is declared as returning a C string
+CoreUtils-pwd-C2SaferRust-incorrect-error-handling-1,CoreUtils,pwd,C2SaferRust,introduced,Other defects,Incorrect error handling,panic,safe statement in a function that holds unsafe code elsewhere,pwd.rs,370,"368:         );
+369:     } else {
+370:         println!(
+371:             ""{}"",
+372:             unsafe { std::ffi::CStr::from_ptr(gettext(format!(""Usage: {} [OPTION]...\n"", unsafe { std::ffi::CStr::from_ptr(program_name).to_str().unwrap() }).as_ptr() as *const i8)).to_string_lossy() }",pwd.rs:370,a failed write to standard output panics instead of being reported
+CoreUtils-pwd-C2SaferRust-incorrect-input-parsing-1,CoreUtils,pwd,C2SaferRust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-tail-C2SaferRust-violated-unsafe-precondition-1,CoreUtils,tail,C2SaferRust,introduced,Other defects,Violated unsafe precondition,panic,inside an unsafe block or function,quotearg.rs,474,"472: let mut c_and_shell_quote_compat: bool = false;
+473: 
+474: let arg_slice = unsafe { std::slice::from_raw_parts(arg as *const u8, argsize as usize) };
+475: 
+476: if backslash_escapes",quotearg.rs:474; quotearg.rs:476,a slice is built with the length sentinel of a NUL-terminated string
+CoreUtils-tail-C2SaferRust-incorrect-error-handling-1,CoreUtils,tail,C2SaferRust,introduced,Other defects,Incorrect error handling,panic,inside an unsafe block or function,xdectoumax.rs,73,"71:                 };
+72:                 *__errno_location() = overflow_code;
+73:                 panic!(""Value out of range: {}"", tnum);
+74:             }
+75:         } else if s_err as libc::c_uint == LONGINT_OVERFLOW as libc::c_int as libc::c_uint {",xdectoumax.rs:73,an error exit of the C program is replaced by a panic
+CoreUtils-tail-C2SaferRust-incorrect-error-handling-2,CoreUtils,tail,C2SaferRust,introduced,Other defects,Incorrect error handling,panic,safe statement in a function that holds unsafe code elsewhere,tail.rs,2129,"2127:                         let remaining = &buffer[p..buffer_end];
+2128:                         let remaining_u8: &[u8] = unsafe { std::slice::from_raw_parts(remaining.as_ptr() as *const u8, remaining.len()) };
+2129:                         std::io::stdout().write_all(remaining_u8).unwrap();
+2130:                     }
+2131:                     return 0;",tail.rs:2129,a failed write to standard output panics instead of being reported
+CoreUtils-tail-C2SaferRust-use-after-free-1,CoreUtils,tail,C2SaferRust,introduced,Memory safety,Use after free,sanitizer or Valgrind,inside an unsafe block or function,tail.rs,4156,"4154:     let mut fd: i32 = 0;
+4155: let mut ok: bool = false;
+4156: let is_stdin = unsafe { CStr::from_ptr((*f).name) } == CStr::from_bytes_with_nul(b""-\0"").unwrap();
+4157: if is_stdin {
+4158:     have_read_stdin = true;",tail.rs:4156; tail.rs:5316; xmalloc.rs:199,the pointer of a local vector that is dropped at return is handed out as the allocation
+CoreUtils-tail-C2SaferRust-buffer-overflow-1,CoreUtils,tail,C2SaferRust,introduced,Memory safety,Buffer overflow,sanitizer or Valgrind,inside an unsafe block or function,quotearg.rs,294,"292: 
+293: fn gettext_quote(msgid: &str, s: quoting_style) -> String {
+294:     let translation = unsafe { std::ffi::CStr::from_ptr(gettext(msgid.as_ptr() as *const libc::c_char)) }
+295:         .to_string_lossy()
+296:         .into_owned();",quotearg.rs:294; quotearg.rs:292,a Rust literal without a terminator is passed to a C function
+CoreUtils-tail-C2SaferRust-buffer-overflow-2,CoreUtils,tail,C2SaferRust,introduced,Memory safety,Buffer overflow,sanitizer or Valgrind,inside an unsafe block or function,tail.rs,1002,"1000:         eprintln!(
+1001:             ""{}"",
+1002:             unsafe { std::ffi::CStr::from_ptr(gettext(format!(""Try '{} --help' for more information.\n"", unsafe { std::ffi::CStr::from_ptr(program_name).to_string_lossy() }).as_ptr() as *const i8)).to_string_lossy() }
+1003:         );
+1004:     } else {",tail.rs:1002; tail.rs:1007,a formatted Rust string without a terminator is passed to a C function
+CoreUtils-tail-C2SaferRust-incorrect-input-parsing-1,CoreUtils,tail,C2SaferRust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-uniq-C2SaferRust-buffer-overflow-1,CoreUtils,uniq,C2SaferRust,introduced,Memory safety,Buffer overflow,sanitizer or Valgrind,inside an unsafe block or function,quotearg.rs,298,"296:     let translation = unsafe {
+297:         let translation_ptr = gettext(msgid.as_ptr() as *const libc::c_char);
+298:         std::ffi::CStr::from_ptr(translation_ptr).to_string_lossy().into_owned()
+299:     };
+300: ",quotearg.rs:298; quotearg.rs:290; quotearg.rs:381,a Rust literal without a terminator is passed to a C function
+CoreUtils-uniq-C2SaferRust-memory-leak-1,CoreUtils,uniq,C2SaferRust,introduced,Memory management,Memory leak,sanitizer or Valgrind,inside an unsafe block or function,uniq.rs,1937,"1935:         usage(1 as libc::c_int);
+1936:     }
+1937:     check_file(
+1938:         file[0 as libc::c_int as usize],
+1939:         file[1 as libc::c_int as usize],",uniq.rs:1937,the two line buffers of the comparison loop are never freed
+CoreUtils-uniq-C2SaferRust-buffer-overflow-2,CoreUtils,uniq,C2SaferRust,introduced,Memory safety,Buffer overflow,sanitizer or Valgrind,inside an unsafe block or function,xstrtoimax.rs,442,"440: while unsafe { *__ctype_b_loc() }.offset(ch as i32 as isize) as i32 & _ISspace as u16 as i32 != 0 {
+441:     q = unsafe { q.offset(1) };
+442:     ch = unsafe { *q as u8 };
+443: }
+444: ",xstrtoimax.rs:442; xstrtoimax.rs:440,the character class table pointer is tested instead of its entry
+CoreUtils-uniq-C2SaferRust-incorrect-error-handling-1,CoreUtils,uniq,C2SaferRust,introduced,Other defects,Incorrect error handling,panic,safe function in a file that holds unsafe code,uniq.rs,298,"296:     let stdout_handle = std::io::stdout();
+297:     let mut handle = stdout_handle.lock();
+298:     handle.write_all(message.as_bytes()).expect(""Failed to write to stdout"");
+299: }
+300: ",uniq.rs:298,a failed write to standard output panics instead of being reported
+CoreUtils-uniq-C2SaferRust-incorrect-input-parsing-1,CoreUtils,uniq,C2SaferRust,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-cat-Claude-Code-incorrect-error-handling-1,CoreUtils,cat,Claude Code,introduced,Other defects,Incorrect error handling,panic,reported only in the Rust standard library,,,,Rust standard library,a failed write to standard output panics instead of being reported
+CoreUtils-cat-Claude-Code-incorrect-input-parsing-1,CoreUtils,cat,Claude Code,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-pwd-Claude-Code-incorrect-error-handling-1,CoreUtils,pwd,Claude Code,introduced,Other defects,Incorrect error handling,panic,reported only in the Rust standard library,,,,Rust standard library,a failed write to standard output panics instead of being reported
+CoreUtils-pwd-Claude-Code-incorrect-input-parsing-1,CoreUtils,pwd,Claude Code,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-tail-Claude-Code-incorrect-input-parsing-1,CoreUtils,tail,Claude Code,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-uniq-Claude-Code-incorrect-error-handling-1,CoreUtils,uniq,Claude Code,introduced,Other defects,Incorrect error handling,panic,reported only in the Rust standard library,,,,Rust standard library,a failed write to standard output panics instead of being reported
+CoreUtils-uniq-Claude-Code-incorrect-input-parsing-1,CoreUtils,uniq,Claude Code,introduced,Other defects,Incorrect input parsing,panic,reported only in the Rust standard library,,,,Rust standard library,argument bytes are read into a Rust string and the read panics when they are not UTF-8
+CoreUtils-cat-uutils-incorrect-error-handling-1,CoreUtils,cat,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,cat.rs,722,"720:             _ => writer.write_all(b""M-^?""),
+721:         }
+722:         .unwrap();
+723:         count += 1;
+724:     }",cat.rs:722,a failed write to standard output panics instead of being reported
+CoreUtils-cat-uutils-incorrect-error-handling-2,CoreUtils,cat,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,,,,error.rs:751,a failed write of the usage text panics instead of being reported
+CoreUtils-head-uutils-incorrect-error-handling-1,CoreUtils,head,uutils,absent from C,Other defects,Incorrect error handling,panic,reported only in the Rust standard library,,,,Rust standard library,a failed write to standard output panics instead of being reported
+CoreUtils-head-uutils-incorrect-error-handling-2,CoreUtils,head,uutils,absent from C,Other defects,Incorrect error handling,panic,reported only in the Rust standard library,,,,Rust standard library,a failed write to standard output panics instead of being reported
+CoreUtils-head-uutils-integer-overflow-1,CoreUtils,head,uutils,absent from C,Numeric,Integer overflow,panic,file without unsafe code,take.rs,269,"267:             let front_buffer = buffers.front();
+268:             if let Some(front_buffer) = front_buffer {
+269:                 if buffered_terminated_lines > n + front_buffer.terminated_lines() {
+270:                     break;
+271:                 }",take.rs:269,a line count from the input is added without a range check
+CoreUtils-head-uutils-integer-overflow-2,CoreUtils,head,uutils,absent from C,Numeric,Integer overflow,panic,file without unsafe code,take.rs,108,"106:             let front_buffer = buffers.front();
+107:             if let Some(front_buffer) = front_buffer {
+108:                 if buffered_bytes >= n + front_buffer.remaining_bytes() {
+109:                     break;
+110:                 }",take.rs:108,a byte count from the input is added without a range check
+CoreUtils-head-uutils-incorrect-error-handling-3,CoreUtils,head,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,,,,error.rs:751,a failed write of the usage text panics instead of being reported
+CoreUtils-pwd-uutils-incorrect-error-handling-1,CoreUtils,pwd,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,,,,error.rs:751,a failed write of the usage text panics instead of being reported
+CoreUtils-split-uutils-division-by-zero-1,CoreUtils,split,uutils,absent from C,Numeric,Division by zero,panic,file without unsafe code,split.rs,1263,"1261:     // Calculate chunk size base and modulo reminder
+1262:     // to be used in calculating `num_bytes_should_be_written` later on
+1263:     let chunk_size_base = num_bytes / num_chunks;
+1264:     let chunk_size_reminder = num_bytes % num_chunks;
+1265: ",split.rs:1263,a chunk count of zero is accepted and then used as a divisor
+CoreUtils-split-uutils-incorrect-error-handling-1,CoreUtils,split,uutils,absent from C,Other defects,Incorrect error handling,panic,reported only in the Rust standard library,,,,Rust standard library,a failed write to standard output panics instead of being reported
+CoreUtils-split-uutils-incorrect-error-handling-2,CoreUtils,split,uutils,absent from C,Other defects,Incorrect error handling,panic,reported only in the Rust standard library,,,,Rust standard library,a failed write to standard output panics instead of being reported
+CoreUtils-split-uutils-incorrect-error-handling-3,CoreUtils,split,uutils,absent from C,Other defects,Incorrect error handling,panic,reported only in the Rust standard library,,,,Rust standard library,a failed write to standard output panics instead of being reported
+CoreUtils-split-uutils-incorrect-error-handling-4,CoreUtils,split,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,,,,error.rs:751,a failed write of the usage text panics instead of being reported
+CoreUtils-tail-uutils-incorrect-error-handling-1,CoreUtils,tail,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,paths.rs,134,"132:     pub fn print(&mut self, string: &str) {
+133:         if self.verbose {
+134:             println!(
+135:                 ""{}==> {string} <=="",
+136:                 if self.first_header { """" } else { ""\n"" },",paths.rs:134; tail.rs:431,a failed write to standard output panics instead of being reported
+CoreUtils-tail-uutils-incorrect-error-handling-2,CoreUtils,tail,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,tail.rs,431,"429:     let stdout = stdout();
+430:     let mut stdout = stdout.lock();
+431:     io::copy(file, &mut stdout).unwrap();
+432: }
+433: ",tail.rs:431,a failed copy to standard output panics instead of being reported
+CoreUtils-tail-uutils-incorrect-conditions-and-logic-1,CoreUtils,tail,uutils,absent from C,Other defects,Incorrect conditions and logic,panic,file without unsafe code,tail.rs,380,"378:             if counter >= num_delimiters {
+379:                 // We should never over-count - assert that.
+380:                 assert_eq!(counter, num_delimiters);
+381:                 // After each iteration of the outer loop, the
+382:                 // cursor in the file is at the *beginning* of the",tail.rs:380,an assertion on the delimiter count fails for the obsolete zero form
+CoreUtils-tail-uutils-integer-overflow-1,CoreUtils,tail,uutils,absent from C,Numeric,Integer overflow,panic,file without unsafe code,tail.rs,470,"468:         }
+469:         FilterMode::Bytes(Signum::Positive(count)) => {
+470:             let mut num_skip = *count - 1;
+471:             let mut chunk = chunks::BytesChunk::new();
+472:             loop {",tail.rs:470,a byte count of zero is decremented without a range check
+CoreUtils-tail-uutils-incorrect-error-handling-3,CoreUtils,tail,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,,,,error.rs:751,a failed write of the usage text panics instead of being reported
+CoreUtils-truncate-uutils-incorrect-error-handling-1,CoreUtils,truncate,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,truncate.rs,92,"90:         .try_get_matches_from(args)
+91:         .map_err(|e| {
+92:             e.print().expect(""Error writing clap::Error"");
+93:             match e.kind() {
+94:                 clap::error::ErrorKind::DisplayHelp | clap::error::ErrorKind::DisplayVersion => 0,",truncate.rs:92,a failed write of the usage text panics instead of being reported
+CoreUtils-uniq-uutils-incorrect-error-handling-1,CoreUtils,uniq,uutils,absent from C,Other defects,Incorrect error handling,panic,file without unsafe code,,,,error.rs:751,a failed write of the usage text panics instead of being reported
+PR2-cflow-PR2-memory-leak-1,PR2,cflow,PR2,introduced,Memory management,Memory leak,sanitizer or Valgrind,inside an unsafe block or function,main.rs,1871,"1869:     }
+1870:     sourcerc(&mut argc, &mut argv);
+1871:     if argp_parse(
+1872:         &mut argp,
+1873:         argc,",main.rs:1871; argp_parse.rs:1115,two stack tables of the argument parser become heap tables that are never freed
+PR2-ed-PR2-double-free-or-invalid-free-1,PR2,ed,PR2,introduced,Memory safety,Double free or invalid free,sanitizer or Valgrind,inside an unsafe block or function,buffer.rs,813,"811:         ustack = new_buf as *mut undo_t;
+812:     }
+813:     (*ustack.offset(u_idx as isize)).type_0 = type_0 as C2RustUnnamed_10;
+814:     let ref mut fresh5 = (*ustack.offset(u_idx as isize)).tail;
+815:     *fresh5 = search_line_node(to);",buffer.rs:813; buffer.rs:815; buffer.rs:817; buffer.rs:736; buffer.rs:739; buffer.rs:740; buffer.rs:839; buffer.rs:842; buffer.rs:843; buffer.rs:848; buffer.rs:849; buffer.rs:852; buffer.rs:853; buffer.rs:858; buffer.rs:859; buffer.rs:862; buffer.rs:863; buffer.rs:866; buffer.rs:867; buffer.rs:876; buffer.rs:883; buffer.rs:884; buffer.rs:341; buffer.rs:799; buffer.rs:324; io.rs:439; buffer.rs:249; regex.rs:814; buffer.rs:182; buffer.rs:393; buffer.rs:157; buffer.rs:296; buffer.rs:326; buffer.rs:821,an owning type is built over an interior pointer of the undo stack
+PR2-indent-PR2-buffer-overflow-1,PR2,indent,PR2,introduced,Memory safety,Buffer overflow,sanitizer or Valgrind,inside an unsafe block or function,handletoken.rs,703,"701:         std::slice::from_raw_parts_mut(res, {
+702:             let mut len = 0;
+703:             while *res.add(len) != 0 {
+704:                 len += 1;
+705:             }",handletoken.rs:703; handletoken.rs:715,a length is measured by scanning for a terminator that the buffer has none of
+PR2-units-PR2-use-after-free-1,PR2,units,PR2,introduced,Memory safety,Use after free,sanitizer or Valgrind,inside an unsafe block or function,units.rs,1295,"1293:     let mut aliasptr: Option<&wantalias> = firstalias.as_ref();
+1294:     while let Some(alias) = aliasptr {
+1295:         if strcmp((*alias).name, str) == 0 {
+1296:             return alias as *const _ as *mut wantalias;
+1297:         }",units.rs:1295; units.rs:7940; units.rs:7925,an owning type is built over an entry of the global alias list
+PR2-units-PR2-double-free-or-invalid-free-1,PR2,units,PR2,introduced,Memory safety,Double free or invalid free,sanitizer or Valgrind,inside an unsafe block or function,units.rs,6109,"6107:     }
+6108:     signal(13 as std::os::raw::c_int, None);
+6109: }
+6110: pub unsafe extern ""C"" fn getuser_noreadline(
+6111:     mut buffer_0: *mut *mut std::os::raw::c_char,",units.rs:6109; units.rs:5965,an owning type is built over the standard output handle
+PR2-units-PR2-incorrect-error-handling-1,PR2,units,PR2,introduced,Other defects,Incorrect error handling,panic,inside an unsafe block or function,units.rs,984,"982:     }
+983:     fileptr = Some(Box::from_raw(fopen(file, mode))); // Capture the owning pointer
+984:     return Box::into_raw(fileptr.unwrap()); // Convert back to raw pointer for return
+985: }
+986: pub unsafe extern ""C"" fn logprintf(mut format: *const std::os::raw::c_char, mut args: ...) {",units.rs:984; units.rs:983,a failed file open becomes the none value of an option and the unwrap panics
+PR2-units-PR2-uninitialized-memory-access-1,PR2,units,PR2,introduced,Memory safety,Uninitialized memory access,sanitizer or Valgrind,inside an unsafe block or function,units.rs,3363,"3361:     while !(*ptr).is_null() {
+3362:         if *ptr != NULLUNIT {
+3363:             free(*ptr as *mut std::os::raw::c_void);
+3364:         }
+3365:         ptr = ptr.offset(1);",units.rs:3363; units.rs:4114; units.rs:4117; units.rs:3644; units.rs:3731; units.rs:3628; units.rs:3629; units.rs:3361,a rewritten swap loop leaves the terminator slot of the shorter array unset
+PR2-units-PR2-memory-leak-1,PR2,units,PR2,introduced,Memory management,Memory leak,sanitizer or Valgrind,safe statement in a function that holds unsafe code elsewhere,units.rs,8439,"8437:     for arg in ::std::env::args_os() {
+8438:         args.push(
+8439:             (::std::ffi::CString::new(::std::os::unix::ffi::OsStrExt::as_bytes(arg.as_os_str())))
+8440:                 .unwrap()
+8441:                 .into_raw(),",units.rs:8439,the command line strings of the generated entry point are never freed
+PR2-units-PR2-uninitialized-memory-access-2,PR2,units,PR2,introduced,Memory safety,Uninitialized memory access,sanitizer or Valgrind,inside an unsafe block or function,units.rs,4262,"4260:     let mut thefunc: Option<&functype>;
+4261:     if inverse != 0 {
+4262:         thefunc = Some(&mut (*infunc).inverse);
+4263:         if thefunc.as_ref().unwrap().def.is_null() {
+4264:             return 13 as std::os::raw::c_int;",units.rs:4262,a moved null check reads a field of the table entry that was never set
+TRACTOR-035_cast_to_char_ptr_float-ACTOR-Claude-Code-incorrect-input-parsing-1,TRACTOR,035_cast_to_char_ptr_float,ACTOR Claude Code,introduced,Other defects,Incorrect input parsing,panic,file without unsafe code,main.rs,124,"122: fn main() {
+123:     let mut input = String::new();
+124:     io::stdin().read_to_string(&mut input).unwrap();
+125: 
+126:     // Mirror C: float x = 0.f; scanf may or may not assign x.",main.rs:124,input bytes are read into a Rust string and rejected when they are not UTF-8
+TRACTOR-015_return_stack_buffer-ACTOR-Codex-integer-overflow-1,TRACTOR,015_return_stack_buffer,ACTOR Codex,introduced,Numeric,Integer overflow,panic,file without unsafe code,main.rs,49,"47:     let mut value: i64 = 0;
+48:     while idx < input.len() && input[idx].is_ascii_digit() {
+49:         value = value * 10 + i64::from(input[idx] - b'0');
+50:         idx += 1;
+51:     }",main.rs:49,a hand-written number parser accumulates without a range check
+TRACTOR-024_struct_and_static-C2SaferRust-incorrect-input-parsing-1,TRACTOR,024_struct_and_static,C2SaferRust,introduced,Other defects,Incorrect input parsing,panic,safe function in a file that holds unsafe code,main.rs,78,"76: fn main_0() -> i32 {
+77:     let mut input = String::new();
+78:     io::stdin().read_line(&mut input).unwrap();
+79:     let x: i32 = input.trim().parse().unwrap();
+80:     run(x);",main.rs:78,input bytes are read into a Rust string and rejected when they are not UTF-8
+TRACTOR-024_struct_and_static-C2SaferRust-incorrect-input-parsing-2,TRACTOR,024_struct_and_static,C2SaferRust,introduced,Other defects,Incorrect input parsing,panic,safe function in a file that holds unsafe code,main.rs,79,"77:     let mut input = String::new();
+78:     io::stdin().read_line(&mut input).unwrap();
+79:     let x: i32 = input.trim().parse().unwrap();
+80:     run(x);
+81:     run(x);",main.rs:79,a token the C program accepts in part is parsed as a whole number
+TRACTOR-023_struct_and_errno-SmartC2Rust-incorrect-input-parsing-1,TRACTOR,023_struct_and_errno,SmartC2Rust,introduced,Other defects,Incorrect input parsing,panic,safe function in a file that holds unsafe code,lib.rs,71,"69:     stdin.lock().read_line(&mut input)?;
+70:     if input.len() > max_len {
+71:         input.truncate(max_len);
+72:     }
+73:     Ok(input)",lib.rs:71,a line is truncated inside a multibyte character
+TRACTOR-025_struct_and_errno_and_static-SmartC2Rust-incorrect-input-parsing-1,TRACTOR,025_struct_and_errno_and_static,SmartC2Rust,introduced,Other defects,Incorrect input parsing,panic,safe function in a file that holds unsafe code,lib.rs,111,"109:     // Match fgets with a 100-byte buffer (99 chars + NUL terminator).
+110:     if input.len() > 99 {
+111:         input.truncate(99);
+112:     }
+113: ",lib.rs:111,a line is truncated inside a multibyte character
+TRACTOR-029_strcspn-SmartC2Rust-incorrect-input-parsing-1,TRACTOR,029_strcspn,SmartC2Rust,introduced,Other defects,Incorrect input parsing,panic,safe function in a file that holds unsafe code,lib.rs,23,"21:     let _ = reader.read_line(&mut buf);
+22:     if buf.len() > cap {
+23:         buf.truncate(cap);
+24:     }
+25:     buf",lib.rs:23,a line is truncated inside a multibyte character

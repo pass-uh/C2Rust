@@ -1,0 +1,14 @@
+{
+  "comparable executions": 103400,
+  "deviating comparable executions": 17241,
+  "excluded from the classification": {
+    "CoreUtils-stat-layout": {
+      "classification": "target-dependent",
+      "executions": 98
+    }
+  },
+  "classified deviating executions": 17143,
+  "classified causes": 160,
+  "of these, semantic defects": 147,
+  "of these, discrepancies": 13
+}

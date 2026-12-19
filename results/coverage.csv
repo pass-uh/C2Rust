@@ -1,0 +1,333 @@
+benchmark,program,implementation,counted_files,test_inputs,all_inputs,branches,branches_covered_tests,branch_pct_tests,branches_covered_all,branch_pct_all,lines,lines_covered_tests,line_pct_tests,lines_covered_all,line_pct_all
+CRUST-Bench,2DPartInt,C,lib.c,6,134,62,0,0.0,8,12.9,186,16,8.6,77,41.4
+CRUST-Bench,2DPartInt,SACTOR,src/lib.rs,6,134,62,4,6.5,8,12.9,290,42,14.5,127,43.8
+CRUST-Bench,NandC,C,lib.c,2,81,6,4,66.7,4,66.7,77,65,84.4,65,84.4
+CRUST-Bench,NandC,SACTOR,src/lib.rs,2,81,6,4,66.7,4,66.7,82,62,75.6,62,75.6
+CRUST-Bench,geofence,C,lib.c,13,79,24,23,95.8,24,100.0,48,46,95.8,48,100.0
+CRUST-Bench,geofence,SACTOR,src/lib.rs,13,79,20,19,95.0,20,100.0,62,55,88.7,56,90.3
+CRUST-Bench,leftpad,C,lib.c,13,111,24,22,91.7,24,100.0,23,23,100.0,23,100.0
+CRUST-Bench,leftpad,SACTOR,src/lib.rs,13,111,12,9,75.0,10,83.3,27,27,100.0,27,100.0
+CRUST-Bench,libwecan,C,lib.c,61,245,22,22,100.0,22,100.0,137,137,100.0,137,100.0
+CRUST-Bench,libwecan,SACTOR,src/lib.rs,61,245,18,17,94.4,17,94.4,172,171,99.4,171,99.4
+CRUST-Bench,morton,C,lib.c,9,38,0,,,,,32,32,100.0,32,100.0
+CRUST-Bench,morton,SACTOR,src/lib.rs,9,38,0,,,,,28,28,100.0,28,100.0
+CRUST-Bench,murmurhash_c,C,lib.c,19,41,10,10,100.0,10,100.0,49,49,100.0,49,100.0
+CRUST-Bench,murmurhash_c,SACTOR,src/lib.rs,19,41,0,,,,,56,56,100.0,56,100.0
+CoreUtils,cat,C,cat.c,5,3286,234,93,39.7,196,83.8,485,226,46.6,466,96.1
+CoreUtils,cat,C2Rust,src/cat.rs,5,3286,464,91,19.6,171,36.9,1604,401,25.0,933,58.2
+CoreUtils,cat,C2SaferRust,src/cat.rs,5,3286,398,87,21.9,149,37.4,1299,378,29.1,689,53.0
+CoreUtils,cat,Claude Code,src/args.rs; src/catcore.rs; src/helptext.rs; src/linenum.rs; src/main.rs,5,3286,156,62,39.7,138,88.5,545,234,42.9,510,93.6
+CoreUtils,cat,uutils,src/uu/cat/src/cat.rs; src/uu/cat/src/splice.rs,5,3286,118,52,44.1,101,85.6,439,299,68.1,416,94.8
+CoreUtils,head,C,head.c,92,2048,302,201,66.6,245,81.1,686,465,67.8,605,88.2
+CoreUtils,head,C2Rust,src/head.rs,92,2048,442,146,33.0,208,47.1,1937,670,34.6,1174,60.6
+CoreUtils,head,uutils,src/uu/head/src/head.rs; src/uu/head/src/parse.rs; src/uu/head/src/take.rs,92,2048,126,86,68.3,118,93.7,582,505,86.8,572,98.3
+CoreUtils,pwd,C,pwd.c,9,980,86,26,30.2,42,48.8,223,55,24.7,92,41.3
+CoreUtils,pwd,C2Rust,src/pwd.rs,9,980,166,19,11.4,44,26.5,888,122,13.7,350,39.4
+CoreUtils,pwd,C2SaferRust,src/pwd.rs,9,980,160,19,11.9,47,29.4,764,123,16.1,264,34.6
+CoreUtils,pwd,Claude Code,src/args.rs; src/helptext.rs; src/main.rs; src/pwdcore.rs,9,980,80,30,37.5,56,70.0,342,108,31.6,220,64.3
+CoreUtils,pwd,uutils,src/uu/pwd/src/pwd.rs,9,980,16,13,81.2,16,100.0,57,53,93.0,56,98.2
+CoreUtils,split,C,split.c,332,2744,642,427,66.5,510,79.4,1139,891,78.2,1027,90.2
+CoreUtils,split,C2Rust,src/split.rs,332,2744,1266,452,35.7,593,46.8,4672,1691,36.2,2534,54.2
+CoreUtils,split,uutils,src/uu/split/src/filenames.rs; src/uu/split/src/number.rs; src/uu/split/src/platform/unix.rs; src/uu/split/src/split.rs; src/uu/split/src/strategy.rs,332,2744,276,209,75.7,256,92.8,1204,1043,86.6,1151,95.6
+CoreUtils,tail,C,tail.c,175,2944,800,418,52.2,537,67.1,1539,923,60.0,1187,77.1
+CoreUtils,tail,C2Rust,src/tail.rs,175,2944,1260,275,21.8,400,31.7,5136,1222,23.8,1923,37.4
+CoreUtils,tail,C2SaferRust,src/tail.rs,175,2944,1128,184,16.3,302,26.8,4272,876,20.5,1357,31.8
+CoreUtils,tail,Claude Code,src/args.rs; src/helptext.rs; src/main.rs; src/tailcore.rs,175,2944,492,278,56.5,364,74.0,1421,944,66.4,1223,86.1
+CoreUtils,tail,uutils,src/uu/tail/src/args.rs; src/uu/tail/src/chunks.rs; src/uu/tail/src/follow/files.rs; src/uu/tail/src/follow/watch.rs; src/uu/tail/src/parse.rs; src/uu/tail/src/paths.rs; src/uu/tail/src/platform/unix.rs; src/uu/tail/src/tail.rs,175,2944,406,196,48.3,253,62.3,1472,1001,68.0,1103,74.9
+CoreUtils,truncate,C,truncate.c,25,1808,146,97,66.4,116,79.5,270,181,67.0,241,89.3
+CoreUtils,truncate,C2Rust,src/truncate.rs,25,1808,396,122,30.8,148,37.4,1475,618,41.9,856,58.0
+CoreUtils,truncate,uutils,src/uu/truncate/src/truncate.rs,25,1808,32,25,78.1,30,93.8,207,174,84.1,204,98.6
+CoreUtils,uniq,C,uniq.c,508,4385,236,172,72.9,208,88.1,370,280,75.7,358,96.8
+CoreUtils,uniq,C2Rust,src/uniq.rs,508,4385,424,152,35.8,206,48.6,1453,567,39.0,1006,69.2
+CoreUtils,uniq,C2SaferRust,src/uniq.rs,508,4385,392,125,31.9,168,42.9,1291,520,40.3,822,63.7
+CoreUtils,uniq,Claude Code,src/args.rs; src/helptext.rs; src/main.rs; src/uniqcore.rs,508,4385,228,167,73.2,206,90.4,720,501,69.6,676,93.9
+CoreUtils,uniq,uutils,src/uu/uniq/src/uniq.rs,508,4385,142,116,81.7,133,93.7,502,460,91.6,499,99.4
+PR2,cflow,C,all,34,1474,4856,1294,26.6,1630,33.6,9183,2735,29.8,3218,35.0
+PR2,cflow,PR2,all,34,1474,0,,,,,16056,4575,28.5,5690,35.4
+PR2,ed,C,all,89,1607,1710,1107,64.7,1332,77.9,2177,1742,80.0,1852,85.1
+PR2,ed,PR2,all,89,1607,0,,,,,4322,3243,75.0,3570,82.6
+PR2,indent,C,all,124,1459,2946,1902,64.6,2149,72.9,6020,4178,69.4,4506,74.9
+PR2,indent,PR2,all,124,1459,0,,,,,9754,6634,68.0,7143,73.2
+PR2,mcsim,C,all,30,1132,2248,932,41.5,1218,54.2,3889,1797,46.2,2167,55.7
+PR2,mcsim,PR2,all,30,1132,0,,,,,29456,3446,11.7,4443,15.1
+PR2,units,C,all,5,836,2688,744,27.7,1381,51.4,4563,1718,37.7,2864,62.8
+PR2,units,PR2,all,5,836,0,,,,,8496,3185,37.5,4808,56.6
+RustMap,bzip2,C,blocksort.c; compress.c; huffman.c,8,89,628,549,87.4,549,87.4,1072,1024,95.5,1024,95.5
+RustMap,bzip2,RustMap,src/blocksort; src/compress; src/huffman,8,89,440,247,56.1,258,58.6,1599,1082,67.7,1099,68.7
+TRACTOR,001_perlin_noise,C,all,30,417,34,28,82.4,34,100.0,226,224,99.1,226,100.0
+TRACTOR,001_perlin_noise,ACTOR Claude Code,all,30,417,24,17,70.8,24,100.0,339,233,68.7,237,69.9
+TRACTOR,001_perlin_noise,ACTOR Codex,all,30,417,20,15,75.0,20,100.0,313,310,99.0,313,100.0
+TRACTOR,001_perlin_noise,C2Rust,all,30,417,20,15,75.0,20,100.0,500,494,98.8,500,100.0
+TRACTOR,001_perlin_noise,C2SaferRust,all,30,417,18,13,72.2,18,100.0,489,483,98.8,489,100.0
+TRACTOR,001_perlin_noise,Laertes,all,30,417,20,15,75.0,20,100.0,500,494,98.8,500,100.0
+TRACTOR,002_stdin_echo,C,all,3,46,2,2,100.0,2,100.0,7,7,100.0,7,100.0
+TRACTOR,002_stdin_echo,ACTOR Claude Code,all,3,46,8,7,87.5,7,87.5,28,26,92.9,26,92.9
+TRACTOR,002_stdin_echo,C2Rust,all,3,46,2,2,100.0,2,100.0,18,18,100.0,18,100.0
+TRACTOR,002_stdin_echo,Laertes,all,3,46,2,2,100.0,2,100.0,18,18,100.0,18,100.0
+TRACTOR,009_stack_buffer_overflow,C,all,8,122,20,17,85.0,17,85.0,105,97,92.4,97,92.4
+TRACTOR,009_stack_buffer_overflow,ACTOR Claude Code,all,8,122,30,23,76.7,28,93.3,120,109,90.8,112,93.3
+TRACTOR,009_stack_buffer_overflow,ACTOR Codex,all,8,122,14,11,78.6,11,78.6,81,75,92.6,75,92.6
+TRACTOR,009_stack_buffer_overflow,C2Rust,all,8,122,20,17,85.0,17,85.0,125,120,96.0,120,96.0
+TRACTOR,009_stack_buffer_overflow,Laertes,all,8,122,20,17,85.0,17,85.0,125,120,96.0,120,96.0
+TRACTOR,009_stack_buffer_overflow,SmartC2Rust,all,8,122,46,33,71.7,41,89.1,145,128,88.3,134,92.4
+TRACTOR,010_integer_overflow,C,all,3,3,0,,,,,13,13,100.0,13,100.0
+TRACTOR,010_integer_overflow,ACTOR Claude Code,all,3,3,2,1,50.0,1,50.0,15,15,100.0,15,100.0
+TRACTOR,010_integer_overflow,ACTOR Codex,all,3,3,2,1,50.0,1,50.0,13,13,100.0,13,100.0
+TRACTOR,010_integer_overflow,C2Rust,all,3,3,0,,,,,19,19,100.0,19,100.0
+TRACTOR,010_integer_overflow,C2SaferRust,all,3,3,0,,,,,14,13,92.9,13,92.9
+TRACTOR,010_integer_overflow,Laertes,all,3,3,0,,,,,19,19,100.0,19,100.0
+TRACTOR,010_integer_overflow,SmartC2Rust,all,3,3,0,,,,,20,20,100.0,20,100.0
+TRACTOR,011_uninit_char_ptr,C,all,2,189,4,3,75.0,3,75.0,28,28,100.0,28,100.0
+TRACTOR,011_uninit_char_ptr,ACTOR Claude Code,all,2,189,24,15,62.5,23,95.8,57,50,87.7,57,100.0
+TRACTOR,011_uninit_char_ptr,ACTOR Codex,all,2,189,4,3,75.0,3,75.0,26,25,96.2,25,96.2
+TRACTOR,011_uninit_char_ptr,C2Rust,all,2,189,4,4,100.0,4,100.0,28,28,100.0,28,100.0
+TRACTOR,011_uninit_char_ptr,C2SaferRust,all,2,189,4,4,100.0,4,100.0,26,26,100.0,26,100.0
+TRACTOR,011_uninit_char_ptr,Laertes,all,2,189,4,4,100.0,4,100.0,28,28,100.0,28,100.0
+TRACTOR,011_uninit_char_ptr,SmartC2Rust,all,2,189,4,4,100.0,4,100.0,33,33,100.0,33,100.0
+TRACTOR,012_uninit_int_ptr,C,all,2,185,2,2,100.0,2,100.0,27,27,100.0,27,100.0
+TRACTOR,012_uninit_int_ptr,ACTOR Claude Code,all,2,185,30,17,56.7,29,96.7,57,49,86.0,56,98.2
+TRACTOR,012_uninit_int_ptr,ACTOR Codex,all,2,185,2,2,100.0,2,100.0,26,26,100.0,26,100.0
+TRACTOR,012_uninit_int_ptr,C2Rust,all,2,185,2,1,50.0,1,50.0,30,24,80.0,24,80.0
+TRACTOR,012_uninit_int_ptr,C2SaferRust,all,2,185,4,4,100.0,4,100.0,35,34,97.1,34,97.1
+TRACTOR,012_uninit_int_ptr,Laertes,all,2,185,2,1,50.0,1,50.0,30,24,80.0,24,80.0
+TRACTOR,012_uninit_int_ptr,SmartC2Rust,all,2,185,2,1,50.0,1,50.0,27,22,81.5,22,81.5
+TRACTOR,015_return_stack_buffer,C,all,2,248,4,3,75.0,3,75.0,33,33,100.0,33,100.0
+TRACTOR,015_return_stack_buffer,ACTOR Claude Code,all,2,248,30,16,53.3,30,100.0,70,55,78.6,67,95.7
+TRACTOR,015_return_stack_buffer,ACTOR Codex,all,2,248,20,13,65.0,20,100.0,61,51,83.6,61,100.0
+TRACTOR,015_return_stack_buffer,C2Rust,all,2,248,4,3,75.0,3,75.0,33,33,100.0,33,100.0
+TRACTOR,015_return_stack_buffer,C2SaferRust,all,2,248,4,3,75.0,3,75.0,37,36,97.3,37,100.0
+TRACTOR,015_return_stack_buffer,Laertes,all,2,248,4,3,75.0,3,75.0,33,33,100.0,33,100.0
+TRACTOR,015_return_stack_buffer,SmartC2Rust,all,2,248,6,5,83.3,6,100.0,37,37,100.0,37,100.0
+TRACTOR,016_divide_by_zero_float,C,all,4,171,8,5,62.5,6,75.0,73,65,89.0,69,94.5
+TRACTOR,016_divide_by_zero_float,ACTOR Claude Code,all,4,171,56,30,53.6,54,96.4,128,101,78.9,122,95.3
+TRACTOR,016_divide_by_zero_float,ACTOR Codex,all,4,171,14,9,64.3,12,85.7,80,73,91.2,76,95.0
+TRACTOR,016_divide_by_zero_float,C2Rust,all,4,171,8,5,62.5,6,75.0,95,91,95.8,93,97.9
+TRACTOR,016_divide_by_zero_float,C2SaferRust,all,4,171,10,6,60.0,10,100.0,58,52,89.7,58,100.0
+TRACTOR,016_divide_by_zero_float,Laertes,all,4,171,8,5,62.5,6,75.0,95,91,95.8,93,97.9
+TRACTOR,016_divide_by_zero_float,SmartC2Rust,all,4,171,44,22,50.0,43,97.7,102,84,82.4,102,100.0
+TRACTOR,017_signed_length_confusion,C,all,7,141,6,4,66.7,4,66.7,34,30,88.2,30,88.2
+TRACTOR,017_signed_length_confusion,ACTOR Claude Code,all,7,141,48,28,58.3,40,83.3,110,93,84.5,98,89.1
+TRACTOR,017_signed_length_confusion,ACTOR Codex,all,7,141,14,8,57.1,10,71.4,57,49,86.0,50,87.7
+TRACTOR,017_signed_length_confusion,C2Rust,all,7,141,6,4,66.7,4,66.7,48,46,95.8,46,95.8
+TRACTOR,017_signed_length_confusion,C2SaferRust,all,7,141,6,5,83.3,6,100.0,26,21,80.8,26,100.0
+TRACTOR,017_signed_length_confusion,Laertes,all,7,141,6,4,66.7,4,66.7,48,46,95.8,46,95.8
+TRACTOR,017_signed_length_confusion,SmartC2Rust,all,7,141,34,21,61.8,31,91.2,79,71,89.9,75,94.9
+TRACTOR,018_stack_buffer_overflow_loop1,C,all,1,202,8,3,37.5,3,37.5,49,26,53.1,26,53.1
+TRACTOR,018_stack_buffer_overflow_loop1,ACTOR Claude Code,all,1,202,24,11,45.8,24,100.0,71,45,63.4,69,97.2
+TRACTOR,018_stack_buffer_overflow_loop1,ACTOR Codex,all,1,202,2,1,50.0,2,100.0,44,27,61.4,37,84.1
+TRACTOR,018_stack_buffer_overflow_loop1,C2Rust,all,1,202,8,3,37.5,3,37.5,55,33,60.0,33,60.0
+TRACTOR,018_stack_buffer_overflow_loop1,C2SaferRust,all,1,202,2,1,50.0,2,100.0,29,18,62.1,26,89.7
+TRACTOR,018_stack_buffer_overflow_loop1,Laertes,all,1,202,8,3,37.5,3,37.5,449,33,7.3,33,7.3
+TRACTOR,018_stack_buffer_overflow_loop1,SmartC2Rust,all,1,202,2,1,50.0,2,100.0,34,27,79.4,34,100.0
+TRACTOR,019_integer_overflow_char_max_multiply,C,all,2,172,12,7,58.3,7,58.3,61,57,93.4,57,93.4
+TRACTOR,019_integer_overflow_char_max_multiply,ACTOR Claude Code,all,2,172,24,12,50.0,20,83.3,88,71,80.7,84,95.5
+TRACTOR,019_integer_overflow_char_max_multiply,ACTOR Codex,all,2,172,12,7,58.3,7,58.3,51,48,94.1,48,94.1
+TRACTOR,019_integer_overflow_char_max_multiply,C2Rust,all,2,172,12,7,58.3,7,58.3,63,59,93.7,59,93.7
+TRACTOR,019_integer_overflow_char_max_multiply,C2SaferRust,all,2,172,10,6,60.0,6,60.0,48,45,93.8,45,93.8
+TRACTOR,019_integer_overflow_char_max_multiply,Laertes,all,2,172,12,7,58.3,7,58.3,63,59,93.7,59,93.7
+TRACTOR,019_integer_overflow_char_max_multiply,SmartC2Rust,all,2,172,12,7,58.3,7,58.3,60,56,93.3,57,95.0
+TRACTOR,021_complex_goto,C,all,30,327,14,14,100.0,14,100.0,28,28,100.0,28,100.0
+TRACTOR,021_complex_goto,ACTOR Claude Code,all,30,327,34,27,79.4,34,100.0,57,52,91.2,57,100.0
+TRACTOR,021_complex_goto,ACTOR Codex,all,30,327,40,30,75.0,37,92.5,74,67,90.5,70,94.6
+TRACTOR,021_complex_goto,C2Rust,all,30,327,14,14,100.0,14,100.0,36,36,100.0,36,100.0
+TRACTOR,021_complex_goto,Laertes,all,30,327,14,14,100.0,14,100.0,36,36,100.0,36,100.0
+TRACTOR,021_complex_goto,SmartC2Rust,all,30,327,14,14,100.0,14,100.0,43,43,100.0,43,100.0
+TRACTOR,022_stdlib_div,C,all,6,166,0,,,,,7,7,100.0,7,100.0
+TRACTOR,022_stdlib_div,ACTOR Claude Code,all,6,166,20,16,80.0,20,100.0,67,58,86.6,66,98.5
+TRACTOR,022_stdlib_div,ACTOR Codex,all,6,166,0,,,,,13,13,100.0,13,100.0
+TRACTOR,022_stdlib_div,C2Rust,all,6,166,0,,,,,16,16,100.0,16,100.0
+TRACTOR,022_stdlib_div,Laertes,all,6,166,0,,,,,16,16,100.0,16,100.0
+TRACTOR,022_stdlib_div,SmartC2Rust,all,6,166,2,1,50.0,2,100.0,19,18,94.7,19,100.0
+TRACTOR,023_struct_and_errno,C,all,5,114,10,7,70.0,10,100.0,42,42,100.0,42,100.0
+TRACTOR,023_struct_and_errno,ACTOR Claude Code,all,5,114,32,24,75.0,32,100.0,94,88,93.6,93,98.9
+TRACTOR,023_struct_and_errno,ACTOR Codex,all,5,114,14,9,64.3,14,100.0,459,64,13.9,65,14.2
+TRACTOR,023_struct_and_errno,C2Rust,all,5,114,10,7,70.0,10,100.0,64,64,100.0,64,100.0
+TRACTOR,023_struct_and_errno,Laertes,all,5,114,10,7,70.0,10,100.0,64,64,100.0,64,100.0
+TRACTOR,023_struct_and_errno,SmartC2Rust,all,5,114,14,11,78.6,14,100.0,70,68,97.1,70,100.0
+TRACTOR,024_struct_and_static,C,all,2,238,0,,,,,28,28,100.0,28,100.0
+TRACTOR,024_struct_and_static,ACTOR Claude Code,all,2,238,28,15,53.6,27,96.4,72,63,87.5,71,98.6
+TRACTOR,024_struct_and_static,ACTOR Codex,all,2,238,20,11,55.0,20,100.0,69,60,87.0,69,100.0
+TRACTOR,024_struct_and_static,C2Rust,all,2,238,0,,,,,37,37,100.0,37,100.0
+TRACTOR,024_struct_and_static,C2SaferRust,all,2,238,0,,,,,44,44,100.0,44,100.0
+TRACTOR,024_struct_and_static,Laertes,all,2,238,0,,,,,37,37,100.0,37,100.0
+TRACTOR,024_struct_and_static,SmartC2Rust,all,2,238,2,1,50.0,2,100.0,52,51,98.1,52,100.0
+TRACTOR,025_struct_and_errno_and_static,C,all,5,94,10,7,70.0,10,100.0,44,44,100.0,44,100.0
+TRACTOR,025_struct_and_errno_and_static,ACTOR Claude Code,all,5,94,28,20,71.4,28,100.0,100,95,95.0,98,98.0
+TRACTOR,025_struct_and_errno_and_static,C2Rust,all,5,94,10,7,70.0,10,100.0,62,62,100.0,62,100.0
+TRACTOR,025_struct_and_errno_and_static,Laertes,all,5,94,10,7,70.0,10,100.0,62,62,100.0,62,100.0
+TRACTOR,025_struct_and_errno_and_static,SmartC2Rust,all,5,94,14,11,78.6,14,100.0,80,78,97.5,80,100.0
+TRACTOR,026_goto_and_static,C,all,6,49,6,6,100.0,6,100.0,30,30,100.0,30,100.0
+TRACTOR,026_goto_and_static,ACTOR Claude Code,all,6,49,32,24,75.0,32,100.0,72,68,94.4,72,100.0
+TRACTOR,026_goto_and_static,ACTOR Codex,all,6,49,6,6,100.0,6,100.0,37,37,100.0,37,100.0
+TRACTOR,026_goto_and_static,C2Rust,all,6,49,6,6,100.0,6,100.0,38,38,100.0,38,100.0
+TRACTOR,026_goto_and_static,Laertes,all,6,49,6,6,100.0,6,100.0,38,38,100.0,38,100.0
+TRACTOR,027_ctype_ascii,C,all,21,26,0,,,,,21,21,100.0,21,100.0
+TRACTOR,027_ctype_ascii,ACTOR Claude Code,all,21,26,2,1,50.0,1,50.0,58,57,98.3,57,98.3
+TRACTOR,027_ctype_ascii,ACTOR Codex,all,21,26,0,,,,,25,25,100.0,25,100.0
+TRACTOR,027_ctype_ascii,C2Rust,all,21,26,0,,,,,64,64,100.0,64,100.0
+TRACTOR,027_ctype_ascii,C2SaferRust,all,21,26,26,26,100.0,26,100.0,38,37,97.4,37,97.4
+TRACTOR,027_ctype_ascii,Laertes,all,21,26,0,,,,,64,64,100.0,64,100.0
+TRACTOR,027_ctype_ascii,SmartC2Rust,all,21,26,6,4,66.7,5,83.3,30,30,100.0,30,100.0
+TRACTOR,028_strchr,C,all,2,70,2,2,100.0,2,100.0,17,17,100.0,17,100.0
+TRACTOR,028_strchr,ACTOR Claude Code,all,2,70,8,5,62.5,6,75.0,30,28,93.3,28,93.3
+TRACTOR,028_strchr,ACTOR Codex,all,2,70,2,2,100.0,2,100.0,25,25,100.0,25,100.0
+TRACTOR,028_strchr,C2Rust,all,2,70,2,2,100.0,2,100.0,38,38,100.0,38,100.0
+TRACTOR,028_strchr,C2SaferRust,all,2,70,0,,,,,17,17,100.0,17,100.0
+TRACTOR,028_strchr,Laertes,all,2,70,2,2,100.0,2,100.0,38,38,100.0,38,100.0
+TRACTOR,028_strchr,SmartC2Rust,all,2,70,2,1,50.0,2,100.0,27,26,96.3,26,96.3
+TRACTOR,029_strcspn,C,all,6,114,0,,,,,12,12,100.0,12,100.0
+TRACTOR,029_strcspn,ACTOR Claude Code,all,6,114,10,7,70.0,9,90.0,42,41,97.6,41,97.6
+TRACTOR,029_strcspn,ACTOR Codex,all,6,114,12,8,66.7,11,91.7,53,50,94.3,50,94.3
+TRACTOR,029_strcspn,C2Rust,all,6,114,0,,,,,38,38,100.0,38,100.0
+TRACTOR,029_strcspn,C2SaferRust,all,6,114,8,6,75.0,8,100.0,28,28,100.0,28,100.0
+TRACTOR,029_strcspn,Laertes,all,6,114,0,,,,,38,38,100.0,38,100.0
+TRACTOR,029_strcspn,SmartC2Rust,all,6,114,6,3,50.0,6,100.0,33,32,97.0,33,100.0
+TRACTOR,030_mutable_buffer_overlap_extrahard,C,all,8,125,8,8,100.0,8,100.0,22,22,100.0,22,100.0
+TRACTOR,030_mutable_buffer_overlap_extrahard,ACTOR Claude Code,all,8,125,14,14,100.0,14,100.0,86,78,90.7,79,91.9
+TRACTOR,030_mutable_buffer_overlap_extrahard,ACTOR Codex,all,8,125,18,17,94.4,18,100.0,65,62,95.4,65,100.0
+TRACTOR,030_mutable_buffer_overlap_extrahard,C2Rust,all,8,125,8,8,100.0,8,100.0,43,43,100.0,43,100.0
+TRACTOR,030_mutable_buffer_overlap_extrahard,C2SaferRust,all,8,125,6,6,100.0,6,100.0,37,37,100.0,37,100.0
+TRACTOR,030_mutable_buffer_overlap_extrahard,Laertes,all,8,125,8,8,100.0,8,100.0,43,43,100.0,43,100.0
+TRACTOR,031_disjoint_arrays,C,all,3,182,10,8,80.0,10,100.0,30,30,100.0,30,100.0
+TRACTOR,031_disjoint_arrays,ACTOR Claude Code,all,3,182,20,16,80.0,20,100.0,74,70,94.6,74,100.0
+TRACTOR,031_disjoint_arrays,ACTOR Codex,all,3,182,18,15,83.3,18,100.0,71,65,91.5,71,100.0
+TRACTOR,031_disjoint_arrays,C2Rust,all,3,182,10,8,80.0,10,100.0,63,62,98.4,63,100.0
+TRACTOR,031_disjoint_arrays,C2SaferRust,all,3,182,10,8,80.0,10,100.0,63,62,98.4,63,100.0
+TRACTOR,031_disjoint_arrays,Laertes,all,3,182,10,8,80.0,10,100.0,63,62,98.4,63,100.0
+TRACTOR,031_disjoint_arrays,SmartC2Rust,all,3,182,2,1,50.0,2,100.0,37,36,97.3,37,100.0
+TRACTOR,032_comma_operator,C,all,2,188,2,2,100.0,2,100.0,11,11,100.0,11,100.0
+TRACTOR,032_comma_operator,ACTOR Claude Code,all,2,188,28,16,57.1,28,100.0,48,40,83.3,48,100.0
+TRACTOR,032_comma_operator,ACTOR Codex,all,2,188,2,2,100.0,2,100.0,16,16,100.0,16,100.0
+TRACTOR,032_comma_operator,C2Rust,all,2,188,2,2,100.0,2,100.0,23,23,100.0,23,100.0
+TRACTOR,032_comma_operator,C2SaferRust,all,2,188,2,2,100.0,2,100.0,23,23,100.0,23,100.0
+TRACTOR,032_comma_operator,Laertes,all,2,188,2,2,100.0,2,100.0,23,23,100.0,23,100.0
+TRACTOR,032_comma_operator,SmartC2Rust,all,2,188,0,,,,,19,17,89.5,18,94.7
+TRACTOR,033_bitfield,C,all,1,170,0,,,,,17,17,100.0,17,100.0
+TRACTOR,033_bitfield,ACTOR Claude Code,all,1,170,26,17,65.4,26,100.0,61,59,96.7,61,100.0
+TRACTOR,033_bitfield,ACTOR Codex,all,1,170,0,,,,,31,31,100.0,31,100.0
+TRACTOR,033_bitfield,C2Rust,all,1,170,4,3,75.0,4,100.0,108,103,95.4,103,95.4
+TRACTOR,033_bitfield,C2SaferRust,all,1,170,4,3,75.0,4,100.0,108,103,95.4,103,95.4
+TRACTOR,033_bitfield,Laertes,all,1,170,4,3,75.0,4,100.0,108,103,95.4,103,95.4
+TRACTOR,033_bitfield,SmartC2Rust,all,1,170,0,,,,,44,43,97.7,43,97.7
+TRACTOR,034_cast_to_char_ptr_int,C,all,4,141,2,2,100.0,2,100.0,15,15,100.0,15,100.0
+TRACTOR,034_cast_to_char_ptr_int,ACTOR Claude Code,all,4,141,10,6,60.0,10,100.0,52,40,76.9,49,94.2
+TRACTOR,034_cast_to_char_ptr_int,ACTOR Codex,all,4,141,0,,,,,414,20,4.8,20,4.8
+TRACTOR,034_cast_to_char_ptr_int,C2Rust,all,4,141,2,2,100.0,2,100.0,26,26,100.0,26,100.0
+TRACTOR,034_cast_to_char_ptr_int,C2SaferRust,all,4,141,2,2,100.0,2,100.0,26,26,100.0,26,100.0
+TRACTOR,034_cast_to_char_ptr_int,Laertes,all,4,141,2,2,100.0,2,100.0,26,26,100.0,26,100.0
+TRACTOR,034_cast_to_char_ptr_int,SmartC2Rust,all,4,141,0,,,,,21,20,95.2,21,100.0
+TRACTOR,035_cast_to_char_ptr_float,C,all,6,119,2,2,100.0,2,100.0,15,15,100.0,15,100.0
+TRACTOR,035_cast_to_char_ptr_float,ACTOR Claude Code,all,6,119,64,35,54.7,56,87.5,108,82,75.9,92,85.2
+TRACTOR,035_cast_to_char_ptr_float,ACTOR Codex,all,6,119,0,,,,,411,17,4.1,17,4.1
+TRACTOR,035_cast_to_char_ptr_float,C2Rust,all,6,119,2,2,100.0,2,100.0,26,26,100.0,26,100.0
+TRACTOR,035_cast_to_char_ptr_float,C2SaferRust,all,6,119,2,2,100.0,2,100.0,26,26,100.0,26,100.0
+TRACTOR,035_cast_to_char_ptr_float,Laertes,all,6,119,2,2,100.0,2,100.0,26,26,100.0,26,100.0
+TRACTOR,035_cast_to_char_ptr_float,SmartC2Rust,all,6,119,4,2,50.0,4,100.0,24,23,95.8,24,100.0
+TRACTOR,036_cast_to_char_ptr_struct,C,all,2,111,2,2,100.0,2,100.0,19,19,100.0,19,100.0
+TRACTOR,036_cast_to_char_ptr_struct,ACTOR Claude Code,all,2,111,28,17,60.7,28,100.0,63,57,90.5,63,100.0
+TRACTOR,036_cast_to_char_ptr_struct,ACTOR Codex,all,2,111,0,,,,,416,22,5.3,22,5.3
+TRACTOR,036_cast_to_char_ptr_struct,C2Rust,all,2,111,2,2,100.0,2,100.0,34,34,100.0,34,100.0
+TRACTOR,036_cast_to_char_ptr_struct,C2SaferRust,all,2,111,2,2,100.0,2,100.0,34,34,100.0,34,100.0
+TRACTOR,036_cast_to_char_ptr_struct,Laertes,all,2,111,2,2,100.0,2,100.0,34,34,100.0,34,100.0
+TRACTOR,036_cast_to_char_ptr_struct,SmartC2Rust,all,2,111,0,,,,,34,33,97.1,34,100.0
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,C,all,4,121,2,2,100.0,2,100.0,17,17,100.0,17,100.0
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,ACTOR Claude Code,all,4,121,38,20,52.6,37,97.4,65,55,84.6,64,98.5
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,ACTOR Codex,all,4,121,0,,,,,18,18,100.0,18,100.0
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,C2Rust,all,4,121,2,2,100.0,2,100.0,31,31,100.0,31,100.0
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,C2SaferRust,all,4,121,2,2,100.0,2,100.0,31,31,100.0,31,100.0
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,Laertes,all,4,121,2,2,100.0,2,100.0,31,31,100.0,31,100.0
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,SmartC2Rust,all,4,121,4,2,50.0,4,100.0,22,21,95.5,22,100.0
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,C,all,6,123,2,2,100.0,2,100.0,17,17,100.0,17,100.0
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,ACTOR Claude Code,all,6,123,82,33,40.2,81,98.8,89,60,67.4,88,98.9
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,ACTOR Codex,all,6,123,0,,,,,17,17,100.0,17,100.0
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,C2Rust,all,6,123,2,2,100.0,2,100.0,31,31,100.0,31,100.0
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,C2SaferRust,all,6,123,2,2,100.0,2,100.0,31,31,100.0,31,100.0
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,Laertes,all,6,123,2,2,100.0,2,100.0,31,31,100.0,31,100.0
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,SmartC2Rust,all,6,123,4,2,50.0,4,100.0,30,27,90.0,30,100.0
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,C,all,2,123,2,2,100.0,2,100.0,21,21,100.0,21,100.0
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,ACTOR Claude Code,all,2,123,12,7,58.3,12,100.0,74,63,85.1,70,94.6
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,ACTOR Codex,all,2,123,0,,,,,25,25,100.0,25,100.0
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,C2Rust,all,2,123,2,2,100.0,2,100.0,39,39,100.0,39,100.0
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,C2SaferRust,all,2,123,2,2,100.0,2,100.0,39,39,100.0,39,100.0
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,Laertes,all,2,123,2,2,100.0,2,100.0,39,39,100.0,39,100.0
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,SmartC2Rust,all,2,123,18,11,61.1,17,94.4,58,53,91.4,58,100.0
+TRACTOR,040_storage_class_auto,C,all,2,104,0,,,,,11,11,100.0,11,100.0
+TRACTOR,040_storage_class_auto,ACTOR Claude Code,all,2,104,28,16,57.1,27,96.4,49,41,83.7,48,98.0
+TRACTOR,040_storage_class_auto,ACTOR Codex,all,2,104,0,,,,,12,12,100.0,12,100.0
+TRACTOR,040_storage_class_auto,C2Rust,all,2,104,0,,,,,15,15,100.0,15,100.0
+TRACTOR,040_storage_class_auto,C2SaferRust,all,2,104,0,,,,,15,15,100.0,15,100.0
+TRACTOR,040_storage_class_auto,Laertes,all,2,104,0,,,,,15,15,100.0,15,100.0
+TRACTOR,040_storage_class_auto,SmartC2Rust,all,2,104,2,1,50.0,2,100.0,15,14,93.3,15,100.0
+TRACTOR,041_storage_class_register,C,all,2,151,0,,,,,11,11,100.0,11,100.0
+TRACTOR,041_storage_class_register,ACTOR Claude Code,all,2,151,18,9,50.0,18,100.0,54,42,77.8,51,94.4
+TRACTOR,041_storage_class_register,ACTOR Codex,all,2,151,0,,,,,14,14,100.0,14,100.0
+TRACTOR,041_storage_class_register,C2Rust,all,2,151,0,,,,,15,15,100.0,15,100.0
+TRACTOR,041_storage_class_register,C2SaferRust,all,2,151,0,,,,,15,15,100.0,15,100.0
+TRACTOR,041_storage_class_register,Laertes,all,2,151,0,,,,,15,15,100.0,15,100.0
+TRACTOR,041_storage_class_register,SmartC2Rust,all,2,151,0,,,,,21,21,100.0,21,100.0
+TRACTOR,042_float_union,C,all,5,74,0,,,,,10,10,100.0,10,100.0
+TRACTOR,042_float_union,ACTOR Claude Code,all,5,74,0,,,,,15,15,100.0,15,100.0
+TRACTOR,042_float_union,ACTOR Codex,all,5,74,0,,,,,18,18,100.0,18,100.0
+TRACTOR,042_float_union,C2Rust,all,5,74,0,,,,,18,18,100.0,18,100.0
+TRACTOR,042_float_union,C2SaferRust,all,5,74,0,,,,,18,18,100.0,18,100.0
+TRACTOR,042_float_union,Laertes,all,5,74,0,,,,,18,18,100.0,18,100.0
+TRACTOR,042_float_union,SmartC2Rust,all,5,74,20,11,55.0,18,90.0,49,41,83.7,47,95.9
+TRACTOR,043_iso646_and_digraphs,C,all,8,134,0,,,,,12,12,100.0,12,100.0
+TRACTOR,043_iso646_and_digraphs,ACTOR Claude Code,all,8,134,32,21,65.6,32,100.0,61,57,93.4,61,100.0
+TRACTOR,043_iso646_and_digraphs,ACTOR Codex,all,8,134,0,,,,,16,16,100.0,16,100.0
+TRACTOR,043_iso646_and_digraphs,C2Rust,all,8,134,0,,,,,19,19,100.0,19,100.0
+TRACTOR,043_iso646_and_digraphs,C2SaferRust,all,8,134,0,,,,,19,19,100.0,19,100.0
+TRACTOR,043_iso646_and_digraphs,Laertes,all,8,134,0,,,,,19,19,100.0,19,100.0
+TRACTOR,043_iso646_and_digraphs,SmartC2Rust,all,8,134,10,10,100.0,10,100.0,41,39,95.1,41,100.0
+TRACTOR,char-to-bool,C,all,83,285,240,214,89.2,224,93.3,251,240,95.6,246,98.0
+TRACTOR,char-to-bool,ACTOR Codex,all,83,285,196,173,88.3,183,93.4,702,287,40.9,298,42.5
+TRACTOR,char-to-bool,C2Rust,all,83,285,214,189,88.3,198,92.5,361,340,94.2,350,97.0
+TRACTOR,char-to-bool,Laertes,all,83,285,214,189,88.3,198,92.5,361,340,94.2,350,97.0
+TRACTOR,generic-foreach,C,all,95,336,186,126,67.7,126,67.7,498,435,87.3,435,87.3
+TRACTOR,generic-foreach,ACTOR Claude Code,all,95,336,60,53,88.3,54,90.0,448,422,94.2,424,94.6
+TRACTOR,generic-foreach,C2Rust,all,95,336,296,146,49.3,146,49.3,1456,1087,74.7,1087,74.7
+TRACTOR,generic-foreach,Laertes,all,95,336,296,146,49.3,146,49.3,1456,1087,74.7,1087,74.7
+TRACTOR,memcpy-fun-buffers,C,all,68,533,204,122,59.8,122,59.8,397,262,66.0,262,66.0
+TRACTOR,memcpy-fun-buffers,ACTOR Claude Code,all,68,533,110,95,86.4,101,91.8,345,328,95.1,329,95.4
+TRACTOR,memcpy-fun-buffers,ACTOR Codex,all,68,533,108,90,83.3,91,84.3,456,322,70.6,322,70.6
+TRACTOR,memcpy-fun-buffers,C2Rust,all,68,533,176,106,60.2,106,60.2,719,499,69.4,499,69.4
+TRACTOR,memcpy-fun-buffers,C2SaferRust,all,68,533,176,106,60.2,106,60.2,719,499,69.4,499,69.4
+TRACTOR,memcpy-fun-buffers,Laertes,all,68,533,176,106,60.2,106,60.2,719,499,69.4,499,69.4
+TRACTOR,memcpy-fun-buffers,SmartC2Rust,all,68,533,40,35,87.5,36,90.0,225,214,95.1,216,96.0
+TRACTOR,memmove,C,all,81,460,116,102,87.9,103,88.8,205,193,94.1,193,94.1
+TRACTOR,memmove,ACTOR Claude Code,all,81,460,130,104,80.0,116,89.2,361,317,87.8,330,91.4
+TRACTOR,memmove,ACTOR Codex,all,81,460,102,87,85.3,89,87.3,670,262,39.1,263,39.3
+TRACTOR,memmove,C2Rust,all,81,460,116,102,87.9,103,88.8,639,613,95.9,613,95.9
+TRACTOR,memmove,C2SaferRust,all,81,460,116,102,87.9,103,88.8,639,613,95.9,613,95.9
+TRACTOR,memmove,Laertes,all,81,460,116,102,87.9,103,88.8,639,613,95.9,613,95.9
+TRACTOR,mutable-duplication-dag,C,all,45,601,188,148,78.7,161,85.6,432,359,83.1,387,89.6
+TRACTOR,mutable-duplication-dag,ACTOR Codex,all,45,601,120,91,75.8,105,87.5,557,489,87.8,509,91.4
+TRACTOR,mutable-duplication-dag,C2Rust,all,45,601,170,130,76.5,143,84.1,698,626,89.7,649,93.0
+TRACTOR,mutable-duplication-dag,C2SaferRust,all,45,601,170,130,76.5,143,84.1,698,626,89.7,649,93.0
+TRACTOR,mutable-duplication-dag,Laertes,all,45,601,170,130,76.5,143,84.1,698,626,89.7,649,93.0
+TRACTOR,pointer-comparison-ascii-art,C,all,95,957,294,219,74.5,272,92.5,687,600,87.3,651,94.8
+TRACTOR,pointer-comparison-ascii-art,C2Rust,all,95,957,246,172,69.9,225,91.5,1161,1095,94.3,1132,97.5
+TRACTOR,pointer-comparison-ascii-art,C2SaferRust,all,95,957,246,172,69.9,225,91.5,1161,1095,94.3,1132,97.5
+TRACTOR,pointer-comparison-ascii-art,Laertes,all,95,957,246,172,69.9,225,91.5,1161,1095,94.3,1132,97.5
+TRACTOR,static-vars-fpts,C,all,94,1497,248,204,82.3,227,91.5,521,438,84.1,483,92.7
+TRACTOR,static-vars-fpts,ACTOR Claude Code,all,94,1497,240,146,60.8,164,68.3,1020,643,63.0,685,67.2
+TRACTOR,static-vars-fpts,ACTOR Codex,all,94,1497,226,187,82.7,210,92.9,680,607,89.3,649,95.4
+TRACTOR,static-vars-fpts,C2Rust,all,94,1497,224,182,81.2,204,91.1,865,750,86.7,827,95.6
+TRACTOR,static-vars-fpts,C2SaferRust,all,94,1497,224,182,81.2,204,91.1,865,750,86.7,827,95.6
+TRACTOR,static-vars-fpts,Laertes,all,94,1497,224,182,81.2,204,91.1,886,750,84.7,827,93.3
+TRACTOR,strcmp,C,all,122,1560,262,232,88.5,255,97.3,505,479,94.9,505,100.0
+TRACTOR,strcmp,ACTOR Claude Code,all,122,1560,282,237,84.0,268,95.0,1070,600,56.1,639,59.7
+TRACTOR,strcmp,C2Rust,all,122,1560,262,233,88.9,255,97.3,1115,1067,95.7,1115,100.0
+TRACTOR,strcmp,C2SaferRust,all,122,1560,262,233,88.9,255,97.3,1115,1067,95.7,1115,100.0
+TRACTOR,strcmp,Laertes,all,122,1560,262,233,88.9,255,97.3,1115,1067,95.7,1115,100.0
+TRACTOR,strcpy,C,all,76,373,124,111,89.5,118,95.2,204,195,95.6,200,98.0
+TRACTOR,strcpy,ACTOR Claude Code,all,76,373,134,105,78.4,117,87.3,314,294,93.6,307,97.8
+TRACTOR,strcpy,ACTOR Codex,all,76,373,110,94,85.5,102,92.7,693,284,41.0,291,42.0
+TRACTOR,strcpy,C2Rust,all,76,373,112,99,88.4,106,94.6,356,343,96.3,351,98.6
+TRACTOR,strcpy,C2SaferRust,all,76,373,112,99,88.4,106,94.6,356,343,96.3,351,98.6
+TRACTOR,strcpy,Laertes,all,76,373,112,99,88.4,106,94.6,356,343,96.3,351,98.6
+TRACTOR,tu_linkage,C,all,170,926,220,190,86.4,204,92.7,285,273,95.8,276,96.8
+TRACTOR,tu_linkage,ACTOR Claude Code,all,170,926,200,139,69.5,164,82.0,1064,508,47.7,527,49.5
+TRACTOR,tu_linkage,ACTOR Codex,all,170,926,148,117,79.1,137,92.6,447,413,92.4,431,96.4
+TRACTOR,tu_linkage,C2Rust,all,170,926,168,138,82.1,152,90.5,678,636,93.8,648,95.6
+TRACTOR,tu_linkage,C2SaferRust,all,170,926,168,138,82.1,152,90.5,678,636,93.8,648,95.6

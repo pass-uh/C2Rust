@@ -1,0 +1,31 @@
+
+This program is a library with no main, so each harness is the program AFL++ runs on its side. These further rules
+hold, in addition to the rules above.
+The first goal of the harness is to reach as much of the library's code as it can. It passes every input to the
+library and never rejects, filters, clamps or skips an input, or returns before making the calls, because a value is
+out of the range a caller would normally use. It calls the library function with whatever values the input gives,
+including values a documented caller would not pass, so that the library's own handling of them is reached and the
+two sides are compared on the same values. When a function reads from or writes to a buffer the harness owns, such as
+a frame or an array whose size the input also chooses, the harness makes that buffer large enough for the indices the
+call will use, so that the harness's own memory stays in bounds without skipping the input. The harness constrains
+nothing about the input other than making its own buffers fit.
+8. The Rust version is the idiomatic crate, whose functions have Rust interfaces. Write the Rust harness for it
+   under the key harness_rust. The Rust harness is the same program as the C harness, by rule 1: the same input
+   format, the same steps, the same output. Where an interface cannot take a value the C function takes, such as a
+   null pointer for a reference, the harness gives the nearest value the interface has, and the same value on the
+   two sides wherever the interfaces allow it.
+9. The C harness is compiled with the library's C source, lib.c below, as one program, with clang and the flags
+   {CFLAGS}. The Rust harness is the binary fuzz_harness/main.rs of a crate whose library, named sactor_lib, is the
+   published translation unchanged, so the Rust harness calls it as sactor_lib::<function>. The crate libc is
+   available to it. The Rust harness is one file.
+10. Both harnesses print the values the functions return and the values they write, one value per line, in the same
+    format on the two sides. An integer is printed in decimal, a floating point number as the hexadecimal digits of
+    its IEEE 754 bit pattern, a string or a byte buffer as its bytes in lowercase hexadecimal. The C harness prints
+    with C stdio and the Rust harness with Rust's print!, so that what the library prints itself comes out in the
+    same order as on its own side.
+11. The tests are the benchmark's C test driver, shown below. The converter is given the folder that holds the
+    driver, and writes one input file per test of the driver, a test being one call or one group of calls the driver
+    checks together. Beside each input file <name> it writes <name>.expected, which holds the lines the harness must
+    print for the values that test asserts, exactly as rule 10 prints them, one per line. The pass check runs each
+    input on the two sides. A test passes when every line of its .expected file is printed on the C side, and the
+    Rust side prints exactly what the C side prints and exits with the same code.

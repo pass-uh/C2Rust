@@ -1,0 +1,56 @@
+{
+  "Input interpretation": {
+    "Causes": 102,
+    "Dev. runs": 9839,
+    "Disc.": 0,
+    "Bench.": 2
+  },
+  "Data representation and interfaces": {
+    "Causes": 10,
+    "Dev. runs": 4078,
+    "Disc.": 2,
+    "Bench.": 4
+  },
+  "Error handling": {
+    "Causes": 13,
+    "Dev. runs": 1895,
+    "Disc.": 4,
+    "Bench.": 2
+  },
+  "Numeric semantics": {
+    "Causes": 11,
+    "Dev. runs": 176,
+    "Disc.": 1,
+    "Bench.": 4
+  },
+  "Control flow and state": {
+    "Causes": 10,
+    "Dev. runs": 125,
+    "Disc.": 0,
+    "Bench.": 3
+  },
+  "Ownership and resources": {
+    "Causes": 5,
+    "Dev. runs": 676,
+    "Disc.": 1,
+    "Bench.": 2
+  },
+  "Memory access representation": {
+    "Causes": 1,
+    "Dev. runs": 6,
+    "Disc.": 0,
+    "Bench.": 1
+  },
+  "Runtime and system interaction": {
+    "Causes": 8,
+    "Dev. runs": 348,
+    "Disc.": 5,
+    "Bench.": 4
+  },
+  "Total": {
+    "Causes": 160,
+    "Dev. runs": 17143,
+    "Disc.": 13,
+    "Bench.": 5
+  }
+}

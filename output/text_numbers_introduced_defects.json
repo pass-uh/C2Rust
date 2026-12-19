@@ -1,0 +1,21 @@
+{
+  "C programs": 64,
+  "Rust implementations": 268,
+  "automated translations": 261,
+  "Rust implementations of TRACTOR": 233,
+  "fuzzing campaigns": 332,
+  "defect causes introduced by automated translations": 56,
+  "of these, memory safety": 16,
+  "of these, memory leaks": 4,
+  "introduced memory safety and memory management causes": 20,
+  "of these, in C2SaferRust or PR2": 19,
+  "of these, by code context": {
+    "inside an unsafe block or function": 19,
+    "safe statement in a function that holds unsafe code elsewhere": 1
+  },
+  "defect causes of uutils absent from C": 20,
+  "C programs with fewer than 3,000 lines": 58,
+  "lines of the other programs, smallest": 3310,
+  "lines of the other programs, largest": 35394,
+  "C programs with a counted C defect cause": 28
+}

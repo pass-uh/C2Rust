@@ -1,0 +1,127 @@
+{
+  "Memory safety": {
+    "Buffer overflow": {
+      "Auto.": 9,
+      "uutils": 0,
+      "Panic": 0,
+      "Report": 9,
+      "Prog.": 5,
+      "Sets": 2,
+      "Causes": 9
+    },
+    "Double free or invalid free": {
+      "Auto.": 3,
+      "uutils": 0,
+      "Panic": 0,
+      "Report": 3,
+      "Prog.": 3,
+      "Sets": 2,
+      "Causes": 3
+    },
+    "Uninitialized memory access": {
+      "Auto.": 2,
+      "uutils": 0,
+      "Panic": 0,
+      "Report": 2,
+      "Prog.": 1,
+      "Sets": 1,
+      "Causes": 2
+    },
+    "Use after free": {
+      "Auto.": 2,
+      "uutils": 0,
+      "Panic": 0,
+      "Report": 2,
+      "Prog.": 2,
+      "Sets": 2,
+      "Causes": 2
+    }
+  },
+  "Memory management": {
+    "Memory leak": {
+      "Auto.": 4,
+      "uutils": 0,
+      "Panic": 0,
+      "Report": 4,
+      "Prog.": 4,
+      "Sets": 2,
+      "Causes": 4
+    }
+  },
+  "Numeric": {
+    "Integer overflow": {
+      "Auto.": 3,
+      "uutils": 3,
+      "Panic": 6,
+      "Report": 0,
+      "Prog.": 5,
+      "Sets": 4,
+      "Causes": 6
+    },
+    "Division by zero": {
+      "Auto.": 0,
+      "uutils": 1,
+      "Panic": 1,
+      "Report": 0,
+      "Prog.": 1,
+      "Sets": 1,
+      "Causes": 1
+    }
+  },
+  "Other": {
+    "Incorrect error handling": {
+      "Auto.": 9,
+      "uutils": 15,
+      "Panic": 24,
+      "Report": 0,
+      "Prog.": 8,
+      "Sets": 4,
+      "Causes": 24
+    },
+    "Incorrect input parsing": {
+      "Auto.": 21,
+      "uutils": 0,
+      "Panic": 21,
+      "Report": 0,
+      "Prog.": 12,
+      "Sets": 5,
+      "Causes": 21
+    },
+    "Violated unsafe precondition": {
+      "Auto.": 2,
+      "uutils": 0,
+      "Panic": 2,
+      "Report": 0,
+      "Prog.": 2,
+      "Sets": 1,
+      "Causes": 2
+    },
+    "Incorrect conditions and logic": {
+      "Auto.": 0,
+      "uutils": 1,
+      "Panic": 1,
+      "Report": 0,
+      "Prog.": 1,
+      "Sets": 1,
+      "Causes": 1
+    },
+    "Prevented out-of-bounds index": {
+      "Auto.": 1,
+      "uutils": 0,
+      "Panic": 1,
+      "Report": 0,
+      "Prog.": 1,
+      "Sets": 1,
+      "Causes": 1
+    }
+  },
+  "Total": {
+    "Auto.": 56,
+    "uutils": 20,
+    "Panic": 56,
+    "Report": 20,
+    "Prog.": 19,
+    "Sets": 10,
+    "Causes": 76
+  }
+}

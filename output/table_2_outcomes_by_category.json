@@ -1,0 +1,83 @@
+{
+  "Buffer overflow": {
+    "Ret.": 28,
+    "Panic": 16,
+    "Mask": 0,
+    "Check": 10,
+    "Rem.": 12,
+    "NR": 1,
+    "Total": 67
+  },
+  "Use after free or invalid free": {
+    "Ret.": 7,
+    "Panic": 0,
+    "Mask": 0,
+    "Check": 0,
+    "Rem.": 5,
+    "NR": 0,
+    "Total": 12
+  },
+  "Uninitialized memory access": {
+    "Ret.": 3,
+    "Panic": 2,
+    "Mask": 0,
+    "Check": 6,
+    "Rem.": 16,
+    "NR": 0,
+    "Total": 27
+  },
+  "Memory leak": {
+    "Ret.": 15,
+    "Panic": 0,
+    "Mask": 0,
+    "Check": 0,
+    "Rem.": 2,
+    "NR": 0,
+    "Total": 17
+  },
+  "Integer or other numeric": {
+    "Ret.": 3,
+    "Panic": 43,
+    "Mask": 38,
+    "Check": 1,
+    "Rem.": 0,
+    "NR": 11,
+    "Total": 96
+  },
+  "Invalid stack allocation": {
+    "Ret.": 0,
+    "Panic": 0,
+    "Mask": 0,
+    "Check": 0,
+    "Rem.": 5,
+    "NR": 0,
+    "Total": 5
+  },
+  "Reachable unreachable point": {
+    "Ret.": 0,
+    "Panic": 2,
+    "Mask": 0,
+    "Check": 0,
+    "Rem.": 2,
+    "NR": 0,
+    "Total": 4
+  },
+  "Null pointer dereference": {
+    "Ret.": 1,
+    "Panic": 0,
+    "Mask": 0,
+    "Check": 0,
+    "Rem.": 0,
+    "NR": 0,
+    "Total": 1
+  },
+  "Total": {
+    "Ret.": 57,
+    "Panic": 63,
+    "Mask": 38,
+    "Check": 17,
+    "Rem.": 42,
+    "NR": 12,
+    "Total": 229
+  }
+}

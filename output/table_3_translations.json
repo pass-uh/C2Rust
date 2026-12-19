@@ -1,0 +1,129 @@
+{
+  "TRACTOR": {
+    "ACTOR Claude Code": {
+      "Pub.": 110,
+      "Built": 109,
+      "Passed": 54,
+      "Eval.": 41,
+      "Causes": 1,
+      "Affected": 1,
+      "Share (%)": "<0.1"
+    },
+    "ACTOR Codex": {
+      "Pub.": 109,
+      "Built": 109,
+      "Passed": 51,
+      "Eval.": 39,
+      "Causes": 1,
+      "Affected": 1,
+      "Share (%)": 0.1
+    },
+    "C2Rust": {
+      "Pub.": 58,
+      "Built": 56,
+      "Passed": 55,
+      "Eval.": 44,
+      "Causes": 0,
+      "Affected": 0,
+      "Share (%)": 0.0
+    },
+    "Laertes": {
+      "Pub.": 58,
+      "Built": 55,
+      "Passed": 54,
+      "Eval.": 43,
+      "Causes": 0,
+      "Affected": 0,
+      "Share (%)": 0.0
+    },
+    "C2SaferRust": {
+      "Pub.": 59,
+      "Built": 54,
+      "Passed": 41,
+      "Eval.": 35,
+      "Causes": 2,
+      "Affected": 1,
+      "Share (%)": 2.5
+    },
+    "SmartC2Rust": {
+      "Pub.": 110,
+      "Built": 48,
+      "Passed": 39,
+      "Eval.": 31,
+      "Causes": 3,
+      "Affected": 3,
+      "Share (%)": 0.2
+    }
+  },
+  "CRUST-Bench": {
+    "SACTOR": {
+      "Pub.": 50,
+      "Built": 8,
+      "Passed": 7,
+      "Eval.": 7,
+      "Causes": 1,
+      "Affected": 1,
+      "Share (%)": 0.2
+    }
+  },
+  "CoreUtils": {
+    "C2Rust": {
+      "Pub.": 7,
+      "Built": 7,
+      "Passed": 7,
+      "Eval.": 7,
+      "Causes": 7,
+      "Affected": 7,
+      "Share (%)": 18.5
+    },
+    "C2SaferRust": {
+      "Pub.": 7,
+      "Built": 7,
+      "Passed": 4,
+      "Eval.": 4,
+      "Causes": 22,
+      "Affected": 4,
+      "Share (%)": 67.6
+    },
+    "Claude Code": {
+      "Pub.": 7,
+      "Built": 7,
+      "Passed": 4,
+      "Eval.": 4,
+      "Causes": 7,
+      "Affected": 4,
+      "Share (%)": 17.5
+    },
+    "uutils": {
+      "Pub.": 7,
+      "Built": 7,
+      "Passed": 7,
+      "Eval.": 7,
+      "Causes": 20,
+      "Affected": 7,
+      "Share (%)": 1.3
+    }
+  },
+  "PR2": {
+    "PR2": {
+      "Pub.": 29,
+      "Built": 9,
+      "Passed": 9,
+      "Eval.": 5,
+      "Causes": 9,
+      "Affected": 4,
+      "Share (%)": 8.2
+    }
+  },
+  "RustMap": {
+    "RustMap": {
+      "Pub.": 125,
+      "Built": 1,
+      "Passed": 1,
+      "Eval.": 1,
+      "Causes": 3,
+      "Affected": 1,
+      "Share (%)": 100.0
+    }
+  }
+}

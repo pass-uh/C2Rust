@@ -1,0 +1,269 @@
+benchmark,program,implementation,kind
+CRUST-Bench,2DPartInt,SACTOR,automated
+CRUST-Bench,NandC,SACTOR,automated
+CRUST-Bench,geofence,SACTOR,automated
+CRUST-Bench,leftpad,SACTOR,automated
+CRUST-Bench,libwecan,SACTOR,automated
+CRUST-Bench,morton,SACTOR,automated
+CRUST-Bench,murmurhash_c,SACTOR,automated
+CoreUtils,cat,C2Rust,automated
+CoreUtils,cat,C2SaferRust,automated
+CoreUtils,cat,Claude Code,automated
+CoreUtils,cat,uutils,human-written
+CoreUtils,head,C2Rust,automated
+CoreUtils,head,uutils,human-written
+CoreUtils,pwd,C2Rust,automated
+CoreUtils,pwd,C2SaferRust,automated
+CoreUtils,pwd,Claude Code,automated
+CoreUtils,pwd,uutils,human-written
+CoreUtils,split,C2Rust,automated
+CoreUtils,split,uutils,human-written
+CoreUtils,tail,C2Rust,automated
+CoreUtils,tail,C2SaferRust,automated
+CoreUtils,tail,Claude Code,automated
+CoreUtils,tail,uutils,human-written
+CoreUtils,truncate,C2Rust,automated
+CoreUtils,truncate,uutils,human-written
+CoreUtils,uniq,C2Rust,automated
+CoreUtils,uniq,C2SaferRust,automated
+CoreUtils,uniq,Claude Code,automated
+CoreUtils,uniq,uutils,human-written
+PR2,cflow,PR2,automated
+PR2,ed,PR2,automated
+PR2,indent,PR2,automated
+PR2,mcsim,PR2,automated
+PR2,units,PR2,automated
+RustMap,bzip2,RustMap,automated
+TRACTOR,001_perlin_noise,ACTOR Claude Code,automated
+TRACTOR,001_perlin_noise,ACTOR Codex,automated
+TRACTOR,001_perlin_noise,C2Rust,automated
+TRACTOR,001_perlin_noise,C2SaferRust,automated
+TRACTOR,001_perlin_noise,Laertes,automated
+TRACTOR,002_stdin_echo,ACTOR Claude Code,automated
+TRACTOR,002_stdin_echo,C2Rust,automated
+TRACTOR,002_stdin_echo,Laertes,automated
+TRACTOR,009_stack_buffer_overflow,ACTOR Claude Code,automated
+TRACTOR,009_stack_buffer_overflow,ACTOR Codex,automated
+TRACTOR,009_stack_buffer_overflow,C2Rust,automated
+TRACTOR,009_stack_buffer_overflow,Laertes,automated
+TRACTOR,009_stack_buffer_overflow,SmartC2Rust,automated
+TRACTOR,010_integer_overflow,ACTOR Claude Code,automated
+TRACTOR,010_integer_overflow,ACTOR Codex,automated
+TRACTOR,010_integer_overflow,C2Rust,automated
+TRACTOR,010_integer_overflow,C2SaferRust,automated
+TRACTOR,010_integer_overflow,Laertes,automated
+TRACTOR,010_integer_overflow,SmartC2Rust,automated
+TRACTOR,011_uninit_char_ptr,ACTOR Claude Code,automated
+TRACTOR,011_uninit_char_ptr,ACTOR Codex,automated
+TRACTOR,011_uninit_char_ptr,C2Rust,automated
+TRACTOR,011_uninit_char_ptr,C2SaferRust,automated
+TRACTOR,011_uninit_char_ptr,Laertes,automated
+TRACTOR,011_uninit_char_ptr,SmartC2Rust,automated
+TRACTOR,012_uninit_int_ptr,ACTOR Claude Code,automated
+TRACTOR,012_uninit_int_ptr,ACTOR Codex,automated
+TRACTOR,012_uninit_int_ptr,C2Rust,automated
+TRACTOR,012_uninit_int_ptr,C2SaferRust,automated
+TRACTOR,012_uninit_int_ptr,Laertes,automated
+TRACTOR,012_uninit_int_ptr,SmartC2Rust,automated
+TRACTOR,015_return_stack_buffer,ACTOR Claude Code,automated
+TRACTOR,015_return_stack_buffer,ACTOR Codex,automated
+TRACTOR,015_return_stack_buffer,C2Rust,automated
+TRACTOR,015_return_stack_buffer,C2SaferRust,automated
+TRACTOR,015_return_stack_buffer,Laertes,automated
+TRACTOR,015_return_stack_buffer,SmartC2Rust,automated
+TRACTOR,016_divide_by_zero_float,ACTOR Claude Code,automated
+TRACTOR,016_divide_by_zero_float,ACTOR Codex,automated
+TRACTOR,016_divide_by_zero_float,C2Rust,automated
+TRACTOR,016_divide_by_zero_float,C2SaferRust,automated
+TRACTOR,016_divide_by_zero_float,Laertes,automated
+TRACTOR,016_divide_by_zero_float,SmartC2Rust,automated
+TRACTOR,017_signed_length_confusion,ACTOR Claude Code,automated
+TRACTOR,017_signed_length_confusion,ACTOR Codex,automated
+TRACTOR,017_signed_length_confusion,C2Rust,automated
+TRACTOR,017_signed_length_confusion,C2SaferRust,automated
+TRACTOR,017_signed_length_confusion,Laertes,automated
+TRACTOR,017_signed_length_confusion,SmartC2Rust,automated
+TRACTOR,018_stack_buffer_overflow_loop1,ACTOR Claude Code,automated
+TRACTOR,018_stack_buffer_overflow_loop1,ACTOR Codex,automated
+TRACTOR,018_stack_buffer_overflow_loop1,C2Rust,automated
+TRACTOR,018_stack_buffer_overflow_loop1,C2SaferRust,automated
+TRACTOR,018_stack_buffer_overflow_loop1,Laertes,automated
+TRACTOR,018_stack_buffer_overflow_loop1,SmartC2Rust,automated
+TRACTOR,019_integer_overflow_char_max_multiply,ACTOR Claude Code,automated
+TRACTOR,019_integer_overflow_char_max_multiply,ACTOR Codex,automated
+TRACTOR,019_integer_overflow_char_max_multiply,C2Rust,automated
+TRACTOR,019_integer_overflow_char_max_multiply,C2SaferRust,automated
+TRACTOR,019_integer_overflow_char_max_multiply,Laertes,automated
+TRACTOR,019_integer_overflow_char_max_multiply,SmartC2Rust,automated
+TRACTOR,021_complex_goto,ACTOR Claude Code,automated
+TRACTOR,021_complex_goto,ACTOR Codex,automated
+TRACTOR,021_complex_goto,C2Rust,automated
+TRACTOR,021_complex_goto,Laertes,automated
+TRACTOR,021_complex_goto,SmartC2Rust,automated
+TRACTOR,022_stdlib_div,ACTOR Claude Code,automated
+TRACTOR,022_stdlib_div,ACTOR Codex,automated
+TRACTOR,022_stdlib_div,C2Rust,automated
+TRACTOR,022_stdlib_div,Laertes,automated
+TRACTOR,022_stdlib_div,SmartC2Rust,automated
+TRACTOR,023_struct_and_errno,ACTOR Claude Code,automated
+TRACTOR,023_struct_and_errno,ACTOR Codex,automated
+TRACTOR,023_struct_and_errno,C2Rust,automated
+TRACTOR,023_struct_and_errno,Laertes,automated
+TRACTOR,023_struct_and_errno,SmartC2Rust,automated
+TRACTOR,024_struct_and_static,ACTOR Claude Code,automated
+TRACTOR,024_struct_and_static,ACTOR Codex,automated
+TRACTOR,024_struct_and_static,C2Rust,automated
+TRACTOR,024_struct_and_static,C2SaferRust,automated
+TRACTOR,024_struct_and_static,Laertes,automated
+TRACTOR,024_struct_and_static,SmartC2Rust,automated
+TRACTOR,025_struct_and_errno_and_static,ACTOR Claude Code,automated
+TRACTOR,025_struct_and_errno_and_static,C2Rust,automated
+TRACTOR,025_struct_and_errno_and_static,Laertes,automated
+TRACTOR,025_struct_and_errno_and_static,SmartC2Rust,automated
+TRACTOR,026_goto_and_static,ACTOR Claude Code,automated
+TRACTOR,026_goto_and_static,ACTOR Codex,automated
+TRACTOR,026_goto_and_static,C2Rust,automated
+TRACTOR,026_goto_and_static,Laertes,automated
+TRACTOR,027_ctype_ascii,ACTOR Claude Code,automated
+TRACTOR,027_ctype_ascii,ACTOR Codex,automated
+TRACTOR,027_ctype_ascii,C2Rust,automated
+TRACTOR,027_ctype_ascii,C2SaferRust,automated
+TRACTOR,027_ctype_ascii,Laertes,automated
+TRACTOR,027_ctype_ascii,SmartC2Rust,automated
+TRACTOR,028_strchr,ACTOR Claude Code,automated
+TRACTOR,028_strchr,ACTOR Codex,automated
+TRACTOR,028_strchr,C2Rust,automated
+TRACTOR,028_strchr,C2SaferRust,automated
+TRACTOR,028_strchr,Laertes,automated
+TRACTOR,028_strchr,SmartC2Rust,automated
+TRACTOR,029_strcspn,ACTOR Claude Code,automated
+TRACTOR,029_strcspn,ACTOR Codex,automated
+TRACTOR,029_strcspn,C2Rust,automated
+TRACTOR,029_strcspn,C2SaferRust,automated
+TRACTOR,029_strcspn,Laertes,automated
+TRACTOR,029_strcspn,SmartC2Rust,automated
+TRACTOR,030_mutable_buffer_overlap_extrahard,ACTOR Claude Code,automated
+TRACTOR,030_mutable_buffer_overlap_extrahard,ACTOR Codex,automated
+TRACTOR,030_mutable_buffer_overlap_extrahard,C2Rust,automated
+TRACTOR,030_mutable_buffer_overlap_extrahard,C2SaferRust,automated
+TRACTOR,030_mutable_buffer_overlap_extrahard,Laertes,automated
+TRACTOR,031_disjoint_arrays,ACTOR Claude Code,automated
+TRACTOR,031_disjoint_arrays,ACTOR Codex,automated
+TRACTOR,031_disjoint_arrays,C2Rust,automated
+TRACTOR,031_disjoint_arrays,C2SaferRust,automated
+TRACTOR,031_disjoint_arrays,Laertes,automated
+TRACTOR,031_disjoint_arrays,SmartC2Rust,automated
+TRACTOR,032_comma_operator,ACTOR Claude Code,automated
+TRACTOR,032_comma_operator,ACTOR Codex,automated
+TRACTOR,032_comma_operator,C2Rust,automated
+TRACTOR,032_comma_operator,C2SaferRust,automated
+TRACTOR,032_comma_operator,Laertes,automated
+TRACTOR,032_comma_operator,SmartC2Rust,automated
+TRACTOR,033_bitfield,ACTOR Claude Code,automated
+TRACTOR,033_bitfield,ACTOR Codex,automated
+TRACTOR,033_bitfield,C2Rust,automated
+TRACTOR,033_bitfield,C2SaferRust,automated
+TRACTOR,033_bitfield,Laertes,automated
+TRACTOR,033_bitfield,SmartC2Rust,automated
+TRACTOR,034_cast_to_char_ptr_int,ACTOR Claude Code,automated
+TRACTOR,034_cast_to_char_ptr_int,ACTOR Codex,automated
+TRACTOR,034_cast_to_char_ptr_int,C2Rust,automated
+TRACTOR,034_cast_to_char_ptr_int,C2SaferRust,automated
+TRACTOR,034_cast_to_char_ptr_int,Laertes,automated
+TRACTOR,034_cast_to_char_ptr_int,SmartC2Rust,automated
+TRACTOR,035_cast_to_char_ptr_float,ACTOR Claude Code,automated
+TRACTOR,035_cast_to_char_ptr_float,ACTOR Codex,automated
+TRACTOR,035_cast_to_char_ptr_float,C2Rust,automated
+TRACTOR,035_cast_to_char_ptr_float,C2SaferRust,automated
+TRACTOR,035_cast_to_char_ptr_float,Laertes,automated
+TRACTOR,035_cast_to_char_ptr_float,SmartC2Rust,automated
+TRACTOR,036_cast_to_char_ptr_struct,ACTOR Claude Code,automated
+TRACTOR,036_cast_to_char_ptr_struct,ACTOR Codex,automated
+TRACTOR,036_cast_to_char_ptr_struct,C2Rust,automated
+TRACTOR,036_cast_to_char_ptr_struct,C2SaferRust,automated
+TRACTOR,036_cast_to_char_ptr_struct,Laertes,automated
+TRACTOR,036_cast_to_char_ptr_struct,SmartC2Rust,automated
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,ACTOR Claude Code,automated
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,ACTOR Codex,automated
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,C2Rust,automated
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,C2SaferRust,automated
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,Laertes,automated
+TRACTOR,037_cast_to_char_ptr_int_no_strict_aliasing,SmartC2Rust,automated
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,ACTOR Claude Code,automated
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,ACTOR Codex,automated
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,C2Rust,automated
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,C2SaferRust,automated
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,Laertes,automated
+TRACTOR,038_cast_to_char_ptr_float_no_strict_aliasing,SmartC2Rust,automated
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,ACTOR Claude Code,automated
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,ACTOR Codex,automated
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,C2Rust,automated
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,C2SaferRust,automated
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,Laertes,automated
+TRACTOR,039_cast_to_char_ptr_struct_no_strict_aliasing,SmartC2Rust,automated
+TRACTOR,040_storage_class_auto,ACTOR Claude Code,automated
+TRACTOR,040_storage_class_auto,ACTOR Codex,automated
+TRACTOR,040_storage_class_auto,C2Rust,automated
+TRACTOR,040_storage_class_auto,C2SaferRust,automated
+TRACTOR,040_storage_class_auto,Laertes,automated
+TRACTOR,040_storage_class_auto,SmartC2Rust,automated
+TRACTOR,041_storage_class_register,ACTOR Claude Code,automated
+TRACTOR,041_storage_class_register,ACTOR Codex,automated
+TRACTOR,041_storage_class_register,C2Rust,automated
+TRACTOR,041_storage_class_register,C2SaferRust,automated
+TRACTOR,041_storage_class_register,Laertes,automated
+TRACTOR,041_storage_class_register,SmartC2Rust,automated
+TRACTOR,042_float_union,ACTOR Claude Code,automated
+TRACTOR,042_float_union,ACTOR Codex,automated
+TRACTOR,042_float_union,C2Rust,automated
+TRACTOR,042_float_union,C2SaferRust,automated
+TRACTOR,042_float_union,Laertes,automated
+TRACTOR,042_float_union,SmartC2Rust,automated
+TRACTOR,043_iso646_and_digraphs,ACTOR Claude Code,automated
+TRACTOR,043_iso646_and_digraphs,ACTOR Codex,automated
+TRACTOR,043_iso646_and_digraphs,C2Rust,automated
+TRACTOR,043_iso646_and_digraphs,C2SaferRust,automated
+TRACTOR,043_iso646_and_digraphs,Laertes,automated
+TRACTOR,043_iso646_and_digraphs,SmartC2Rust,automated
+TRACTOR,char-to-bool,ACTOR Codex,automated
+TRACTOR,char-to-bool,C2Rust,automated
+TRACTOR,char-to-bool,Laertes,automated
+TRACTOR,generic-foreach,ACTOR Claude Code,automated
+TRACTOR,generic-foreach,C2Rust,automated
+TRACTOR,generic-foreach,Laertes,automated
+TRACTOR,memcpy-fun-buffers,ACTOR Claude Code,automated
+TRACTOR,memcpy-fun-buffers,ACTOR Codex,automated
+TRACTOR,memcpy-fun-buffers,C2Rust,automated
+TRACTOR,memcpy-fun-buffers,C2SaferRust,automated
+TRACTOR,memcpy-fun-buffers,Laertes,automated
+TRACTOR,memcpy-fun-buffers,SmartC2Rust,automated
+TRACTOR,memmove,ACTOR Claude Code,automated
+TRACTOR,memmove,ACTOR Codex,automated
+TRACTOR,memmove,C2Rust,automated
+TRACTOR,memmove,C2SaferRust,automated
+TRACTOR,memmove,Laertes,automated
+TRACTOR,mutable-duplication-dag,ACTOR Codex,automated
+TRACTOR,mutable-duplication-dag,C2Rust,automated
+TRACTOR,mutable-duplication-dag,C2SaferRust,automated
+TRACTOR,mutable-duplication-dag,Laertes,automated
+TRACTOR,pointer-comparison-ascii-art,C2Rust,automated
+TRACTOR,pointer-comparison-ascii-art,C2SaferRust,automated
+TRACTOR,pointer-comparison-ascii-art,Laertes,automated
+TRACTOR,static-vars-fpts,ACTOR Claude Code,automated
+TRACTOR,static-vars-fpts,ACTOR Codex,automated
+TRACTOR,static-vars-fpts,C2Rust,automated
+TRACTOR,static-vars-fpts,C2SaferRust,automated
+TRACTOR,static-vars-fpts,Laertes,automated
+TRACTOR,strcmp,ACTOR Claude Code,automated
+TRACTOR,strcmp,C2Rust,automated
+TRACTOR,strcmp,C2SaferRust,automated
+TRACTOR,strcmp,Laertes,automated
+TRACTOR,strcpy,ACTOR Claude Code,automated
+TRACTOR,strcpy,ACTOR Codex,automated
+TRACTOR,strcpy,C2Rust,automated
+TRACTOR,strcpy,C2SaferRust,automated
+TRACTOR,strcpy,Laertes,automated
+TRACTOR,tu_linkage,ACTOR Claude Code,automated
+TRACTOR,tu_linkage,ACTOR Codex,automated
+TRACTOR,tu_linkage,C2Rust,automated
+TRACTOR,tu_linkage,C2SaferRust,automated
